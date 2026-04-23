@@ -105,8 +105,8 @@ You only need to do this once.
 1. Download the Linux binary from [GitHub Releases](https://github.com/Kulitorum/Decenza/releases)
 2. Install it to `/usr/local/bin` — this avoids Bluetooth permission issues on systems where the home folder is mounted `nosuid`:
    ```bash
-   sudo cp Decenza_DE1 /usr/local/bin/Decenza_DE1
-   sudo chmod +x /usr/local/bin/Decenza_DE1
+   sudo cp Decenza /usr/local/bin/Decenza
+   sudo chmod +x /usr/local/bin/Decenza
    ```
 
 > You can run it from your home folder too, but `/usr/local/bin` is more reliable. If your home partition is mounted `nosuid` (check with `mount | grep /home`), running from home will silently break Bluetooth even after applying the permission below.
@@ -116,13 +116,13 @@ You only need to do this once.
 Decenza needs the `CAP_NET_ADMIN` capability to scan for Bluetooth devices. Without it, the app will find the DE1 in a scan but never bring it online.
 
 ```bash
-sudo setcap 'cap_net_admin+eip' /usr/local/bin/Decenza_DE1
+sudo setcap 'cap_net_admin+eip' /usr/local/bin/Decenza
 ```
 
 Verify it was applied:
 ```bash
-getcap /usr/local/bin/Decenza_DE1
-# Should show: /usr/local/bin/Decenza_DE1 cap_net_admin=eip
+getcap /usr/local/bin/Decenza
+# Should show: /usr/local/bin/Decenza cap_net_admin=eip
 ```
 
 > **From v1.6.7+**: If the capability is missing, Decenza shows a dialog at startup with the exact `setcap` command for your install path — so you won't have to guess.
@@ -132,7 +132,7 @@ getcap /usr/local/bin/Decenza_DE1
 ### Step 3 — Run
 
 ```bash
-/usr/local/bin/Decenza_DE1
+/usr/local/bin/Decenza
 ```
 
 > Linux builds are occasionally delayed a day or two behind other platforms. If the latest release doesn't include a Linux binary yet, check back shortly.
@@ -210,9 +210,9 @@ See the [Linux troubleshooting section](#troubleshooting-de1-found-but-wont-go-o
 
 ### Linux: Bluetooth doesn't work / DE1 not found at all
 
-Run `getcap /usr/local/bin/Decenza_DE1` — if the output is empty, the `CAP_NET_ADMIN` capability was never set or was cleared by an update. Re-run:
+Run `getcap /usr/local/bin/Decenza` — if the output is empty, the `CAP_NET_ADMIN` capability was never set or was cleared by an update. Re-run:
 ```bash
-sudo setcap 'cap_net_admin+eip' /usr/local/bin/Decenza_DE1
+sudo setcap 'cap_net_admin+eip' /usr/local/bin/Decenza
 ```
 
 ### macOS blocks the app even after "Open Anyway"
