@@ -182,7 +182,7 @@ In the shot history view, select up to **3 shots** and tap **Compare**. This ove
 From v1.5.5, you can filter shots with expressions like `rating>80`, `dose>17`, `yield<40`, `tds>9`, `ey>19`.
 
 ### Q: How do I upload shots to Visualizer.coffee?
-Enter your Visualizer API key in Settings → History (or via the web interface settings). Enable **auto-upload** to send shots automatically, or upload individual shots from the shot history view.
+Enter your Visualizer **username/email and password** in **Settings → Visualizer** (or via the web interface settings). Enable **auto-upload** to send shots automatically, or upload individual shots from the shot history view.
 
 ### Q: What is the shot map at decenza.coffee?
 When you pull a shot, the profile name and an approximate location (±11 km) are published to **http://decenza.coffee** — a community map of Decent shots worldwide. You can disable this or set a custom location in Settings.
