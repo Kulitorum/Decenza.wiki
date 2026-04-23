@@ -152,7 +152,11 @@ When you tap Espresso, a row of **pill buttons** appears showing your favorited 
 
 ![Idle screen with Espresso profile pills](images/idle-screen-pills.png)
 
-Tapping **Beans** or **Hot Water** shows similar pill rows for your bean presets or water presets:
+Tapping **Beans** shows your bean presets as pills for quick switching between coffees. The bottom info line shows the active profile, last shot settings, and dose/yield for the selected bean:
+
+![Idle screen with bean preset pills showing three coffee presets](images/idle-beans-pills.png)
+
+Tapping **Hot Water** or **Steam** shows similar pill rows for those presets:
 
 ![Idle screen with Hot Water preset pills](images/idle-hot-water-pills.png)
 
