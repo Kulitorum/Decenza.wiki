@@ -100,19 +100,58 @@ You only need to do this once.
 
 ## Linux
 
-1. Download the `.AppImage` file from [GitHub Releases](https://github.com/Kulitorum/Decenza/releases)
-2. Make it executable:
+### Step 1 — Download and install
+
+1. Download the Linux binary from [GitHub Releases](https://github.com/Kulitorum/Decenza/releases)
+2. Install it to `/usr/local/bin` — this avoids Bluetooth permission issues on systems where the home folder is mounted `nosuid`:
    ```bash
-   chmod +x Decenza*.AppImage
-   ```
-3. Run it:
-   ```bash
-   ./Decenza*.AppImage
+   sudo cp Decenza_DE1 /usr/local/bin/Decenza_DE1
+   sudo chmod +x /usr/local/bin/Decenza_DE1
    ```
 
-Or right-click the file in your file manager → Properties → Permissions → **Allow executing as program** → double-click to run.
+> You can run it from your home folder too, but `/usr/local/bin` is more reliable. If your home partition is mounted `nosuid` (check with `mount | grep /home`), running from home will silently break Bluetooth even after applying the permission below.
 
-> Linux AppImage builds are occasionally delayed behind other platforms. If the latest release doesn't include a Linux build yet, check back in a day or two.
+### Step 2 — Grant Bluetooth permission
+
+Decenza needs the `CAP_NET_ADMIN` capability to scan for Bluetooth devices. Without it, the app will find the DE1 in a scan but never bring it online.
+
+```bash
+sudo setcap 'cap_net_admin+eip' /usr/local/bin/Decenza_DE1
+```
+
+Verify it was applied:
+```bash
+getcap /usr/local/bin/Decenza_DE1
+# Should show: /usr/local/bin/Decenza_DE1 cap_net_admin=eip
+```
+
+> **From v1.6.7+**: If the capability is missing, Decenza shows a dialog at startup with the exact `setcap` command for your install path — so you won't have to guess.
+
+> **After every update**: The capability is tied to the binary file. Re-run the `setcap` command each time you install a new version.
+
+### Step 3 — Run
+
+```bash
+/usr/local/bin/Decenza_DE1
+```
+
+> Linux builds are occasionally delayed a day or two behind other platforms. If the latest release doesn't include a Linux binary yet, check back shortly.
+
+### Troubleshooting: DE1 found but won't go Online
+
+If Decenza finds the DE1 in a scan but it never shows as Online, a stale BlueZ cache is the most common cause — especially after a routine OS or library update.
+
+1. Get the DE1's MAC address from Decenza's log or Settings → Connections
+2. Remove the cached entry and restart Bluetooth:
+   ```bash
+   bluetoothctl remove <DE1-MAC>
+   sudo systemctl restart bluetooth
+   sudo hciconfig hci0 reset
+   ```
+3. Power-cycle the DE1 (switch at the back, wait 10 seconds)
+4. Relaunch Decenza and scan again
+
+> Allow the DE1 a few seconds after powering on before scanning — if Decenza scans before the DE1 is advertising, the first attempt will fail. A manual rescan from Settings → Connections will pick it up immediately once it's ready.
 
 ---
 
@@ -164,6 +203,17 @@ Android Settings → Apps → Decenza → Permissions → enable Bluetooth and L
 ### APK won't install / "package is invalid"
 
 Uninstall the existing version of Decenza first, then install from the latest APK on GitHub.
+
+### Linux: DE1 found but never goes Online
+
+See the [Linux troubleshooting section](#troubleshooting-de1-found-but-wont-go-online) above — stale BlueZ cache after an OS update is the most common cause.
+
+### Linux: Bluetooth doesn't work / DE1 not found at all
+
+Run `getcap /usr/local/bin/Decenza_DE1` — if the output is empty, the `CAP_NET_ADMIN` capability was never set or was cleared by an update. Re-run:
+```bash
+sudo setcap 'cap_net_admin+eip' /usr/local/bin/Decenza_DE1
+```
 
 ### macOS blocks the app even after "Open Anyway"
 
