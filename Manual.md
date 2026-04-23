@@ -69,7 +69,7 @@ Decenza is available for multiple platforms. Follow the guide for your device.
 
 On first launch, Decenza opens to the idle screen and starts scanning for your DE1 via Bluetooth. If the de1app was previously running, **close it completely** first — only one app can hold the Bluetooth connection at a time.
 
-> 📷 *[Screenshot: Idle screen on first launch, machine not yet connected]*
+![Idle screen](images/idle-screen.png)
 
 ### Automatic Updates
 
@@ -89,8 +89,6 @@ Decenza checks GitHub Releases for new versions and shows a prompt when an updat
 If auto-connect fails, go to **Settings → Connections** and tap **Scan Devices**.
 
 **Reconnecting**: The app attempts automatic reconnection when a previously connected DE1 comes back into range after a restart.
-
-> 📷 *[Screenshot: Settings → Connections tab with connected DE1]*
 
 ### Connecting a Scale
 
@@ -128,27 +126,41 @@ From v1.2.1, Decenza automatically reconnects to a scale if it disconnects mid-s
 
 The idle screen is your home base in Decenza.
 
-> 📷 *[Screenshot: Full idle screen with labeled zones]*
+![Idle screen](images/idle-screen.png)
 
 ### Main Buttons
 
-Four operation buttons appear in the center row:
+Four large buttons occupy the center of the screen:
 
 | Button | Function | Double-tap / Long-press |
 |--------|----------|------------------------|
 | **Espresso** | Show profile pills; select to upload and start | Open full profile list / configuration |
 | **Steam** | Show steam preset pills | Open steam settings |
+| **Beans** | Show bean preset pills | Open full bean / grinder settings |
 | **Hot Water** | Show water preset pills | Open water settings |
-| **Flush** | Show flush preset pills | Open flush settings |
 
 **Tap once** → pills appear for quick selection  
 **Double-tap or long-press** → full settings/configuration screen
 
-> 📷 *[Screenshot: Idle screen with Espresso pill row expanded]*
+> **Note:** Flush is accessible from the **bottom bar** (not a main tile), along with History, Favorites, and Settings.
 
 ### Profile Pills
 
 When you tap Espresso, a row of **pill buttons** appears showing your favorited profiles. Tap a pill to upload that profile to the DE1. **Long-press** a pill to see a graph preview popup.
+
+![Idle screen with Espresso profile pills](images/idle-screen-pills.png)
+
+Tapping **Beans** shows your bean presets as pills for quick switching between coffees:
+
+![Idle screen with bean preset pills](images/idle-beans-pills.png)
+
+### Bean Presets
+
+Bean presets store your coffee information — roaster, coffee name, grinder model, burr set, grind setting, and barista. Double-tap the **Beans** button to open the full bean management page.
+
+![Beans page showing bean preset list and detail form](images/beans.png)
+
+Create and edit presets from this page. The active preset's details are automatically attached to each shot as DYE metadata.
 
 ### Status Bar (Top)
 
@@ -190,11 +202,22 @@ Profiles you use regularly should be added to **favorites**. Favorites appear as
 2. Starred profiles appear in the pill row on the idle screen
 3. **Long-press** any pill to see a graph preview popup before committing
 
-> 📷 *[Screenshot: Profile list with star icons visible]*
+![Profiles page showing Selected list and Favorites panel](images/profiles.png)
 
 ### Auto-Favorites
 
 Auto-Favorites (Settings → Shot History → enable "Auto-Favorites") tracks your unique **bean + profile combinations** from shot history and presents them as a dynamic pill row. One tap loads all settings — profile, dose, bean info, grinder — from a past shot.
+
+![Auto-Favorites page showing combinations list with Info, Show, and Load buttons](images/auto-favorites.png)
+
+Tap **Info** to see the combination's history, **Show** to preview the shot graph, or **Load** to restore all settings. Configure the list by tapping the gear icon:
+
+![Auto-Favorites Settings dialog with Group by, Max items, and toggle options](images/auto-favorites-settings.png)
+
+- **Group by** — choose the grouping key (Bean + Profile + Grinder + Burrs is the default)
+- **Max items** — cap the number of combinations shown (default 20)
+- **Hide unrated favorites** — suppress combinations with no rated shots
+- **Open brew settings after load** — show the brew settings dialog automatically when you tap Load
 
 ### Importing Profiles
 
@@ -233,6 +256,21 @@ In the profile editor (top section), enable **"Recommended dose"** and enter a v
 ---
 
 ## 5. Espresso
+
+### Brew Settings Dialog
+
+Before starting a shot, tap the **settings icon** (gear) next to the active profile pill, or access it via the Espresso button long-press, to open the Brew Settings dialog — a quick-access overlay for per-shot overrides without entering the full profile editor.
+
+![Brew Settings dialog showing profile, bean, dose, ratio, stop weight, and grinder fields](images/brew-settings.png)
+
+Fields available:
+- **Profile** — switch profiles without leaving the idle screen
+- **Roaster / Coffee** — update bean information
+- **Temp** — per-shot temperature override
+- **Dose** — grams of coffee in
+- **Ratio** — brew ratio (yield auto-calculates from dose × ratio)
+- **Stop at** — stop-at-weight target (g)
+- **Grinder / Burrs** — grinder and burr set for DYE metadata
 
 ### Starting a Shot
 
@@ -307,7 +345,7 @@ You can also edit any historical shot later by tapping it in Shot History.
 7. Remove the pitcher, wipe the wand
 8. Press Stop on the GHC — the DE1 **automatically purges the steam wand**
 
-> 📷 *[Screenshot: SteamPage showing temperature progress bar]*
+![Steam settings page with pitcher presets, duration, flow, and temperature](images/steam.png)
 
 ### Steam Presets
 
@@ -339,20 +377,22 @@ From **v1.2.0**: enable **"Steam wand auto-flush"** in Settings → Preferences.
 
 ### Hot Water
 
-Tap the **Hot Water pill** to dispense. Long-press to choose a preset or configure:
+Tap the **Hot Water pill** on the idle screen to show vessel presets (e.g., Cup, Mug). Tap a preset to start dispensing. Double-tap or long-press to configure:
+- **Weight (g) / Volume (ml)** — toggle between weight-based or volume-based stop
 - **Temperature** — typically 92–95°C
-- **Volume** — amount to dispense (mL)
-- **Duration** — safety timeout
+- **Flow Rate** — dispensing speed
 
-Manage presets in **Settings → Water**.
+![Hot water settings page with vessel presets and temperature controls](images/hot-water-settings.png)
+
+Manage presets by tapping **+** in the preset row, or hold/double-click an existing preset to edit it.
 
 ### Flush
 
-Tap the **Flush pill** to flush the group head. Configure in **Settings → Flush**:
+Tap **Flush** in the **bottom bar** to flush the group head. You can configure presets (e.g., Quick, Normal, Thorough) in the Flush settings page:
+- **Duration** — how long to flush (e.g., 3–10 seconds)
 - **Flow Rate** — how fast water flows (high = more aggressive clean)
-- **Duration** — how long to flush (typically 3–10 seconds)
 
-Multiple flush presets are supported for different cleaning intensities.
+> 📷 *[Screenshot: Flush settings page with Quick, Normal, and Thorough presets]*
 
 ---
 
@@ -362,7 +402,7 @@ Multiple flush presets are supported for different cleaning intensities.
 
 Tap the **History button** on the idle screen, or browse via the web interface at `http://<tablet-ip>:8888`.
 
-> 📷 *[Screenshot: Shot history list]*
+> 📷 *[Screenshot: Shot history list with search, sort controls and Load buttons]*
 
 ### Searching and Filtering
 
@@ -679,11 +719,18 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 - Color customization and palette generator (see [Themes](#16-themes-and-language))
 
-### Update
+### About
 
-- **Current version** — read-only
-- **Check for updates** — manual check
-- **Enable beta versions** — opt into pre-release builds
+The **About** tab (Settings → About) shows the current app version, build number, and platform. It also surfaces DE1 firmware status and the software update panel.
+
+![Settings About tab showing version, DE1 firmware status, and software update controls](images/settings-about.jpeg)
+
+- **Current Version** — app version, build number, and platform (Android/iOS/Windows/etc.)
+- **DE1 Firmware** — shows current firmware version with an "Up to date" indicator; tap **Manage** to check, update, or downgrade DE1 firmware
+- **Software Updates** — Check Now, Download & Install, or What's New; update notes displayed inline
+- **Auto-check for updates** — polls for new releases hourly
+- **Include beta versions** — opt into pre-release builds
+- **Support This Project** — link to support the developer
 
 ### Language
 
