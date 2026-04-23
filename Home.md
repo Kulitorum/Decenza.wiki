@@ -16,7 +16,7 @@
 |------|-------------|
 | [[FAQ]] | Answers to the most common questions from the community |
 | [[Manual]] | Complete user manual *(coming soon)* |
-| [[Installation]] | Step-by-step install guide for all platforms *(coming soon)* |
+| [[Installation]] | Step-by-step install guide for all platforms |
 
 ---
 
