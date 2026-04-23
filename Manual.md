@@ -152,9 +152,9 @@ When you tap Espresso, a row of **pill buttons** appears showing your favorited 
 
 ![Idle screen with Espresso profile pills](images/idle-screen-pills.png)
 
-Tapping **Beans** shows your bean presets as pills for quick switching between coffees:
+Tapping **Beans** or **Hot Water** shows similar pill rows for your bean presets or water presets:
 
-![Idle screen with bean preset pills](images/idle-beans-pills.png)
+![Idle screen with Hot Water preset pills](images/idle-hot-water-pills.png)
 
 ### Bean Presets
 
@@ -195,10 +195,6 @@ Profiles control how the DE1 pulls espresso shots.
 | **Advanced** | Full frame-by-frame editor: every parameter per step | Expert dialing-in |
 
 Decenza auto-detects the correct editor from the profile title and type field.
-
-The **D-Flow Editor** is a simplified 3-phase visual editor (Filling → Infusing → Pouring) with per-phase temperature, pressure, and transition controls:
-
-![D-Flow Editor showing 3-phase graph with Filling, Infusing, Pouring and parameter panel](images/profile-dflow-editor.png)
 
 ### Favorites and Pills
 
@@ -249,9 +245,15 @@ To **create a new profile**: edit any existing profile and choose "Save As" with
 
 To **edit a non-favorited profile**: temporarily add it to favorites, edit it, then unfavorite.
 
+The **D-Flow Editor** is a simplified 3-phase visual editor (Filling → Infusing → Pouring) with per-phase temperature, pressure, and transition controls:
+
+![D-Flow Editor showing 3-phase graph with Filling, Infusing, Pouring and parameter panel](images/profile-dflow-editor.png)
+
+The **Advanced Editor** gives full frame-by-frame control:
+
 ![Advanced Editor showing frame list graph, frame parameters panel, and profile description](images/profile-advanced-editor.png)
 
-The Advanced Editor gives full frame-by-frame control. Each frame (Prefill, Fill, Compressing, Dripping, Pressurize, Extraction start, Extraction…) is a column on the graph. Select a frame to edit its parameters on the right:
+Each frame (Prefill, Fill, Compressing, Dripping, Pressurize, Extraction start, Extraction…) is a column on the graph. Select a frame to edit its parameters on the right:
 
 - **Temperature** — target brew temperature; sensor: Coffee (group head) or Water (inlet)
 - **Goal** — what the DE1 controls: Pressure or Flow; set the target value
