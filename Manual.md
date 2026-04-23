@@ -196,6 +196,10 @@ Profiles control how the DE1 pulls espresso shots.
 
 Decenza auto-detects the correct editor from the profile title and type field.
 
+The **D-Flow Editor** is a simplified 3-phase visual editor (Filling → Infusing → Pouring) with per-phase temperature, pressure, and transition controls:
+
+![D-Flow Editor showing 3-phase graph with Filling, Infusing, Pouring and parameter panel](images/profile-dflow-editor.png)
+
 ### Favorites and Pills
 
 Profiles you use regularly should be added to **favorites**. Favorites appear as pills on the idle screen for one-tap access.
@@ -245,7 +249,16 @@ To **create a new profile**: edit any existing profile and choose "Save As" with
 
 To **edit a non-favorited profile**: temporarily add it to favorites, edit it, then unfavorite.
 
-> 📷 *[Screenshot: Profile editor (Advanced mode) showing frame list]*
+![Advanced Editor showing frame list graph, frame parameters panel, and profile description](images/profile-advanced-editor.png)
+
+The Advanced Editor gives full frame-by-frame control. Each frame (Prefill, Fill, Compressing, Dripping, Pressurize, Extraction start, Extraction…) is a column on the graph. Select a frame to edit its parameters on the right:
+
+- **Temperature** — target brew temperature; sensor: Coffee (group head) or Water (inlet)
+- **Goal** — what the DE1 controls: Pressure or Flow; set the target value
+- **Transition** — how to ramp from the previous value to the target
+- **Exit conditions** — when to advance to the next frame (pressure/flow/weight/time thresholds)
+
+**Settings** button (top-right) sets global temperature and stops. **Limits** sets SAW/SAV targets. The bottom bar shows Read-Only status, frame count, and stop limits. Built-in profiles are read-only — use **Copy** to duplicate a frame or **Save As** to create an editable copy.
 
 ### Built-in Profiles
 
@@ -658,7 +671,28 @@ Configure **Access Level**: Monitor Only, Control, or Full Automation.
 
 Access from any browser on the same network: `http://<tablet-ip>:8888`
 
-> 📷 *[Screenshot: Web interface shot history view]*
+![Web interface showing shot history grid with search bar, Keywords button, and shot cards](images/web-shot-history.png)
+
+The web interface shows shots as cards in a grid — profile, dose → yield, ratio, time, bean, and rating. The same keyword search syntax works here as in the app. Click any card to open the full shot graph and metadata.
+
+The burger menu (☰, top-right) gives access to everything else:
+
+![Web interface burger menu showing Put to Sleep, Remote Control, Layout Editor, Theme Editor, Backup and more](images/web-menu.png)
+
+| Menu item | Function |
+|-----------|---------|
+| Put to Sleep | Sleep the DE1 remotely |
+| Shot History | Return to shot list |
+| Remote Control | Control the DE1 from the browser |
+| AI and Web Service Connections | Configure AI provider and Visualizer credentials |
+| Download Database | Download raw SQLite shots database |
+| Upload Screensaver Media | Add images/videos for the screensaver |
+| Layout Editor | Customize the idle screen layout |
+| Theme Editor | Adjust colors (full preview, CRT shaders) |
+| Download Backup | Full data ZIP backup |
+| Restore Backup | Restore from a ZIP |
+| AI Conversations | Browse AI chat history |
+| Debugging Tools | View/download debug logs |
 
 ### Features
 
@@ -860,14 +894,17 @@ The **About** tab (Settings → About) shows the current app version, build numb
 
 ### Changing the Theme
 
-Go to **Settings → Theme**. Adjust:
-- **Primary color** — accent color for buttons and highlights
-- **Background and surface colors**
-- **Text color**
+Go to **Settings → Themes**. The left panel lists all color roles; tap one to edit it on the right.
 
-Use the **random color palette generator** to get a harmonious AI-designed color scheme. Colors are adjustable via HSL sliders or hex code input.
+![Themes settings showing color role list, HLS sliders, and Random Theme button](images/settings-themes.png)
 
-> 📷 *[Screenshot: Theme settings with color sliders]*
+- **Color list** — Background, Surface, Primary, Primary Contrast, Secondary, Text, and more
+- **Edit panel** — enter a hex code or use RGB/HLS sliders; Copy/Paste for sharing exact values
+- **Default Dark / Default Light** — reset to built-in defaults
+- **+ Save** — save the current color as a named preset
+- **Random Theme** — generate a harmonious color palette instantly
+
+For CRT shaders, live preview, and additional theme options, use the web interface: enable the web server and visit `/themes`.
 
 ### Language and Accessibility
 
