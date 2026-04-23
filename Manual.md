@@ -1,0 +1,880 @@
+# Decenza User Manual
+
+> 📷 *Screenshots are marked throughout — these will be filled in as they are captured.*
+
+---
+
+## Table of Contents
+
+1. [Getting Started](#1-getting-started)
+2. [Connecting Your Machine and Scale](#2-connecting-your-machine-and-scale)
+3. [The Idle Screen](#3-the-idle-screen)
+4. [Profiles](#4-profiles)
+5. [Espresso](#5-espresso)
+6. [Steam](#6-steam)
+7. [Hot Water and Flush](#7-hot-water-and-flush)
+8. [Shot History](#8-shot-history)
+9. [Layout Editor](#9-layout-editor)
+10. [Screensavers](#10-screensavers)
+11. [AI Assistant](#11-ai-assistant)
+12. [Web Server (Remote Access)](#12-web-server-remote-access)
+13. [Automation (MQTT, Auto-Wake, Decenza Pocket)](#13-automation)
+14. [Data Management](#14-data-management)
+15. [Settings Reference](#15-settings-reference)
+16. [Themes and Language](#16-themes-and-language)
+17. [Accessibility](#17-accessibility)
+18. [Troubleshooting](#18-troubleshooting)
+- [Appendix A: Keyboard Shortcuts](#appendix-a-keyboard-shortcuts)
+- [Appendix B: Glossary](#appendix-b-glossary)
+- [Appendix C: Supported Scales](#appendix-c-supported-scales)
+- [Appendix D: File Locations](#appendix-d-file-locations-advanced)
+
+---
+
+## 1. Getting Started
+
+### Installation
+
+Decenza is available for multiple platforms. Follow the guide for your device.
+
+#### Android (Tablets & Phones)
+
+1. Download the APK from the [GitHub Releases page](https://github.com/Kulitorum/Decenza/releases)
+2. On your device, enable "Install unknown apps" for your browser in Android Settings → Apps → (your browser) → Install unknown apps
+3. Open the APK file to install
+4. Grant the following permissions when prompted:
+   - **Bluetooth** — to connect to the DE1 machine and scale
+   - **Location** — required on Android for Bluetooth scanning (OS restriction)
+   - **Files** — for importing profiles and managing backups
+5. Exclude Decenza from battery optimization: Android Settings → Battery → Battery Optimization → Decenza → "Don't optimize"
+
+> 📷 *[Screenshot: Android permission prompts on first launch]*
+
+#### iOS
+
+1. Open the App Store and search for **"Decenza"**
+2. Tap **Get** and authenticate with Face ID or Apple ID ($10 purchase)
+3. Grant Bluetooth permissions when prompted
+4. Tap **Open** to launch
+
+#### macOS / Windows / Linux
+
+1. Download the installer from [GitHub Releases](https://github.com/Kulitorum/Decenza/releases)
+2. **macOS**: Open the `.dmg` file and drag Decenza to Applications
+3. **Windows**: Run the `.exe` installer
+4. **Linux**: Use the AppImage (make executable: `chmod +x Decenza*.AppImage`, then run)
+5. Launch Decenza from your applications menu
+
+### First Launch
+
+On first launch, Decenza opens to the idle screen and starts scanning for your DE1 via Bluetooth. If the de1app was previously running, **close it completely** first — only one app can hold the Bluetooth connection at a time.
+
+> 📷 *[Screenshot: Idle screen on first launch, machine not yet connected]*
+
+### Automatic Updates
+
+Decenza checks GitHub Releases for new versions and shows a prompt when an update is available. You can also update via the web interface (see [Web Server](#12-web-server-remote-access)). iOS updates go through the App Store and typically arrive 2–3 days after other platforms.
+
+---
+
+## 2. Connecting Your Machine and Scale
+
+### Connecting the DE1
+
+1. Power on the DE1
+2. **Fully close** the de1app if it was running (Android: press the recent-apps button and swipe it away)
+3. Open Decenza — it automatically scans for the DE1 on startup
+4. Connection status is shown in the **top status bar** (shows firmware version when connected)
+
+If auto-connect fails, go to **Settings → Connections** and tap **Scan Devices**.
+
+**Reconnecting**: The app attempts automatic reconnection when a previously connected DE1 comes back into range after a restart.
+
+> 📷 *[Screenshot: Settings → Connections tab with connected DE1]*
+
+### Connecting a Scale
+
+Decenza supports a wide range of Bluetooth scales (see [Appendix C](#appendix-c-supported-scales)).
+
+1. Power on the scale and put it in pairing/Bluetooth mode (consult your scale's manual)
+2. Decenza auto-scans on startup
+3. If the scale is not found, tap the red **"Scale not found"** indicator in the top bar
+4. Or go to **Settings → Connections → Scan Devices**
+
+From v1.2.1, Decenza automatically reconnects to a scale if it disconnects mid-session.
+
+> **Note**: If no scale is connected, Decenza uses a virtual "flow scale" derived from the DE1's flow sensor — useful for stop-at-volume but less accurate for stop-at-weight.
+
+### Scale Status in the Top Bar
+
+| Indicator | Meaning |
+|-----------|---------|
+| Weight readout (brown/orange text) | Scale connected; tap to tare |
+| "Scale not found" (red) | Tap to re-scan |
+| "Simulated scale" | No physical scale; using flow data |
+
+### Troubleshooting Connection Issues
+
+| Symptom | Solution |
+|---------|----------|
+| App says "no device found" | Close the de1app completely (it holds the BLE connection) |
+| Scale shows as "Simulated" | Close the de1app; then tap "Scale not found" to scan |
+| Connects then immediately disconnects | Disable battery optimization for Decenza; move tablet closer to machine |
+| Repeated reconnect loops | Power-cycle the DE1 |
+
+---
+
+## 3. The Idle Screen
+
+The idle screen is your home base in Decenza.
+
+> 📷 *[Screenshot: Full idle screen with labeled zones]*
+
+### Main Buttons
+
+Four operation buttons appear in the center row:
+
+| Button | Function | Double-tap / Long-press |
+|--------|----------|------------------------|
+| **Espresso** | Show profile pills; select to upload and start | Open full profile list / configuration |
+| **Steam** | Show steam preset pills | Open steam settings |
+| **Hot Water** | Show water preset pills | Open water settings |
+| **Flush** | Show flush preset pills | Open flush settings |
+
+**Tap once** → pills appear for quick selection  
+**Double-tap or long-press** → full settings/configuration screen
+
+> 📷 *[Screenshot: Idle screen with Espresso pill row expanded]*
+
+### Profile Pills
+
+When you tap Espresso, a row of **pill buttons** appears showing your favorited profiles. Tap a pill to upload that profile to the DE1. **Long-press** a pill to see a graph preview popup.
+
+### Status Bar (Top)
+
+- **Temperature** — group head temperature; double-tap to set a per-shot override
+- **Weight readout** — current scale weight; single-tap to tare, double-tap to open brew-by-ratio dialog
+- **Connection indicator** — machine online/offline
+- **Water level** — tank level (where supported)
+
+### Brew-by-Ratio Dialog
+
+Double-tap the weight readout to open this dialog:
+- Set **dose** (or tap "Get from scale" with an empty portafilter)
+- Set **ratio** (e.g., 1:2)
+- **Yield** calculates automatically, or override it manually
+
+---
+
+## 4. Profiles
+
+Profiles control how the DE1 pulls espresso shots.
+
+### Profile Types
+
+| Type | Description | Best for |
+|------|-------------|----------|
+| **D-Flow** | Flow-driven extraction with pressure limit, 3-phase | Conceptual "coffee-first" workflow |
+| **A-Flow** | Hybrid: pressure saturation then flow ramp, optional 2nd fill | Complex extractions |
+| **Pressure** | Classic pressure-controlled with preinfusion and decline | Traditional espresso |
+| **Flow** | Constant flow with pressure limiter | Consistent, reproducible pulls |
+| **Advanced** | Full frame-by-frame editor: every parameter per step | Expert dialing-in |
+
+Decenza auto-detects the correct editor from the profile title and type field.
+
+### Favorites and Pills
+
+Profiles you use regularly should be added to **favorites**. Favorites appear as pills on the idle screen for one-tap access.
+
+1. Double-tap the Espresso button → browse profiles → tap the **star icon** next to a profile
+2. Starred profiles appear in the pill row on the idle screen
+3. **Long-press** any pill to see a graph preview popup before committing
+
+> 📷 *[Screenshot: Profile list with star icons visible]*
+
+### Auto-Favorites
+
+Auto-Favorites (Settings → Shot History → enable "Auto-Favorites") tracks your unique **bean + profile combinations** from shot history and presents them as a dynamic pill row. One tap loads all settings — profile, dose, bean info, grinder — from a past shot.
+
+### Importing Profiles
+
+**From the DE1 app** (on the same tablet):  
+Double-tap Espresso → Import → **"Tablet"** — scans the de1app profile folder.
+
+**From a file** (JSON or TCL):  
+Double-tap Espresso → Import → **"Import File"** — file picker.
+
+**From Visualizer.coffee**:  
+Double-tap Espresso → Import → **"Visualizer"** (requires credentials in Settings).
+
+When importing, choose: **Add new** (no overwrites) or **Overwrite** (replaces profiles with matching names).
+
+### Editing Profiles
+
+1. Long-press or double-tap a pill on the idle screen to open the editor
+2. Alternatively: double-tap Espresso → find profile in list → open editor
+3. Adjust parameters; the profile graph updates live as you edit
+4. Press Back when done — choose: **Discard**, **Save As** (new name), or **Overwrite**
+
+To **create a new profile**: edit any existing profile and choose "Save As" with a new name.
+
+To **edit a non-favorited profile**: temporarily add it to favorites, edit it, then unfavorite.
+
+> 📷 *[Screenshot: Profile editor (Advanced mode) showing frame list]*
+
+### Built-in Profiles
+
+Decenza ships with the same built-in profiles as the de1app (Classic, Adaptive, Spring Lever, D-Flow variants, Cleaning/Descale, etc.). These can be updated via the **"Update All"** button that appears when a new app version includes profile changes.
+
+### Recommended Dose
+
+In the profile editor (top section), enable **"Recommended dose"** and enter a value. When this profile is selected, the dose is automatically set.
+
+---
+
+## 5. Espresso
+
+### Starting a Shot
+
+1. Tap the **Espresso pill** on the idle screen to select a profile
+2. On machines with a GHC (Group Head Controller): press the Espresso button on the machine
+3. On headless machines (no GHC): use the on-screen button, or keyboard shortcut **E**
+4. The screen switches to the shot graph view
+
+> 📷 *[Screenshot: EspressoPage with live shot in progress]*
+
+### Shot Graph
+
+During extraction, the graph shows:
+
+| Curve | Color | Description |
+|-------|-------|-------------|
+| Pressure | Blue | Pump pressure (bar) vs. profile target |
+| Flow | Green | Water flow rate (mL/s) vs. profile target |
+| Temperature | Orange | Brew water temperature (°C) |
+| Weight | Brown | Cup weight from scale (g) |
+| Target weight | Dashed | SAW stop target |
+
+**Frame markers** (vertical lines) mark transitions between profile frames.
+
+Tap any legend item (v1.5.5+) to toggle that curve on/off.
+
+> 📷 *[Screenshot: Shot graph with labeled curves and frame markers]*
+
+### Stop-at-Weight (SAW)
+
+SAW sends a stop command to the DE1 just before the target weight is reached, compensating for drip that continues after the pump stops.
+
+From **v1.2.11**, **Adaptive SAW** automatically learns your scale's characteristic lag after 4–5 shots and converges to ±0.3g accuracy. View or reset the learned value in Settings → Options → SAW calibration.
+
+**To set the target weight**:
+- Set it in the profile editor (yield/target weight field), or
+- Use the brew-by-ratio dialog (double-tap the weight readout)
+
+### Stop-at-Volume (SAV)
+
+SAV uses the DE1's internal flow measurement. Set the target volume in the profile editor. Set to **0 to disable**. SAV and SAW are independent — whichever triggers first stops the shot.
+
+### Temperature Override
+
+Double-tap the temperature display on the idle screen to set a per-shot temperature override. An override indicator appears; tap and press "Clear" to remove it.
+
+### Post-Shot Review
+
+After a shot completes, the post-shot review screen appears. Enter:
+- Enjoyment rating
+- Dose and yield (if not already auto-captured)
+- TDS (and EY auto-calculates)
+- Bean and grinder notes
+- Free-form tasting notes
+
+You can also edit any historical shot later by tapping it in Shot History.
+
+> 📷 *[Screenshot: Post-shot review screen with metadata fields]*
+
+---
+
+## 6. Steam
+
+### Steaming Workflow
+
+1. Tap the **Steam pill** on the idle screen
+2. The DE1 heats the steam boiler to the configured temperature
+3. A progress bar shows warm-up (when current temp < target − 5°C)
+4. Insert the steam wand into the milk pitcher
+5. On the GHC: press the Steam button to begin
+6. Steam runs until the configured time expires or you stop it manually
+7. Remove the pitcher, wipe the wand
+8. Press Stop on the GHC — the DE1 **automatically purges the steam wand**
+
+> 📷 *[Screenshot: SteamPage showing temperature progress bar]*
+
+### Steam Presets
+
+Manage steam configurations in **Settings → Steam → Pitcher Presets**. Each preset has:
+- **Name** (e.g., "Small pitcher", "Cortado")
+- **Temperature** — target steam heater temp (typically 140–160°C)
+- **Duration** — auto-stop timeout (seconds)
+
+Presets appear as pills on the idle screen. Tap a pill to load it and begin heating.
+
+### Auto-Flush After Steaming
+
+From **v1.2.0**: enable **"Steam wand auto-flush"** in Settings → Preferences. The purge runs automatically after a configurable delay without requiring a GHC button press.
+
+**"Headless — Single press to stop & purge"**: Combines stop and purge into one button press. Useful for machines without a GHC and for anyone who prefers one-step cleanup.
+
+### Steam Heater Management
+
+**"Keep heater on when idle"** (Settings → Preferences):
+
+| Setting | Behavior |
+|---------|----------|
+| **Enabled** (default) | Steam boiler stays warm during idle — faster start |
+| **Disabled** | Boiler turns off when idle — saves energy, adds heat-up wait |
+
+---
+
+## 7. Hot Water and Flush
+
+### Hot Water
+
+Tap the **Hot Water pill** to dispense. Long-press to choose a preset or configure:
+- **Temperature** — typically 92–95°C
+- **Volume** — amount to dispense (mL)
+- **Duration** — safety timeout
+
+Manage presets in **Settings → Water**.
+
+### Flush
+
+Tap the **Flush pill** to flush the group head. Configure in **Settings → Flush**:
+- **Flow Rate** — how fast water flows (high = more aggressive clean)
+- **Duration** — how long to flush (typically 3–10 seconds)
+
+Multiple flush presets are supported for different cleaning intensities.
+
+---
+
+## 8. Shot History
+
+### Accessing Shot History
+
+Tap the **History button** on the idle screen, or browse via the web interface at `http://<tablet-ip>:8888`.
+
+> 📷 *[Screenshot: Shot history list]*
+
+### Searching and Filtering
+
+**Text search**: search by bean name, profile name, roaster, grinder, or notes.
+
+**Numeric filter syntax** (v1.5.5+):
+
+| Expression | Meaning |
+|-----------|---------|
+| `rating>80` | Enjoyment rating above 80 |
+| `dose>17` | Dose over 17g |
+| `yield<40` | Yield less than 40g |
+| `tds>9` | TDS above 9% |
+| `ey>19` | Extraction yield above 19% |
+
+Combine: `"Blonde" rating>80` finds shots with "Blonde" bean rated over 80.
+
+### Comparing Shots
+
+Select up to **3 shots** from the history list → tap **Compare**. The comparison view overlays all graphs and shows a side-by-side data table with differences highlighted.
+
+> 📷 *[Screenshot: Shot comparison with overlaid pressure/flow curves]*
+
+### Loading from History
+
+Tap a shot → press **"Load"**. This restores the profile and all bean/grinder settings from that shot, making it the active configuration for the next shot.
+
+### Visualizer.coffee Upload
+
+1. Enter your Visualizer API key in **Settings → History** (or via the web interface Settings page)
+2. Enable **"Auto-upload"** to send each shot automatically
+3. Or tap the upload icon on any individual shot to upload manually
+
+All DYE metadata (bean, grinder, enjoyment, notes) is included in the upload.
+
+### AI Shot Analysis
+
+From any shot detail view, tap the **AI button** to discuss that shot with the AI assistant. The AI receives the full shot data as context.
+
+---
+
+## 9. Layout Editor
+
+The Layout Editor (v1.3.0+) lets you customize every zone of the idle screen.
+
+Access: **Settings → Layout**, or the web interface burger menu → **Layout Editor**.
+
+> 📷 *[Screenshot: Layout Editor showing drag-and-drop widget panel]*
+
+### Available Zones
+
+- **Top bar**: Status indicators
+- **Left / Center / Right zones**: Main content area
+- **Bottom bar**: Action buttons, settings, history shortcut
+
+### Available Widgets
+
+| Widget | Description |
+|--------|-------------|
+| Action Buttons (Espresso/Steam/Water/Flush) | Main operation buttons with pill rows |
+| Temperature | Group head temperature readout |
+| Weight | Scale weight readout |
+| Water Level | Tank level indicator |
+| Online Status | Connection indicator |
+| Custom Text | HTML text with template variables |
+| Weather | 4-hour compact or 24-hour scrollable forecast |
+| Flip Clock | Retro split-flap clock display |
+| Spacer | Empty space for layout control |
+
+### Custom Text Widget
+
+The Custom Text widget supports **template variables** for live data:
+
+| Variable | Description |
+|----------|-------------|
+| `%TEMP%` | Group head temperature (°C) |
+| `%STEAM_TEMP%` | Steam temperature (°C) |
+| `%PRESSURE%` | Current pressure (bar) |
+| `%FLOW%` | Current flow rate (mL/s) |
+| `%WEIGHT%` | Current scale weight (g) |
+
+Example:
+```html
+<span style="color:orange; font-size:48px; font-weight:bold">%STEAM_TEMP%°</span>
+<br><span style="color:grey; font-size:18px">Steam Temperature</span>
+```
+
+The AI assistant can generate custom text HTML for you — describe what you want and it will write the code.
+
+### Community Widget Library
+
+The Widget Library (v1.4.1+) in the web interface lets you browse, download, and share layout widgets with the community through decenza.coffee.
+
+---
+
+## 10. Screensavers
+
+Screensavers activate after a configurable idle timeout.
+
+**Available screensavers:**
+
+| Type | Description |
+|------|-------------|
+| **Video/Images** | Loops uploaded videos and images |
+| **Flip Clock** | Retro split-flap clock |
+| **3D Pipes** | Windows 95-style animated pipes |
+| **Shot Map** | Live community map from decenza.coffee |
+| **CRT/Pip-Boy** | Retro CRT color effect (v1.5.5+) |
+| **Turn off display** | Blank screen (most power-efficient) |
+
+Configure in **Settings → Screensaver**:
+- Select type(s) to use
+- Set idle timeout before activation
+- Override the Android screen-off timeout (prevents the OS from going dark before the screensaver starts)
+
+### Uploading Custom Media
+
+1. Enable the web server: **Settings → Data → Enable Server**
+2. Open `http://<tablet-ip>:8888` in a browser
+3. Burger menu → **Upload images**
+4. Uploaded content rotates in the screensaver
+
+### Screensavers as Layout Widgets
+
+From v1.4.1, non-video screensavers (including the flip clock) are also available as **layout widgets**, so you can display them directly on the idle screen.
+
+---
+
+## 11. AI Assistant
+
+### Setup
+
+1. Go to **Settings → AI**
+2. Choose a provider:
+   - **Anthropic (Claude)** — Recommended; strong espresso reasoning
+   - **OpenAI (ChatGPT)** — Widely used alternative
+   - **Google Gemini** — Budget option
+   - **OpenRouter** — Access multiple models via one API key
+   - **Ollama** — Local/offline AI at no API cost
+3. Enter your **API key** (obtained from the provider's developer console)
+4. Tap **"Test Connection"** to verify
+5. Optionally enable **"Auto-show after shot"** for automatic dial-in suggestions
+
+### Using the Dialing Assistant
+
+The AI assistant is accessible from:
+- Shot detail views (tap the AI button)
+- The post-shot review screen
+- A dedicated chat button (if added to the layout)
+
+The AI receives your full shot data as context — curves, profile, bean info, history — and can suggest grind adjustments, temperature changes, or profile switches.
+
+From **v1.2.9**, conversation history persists across app restarts for multi-session dialing-in.
+
+### MCP Server (Advanced: AI Agent Control)
+
+From **v1.6.0**, Decenza includes a **Model Context Protocol (MCP) server** that lets external AI agents like Claude Desktop read machine state, access shot history, and control the machine.
+
+**Setup**:
+1. **Settings → AI → MCP Server** → enable it
+2. A WebSocket URL is shown (e.g., `ws://192.168.1.100:8888/mcp`)
+3. On your Mac or Windows computer, run the installer included in the GitHub release (installs the Claude Desktop integration automatically)
+4. Ask Claude: "What can you do with my DE1?" to explore available tools
+
+Configure **Access Level**: Monitor Only, Control, or Full Automation.
+
+---
+
+## 12. Web Server (Remote Access)
+
+### Enabling
+
+**Settings → Data → Enable Server** → toggle on. The IP address and port (default 8888) are shown.
+
+Access from any browser on the same network: `http://<tablet-ip>:8888`
+
+> 📷 *[Screenshot: Web interface shot history view]*
+
+### Features
+
+| Feature | How to access |
+|---------|--------------|
+| Shot history (browse, search, graphs) | Main page |
+| Layout Editor | Burger menu → Layout Editor |
+| Community widget library | Burger menu → Widget Library |
+| Upload images/videos for screensaver | Burger menu → Upload images |
+| Backup (full data ZIP download) | Burger menu → Backup |
+| Restore from backup | Burger menu → Restore |
+| Debug logs | Burger menu → Debug |
+| AI settings, Visualizer credentials | Settings panel |
+| App update (upload APK) | Burger menu → Update app |
+
+### Security (HTTPS + TOTP)
+
+From **v1.5.5**, secure the web server for internet access:
+
+1. Enable **HTTPS** in server settings
+2. Set up **TOTP** (a 2-factor authentication code from an authenticator app like Google Authenticator)
+3. Access now requires the TOTP code on each login
+
+---
+
+## 13. Automation
+
+### MQTT (Home Automation)
+
+Decenza can publish machine state to an MQTT broker (e.g., Home Assistant, Node-RED).
+
+**Configure in Settings → Options → MQTT:**
+- Broker address and port
+- Username/password (if required)
+- Base topic prefix (e.g., `decenza`)
+
+**Published topics:**
+- `decenza/phase` — current machine phase ("idle", "heating", "ready", "espresso", etc.)
+- `decenza/pressure` — pressure (bar)
+- `decenza/flow` — flow rate (mL/s)
+- `decenza/temperature` — brew water temperature (°C)
+- `decenza/water_level` — tank level
+
+**Remotely switch profiles** (v1.2.9+): publish a profile name to `decenza/profile/set`.
+
+### Auto-Wake / Auto-Sleep
+
+Schedule the DE1 to turn on and off automatically.
+
+**Settings → Preferences → Auto-Wake:**
+- Set a **wake time** (e.g., 7:00 AM)
+- Set a **keep-awake window** (e.g., stay on until 8:30 AM)
+- Set an **auto-sleep time**
+- Choose which days of the week
+
+Both the normal idle timer and the keep-awake window must expire before the machine goes to sleep — this prevents the machine from sleeping mid-morning just because nobody pulled a shot for 20 minutes.
+
+### Decenza Pocket (Companion App)
+
+**Decenza Pocket** ([GitHub releases](https://github.com/Kulitorum/DecenzaPocket/releases)) is a separate Android/iOS app for remote monitoring and control:
+
+- Wake or sleep the machine from anywhere in the world (after initial WiFi pairing)
+- View a live screenshot of the tablet
+- Home-screen widget for one-tap power toggle
+
+**Setup**: Install Pocket on your phone and connect to the same WiFi as the tablet — the devices pair automatically. After pairing, Pocket works over the internet.
+
+---
+
+## 14. Data Management
+
+### Device-to-Device Transfer
+
+Transfer all data (profiles, shots, settings, AI conversations) between two Decenza devices over WiFi — works across platforms (Android → iOS, Android → Windows, etc.).
+
+1. **Source device**: Settings → Data → **Enable Server**
+2. **Target device**: Settings → Data → **Search for Devices**
+3. Select the source device from the list
+4. Choose what to import: **All**, or individually (Profiles, Shots, Settings, Media, AI history)
+5. Tap **Import** — data transfers over WiFi
+
+### Backup and Restore
+
+**Automatic backups** (v1.5.5+): Decenza backs up all data daily. Backups survive app reinstalls.
+
+**Manual backup**: Web interface burger menu → **Backup** → download a `.zip` file.
+
+**Restore**: Web interface burger menu → **Restore** → upload a `.zip` → select which data types to restore.
+
+### Importing from the DE1 App
+
+**Profiles**: Double-tap Espresso → Import → **"Tablet"** — scans the de1app profile folder on the same device.
+
+**Shot history**: Settings → Data → **Import from DE1 App** — converts de1app shot files to Decenza's SQLite database, including all DYE metadata.
+
+### Obsidian Integration
+
+From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your Obsidian vault. Find it in the GitHub repository under `obsidian-plugin/`. Connect it to Decenza's REST API over your local network.
+
+---
+
+## 15. Settings Reference
+
+### Connections
+
+- **Bluetooth Devices** — scan, connect, and manage paired DE1, scales
+- **BLE Health Refresh** — reconnect all BLE devices on each wake from sleep (adds ~5s to wake time; prevents BLE stack issues)
+
+### Preferences / Options
+
+- **Keep heater on when idle** — steam boiler temperature during idle
+- **Steam wand auto-flush** — auto-purge after steaming; configurable delay
+- **Headless — Single press to stop & purge** — one-button stop + purge
+- **Auto-Wake** — scheduled wake/sleep times
+- **Idle sleep timeout** — auto-sleep after inactivity
+
+### Shot History
+
+- **Auto-Favorites** — enable dynamic pill row from recent bean+profile combinations
+- **Auto-upload to Visualizer** — send each shot automatically
+
+### AI
+
+- **Provider** — OpenAI, Anthropic, Gemini, OpenRouter, Ollama
+- **API Key** — stored locally, never uploaded
+- **Model** — provider-specific model selection
+- **MCP Server** — enable for external AI agent control
+- **Auto-show after shot** — dial-in suggestions after each extraction
+
+### Data
+
+- **Enable Server** — web server toggle; shows IP and port
+- **Search for Devices** — device-to-device transfer
+- **Backup Now / Restore** — manual backup/restore
+
+### Theme
+
+- Color customization and palette generator (see [Themes](#16-themes-and-language))
+
+### Update
+
+- **Current version** — read-only
+- **Check for updates** — manual check
+- **Enable beta versions** — opt into pre-release builds
+
+### Language
+
+- System language or manual override
+- Browse and customize individual translation strings
+
+### Accessibility
+
+- Text-to-Speech enable/disable
+- Tick sounds during extraction
+- Phase announcement settings
+
+---
+
+## 16. Themes and Language
+
+### Changing the Theme
+
+Go to **Settings → Theme**. Adjust:
+- **Primary color** — accent color for buttons and highlights
+- **Background and surface colors**
+- **Text color**
+
+Use the **random color palette generator** to get a harmonious AI-designed color scheme. Colors are adjustable via HSL sliders or hex code input.
+
+> 📷 *[Screenshot: Theme settings with color sliders]*
+
+### Language
+
+Decenza is translated into approximately 66 languages and automatically uses your device's system language. To override: **Settings → Language**.
+
+To customize individual translation strings (fix a translation, localize a term): **Settings → Language → "Browse and customize strings"**.
+
+---
+
+## 17. Accessibility
+
+### TalkBack (Android) and VoiceOver (iOS)
+
+Decenza provides full screen reader support. Blind users can operate the machine completely independently.
+
+**Interaction model:**
+- **First tap** — announces the element's label, value, and state
+- **Second tap** — activates the element
+
+This means navigating the app feels natural with TalkBack/VoiceOver's standard swipe-to-next/previous gestures.
+
+**During extraction:** Value inputs announce the parameter name and units when changed (e.g., "Brew temperature: 93°C"). Each profile frame transition is signaled with a configurable **tick sound**.
+
+**Configuring accessibility:**
+- **Settings → Accessibility** — enable/disable TalkBack integration, audio feedback, tick sounds, and specific announcements
+
+### Font Scaling
+
+Go to **Settings → Accessibility → Font Size** to scale all UI text. Each page also has an individual **zoom setting** in the Layout Editor.
+
+---
+
+## 18. Troubleshooting
+
+### Cannot Connect to DE1
+
+1. Fully close the de1app (not just minimize)
+2. Wake the DE1 (press its power button)
+3. Restart Decenza
+4. Check Bluetooth is enabled on the tablet
+5. Check Location permission is granted (required for BLE on Android): Android Settings → Apps → Decenza → Permissions
+6. Disable battery optimization for Decenza
+
+### Cannot Connect to Scale
+
+1. Ensure the scale is on and in pairing mode
+2. Tap the "Scale not found" banner in the top bar
+3. Or: Settings → Connections → Scan Devices
+4. Make sure the de1app is fully closed
+5. Some scales require being within 30cm for initial pairing
+
+### Graphs Not Appearing During Shots
+
+1. Verify DE1 connection shows firmware version in Settings → Connections
+2. Check Location and Bluetooth permissions
+3. Disable battery optimization for Decenza
+4. If Android Developer Options has animation scales set to 0x, restore them to 1x
+5. Reinstall from the latest APK
+
+### Shots Stop Unexpectedly Early
+
+Check the profile's **stop-at-volume (SAV)** and **stop-at-weight (SAW)** settings in the profile editor. A value of **0 disables** that stop condition. If both are non-zero, whichever triggers first stops the shot.
+
+### Purple Flashing Group Head
+
+The DE1 received an empty or invalid profile. Re-import your profiles from the profile list using the **Overwrite** option.
+
+### App Behaves Strangely After Update
+
+Reinstall the APK directly from the [GitHub releases page](https://github.com/Kulitorum/Decenza/releases) for a clean install.
+
+### Getting Debug Logs
+
+1. **Settings → Data → Enable Server**
+2. Open `http://<tablet-ip>:8888` in a browser
+3. Burger menu → **Debug** → Download Log (system log)
+4. For shot-specific issues: open a shot in the web interface → debug log link at the bottom of the shot page
+
+### Submitting Bug Reports
+
+Open an issue at **https://github.com/Kulitorum/Decenza/issues**. Include:
+- Decenza version number
+- Device model and Android/iOS version
+- Steps to reproduce
+- System debug log
+- Shot debug log (if shot-related)
+- Screenshot or screen recording if helpful
+
+---
+
+## Appendix A: Keyboard Shortcuts
+
+For desktop (Windows, macOS, Linux) or users with Bluetooth/USB keyboards attached to a tablet:
+
+| Key | Action |
+|-----|--------|
+| **E** | Start Espresso |
+| **S** | Start Steam |
+| **W** | Start Hot Water |
+| **F** | Start Flush |
+| **Space** | Stop current operation / Go to Idle |
+| **P** | Sleep machine |
+
+---
+
+## Appendix B: Glossary
+
+| Term | Definition |
+|------|------------|
+| **BLE** | Bluetooth Low Energy — wireless protocol used by the DE1 and scales |
+| **D-Flow** | Profile type: flow-driven extraction with pressure limit |
+| **A-Flow** | Profile type: hybrid pressure-then-flow extraction |
+| **SAW** | Stop-At-Weight — stops the shot when scale reaches target yield |
+| **SAV** | Stop-At-Volume — stops the shot when DE1 flow sensor reaches target volume |
+| **GHC** | Group Head Controller — the physical buttons on the DE1 machine |
+| **Headless** | A DE1 without a GHC; the app or web server provides all control |
+| **DYE** | Describe Your Espresso — metadata standard (bean, grinder, tasting notes) |
+| **MQTT** | Message Queuing Telemetry Transport — IoT/home-automation protocol |
+| **MCP** | Model Context Protocol — standard for AI agents to interact with tools |
+| **Visualizer.coffee** | Community website for sharing and analyzing espresso shot data |
+| **Frame** | One extraction step; a profile can have multiple frames run sequentially |
+| **Recipe Profile** | A profile created in a visual editor (D-Flow, A-Flow, Pressure, Flow) |
+| **Auto-Favorites** | Dynamic pill row populated from recent bean+profile combinations in history |
+
+---
+
+## Appendix C: Supported Scales
+
+Decenza supports 13+ Bluetooth scales, including:
+
+- Decent Scale
+- Skale (v1 and v2)
+- Acaia Lunar / Pearl / Pyxis
+- Felicita Arc and others
+- Eureka Precisa
+- Bookoo
+- Hario V60
+- Weightman
+- And more (community-contributed)
+
+If your scale is not listed, check the [GitHub issues page](https://github.com/Kulitorum/Decenza/issues) — community members have contributed support for additional models.
+
+---
+
+## Appendix D: File Locations (Advanced)
+
+For users who need to access Decenza's files directly:
+
+| Data | Path |
+|------|------|
+| Profiles | `{AppData}/profiles/` (`.json` files) |
+| Shot database | `{AppData}/shots.db` (SQLite) |
+| Settings | `{AppData}/settings.json` |
+| Debug logs | `{AppData}/debug.log` |
+| Media | `{AppData}/media/` |
+
+**Platform-specific AppData paths:**
+- **Android**: `/data/data/io.github.kulitorum.decenza_de1/` (requires root to access directly; use app's Backup feature instead)
+- **iOS**: In the app's sandboxed container (use app's Backup feature)
+- **macOS**: `~/Library/Application Support/io.github.kulitorum.decenza_de1/`
+- **Windows**: `%APPDATA%\Kulitorum\Decenza\`
+- **Linux**: `~/.local/share/Kulitorum/Decenza/`
+
+> On Android and iOS, direct file access is restricted by OS sandboxing. Use Decenza's built-in Backup/Restore and Import/Export features instead of accessing files directly.
+
+---
+
+*For the latest changes, community discussion, and bug reports, visit the [GitHub repository](https://github.com/Kulitorum/Decenza).*
