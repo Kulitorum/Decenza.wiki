@@ -1,7 +1,5 @@
 # Decenza User Manual
 
-> 📷 *Screenshots are marked throughout — these will be filled in as they are captured.*
-
 ---
 
 ## Table of Contents
@@ -48,8 +46,6 @@ Decenza is available for multiple platforms. Follow the guide for your device.
    - **Files** — for importing profiles and managing backups
 5. Exclude Decenza from battery optimization: Android Settings → Battery → Battery Optimization → Decenza → "Don't optimize"
 
-> 📷 *[Screenshot: Android permission prompts on first launch]*
-
 #### iOS
 
 1. Open the App Store and search for **"Decenza"**
@@ -68,8 +64,6 @@ Decenza is available for multiple platforms. Follow the guide for your device.
 ### First Launch
 
 On first launch, Decenza opens to the idle screen and starts scanning for your DE1 via Bluetooth. If the de1app was previously running, **close it completely** first — only one app can hold the Bluetooth connection at a time.
-
-![Idle screen](images/idle-screen.png)
 
 ### Automatic Updates
 
@@ -130,19 +124,25 @@ The idle screen is your home base in Decenza.
 
 ![Idle screen](images/idle-screen.png)
 
-### Main Buttons
+### Tap Interactions
 
-Four large buttons occupy the center of the screen:
+Decenza uses a consistent tap vocabulary throughout the app. Learning these gestures once means you can navigate any screen:
 
-| Button | Function | Double-tap / Long-press |
-|--------|----------|------------------------|
-| **Espresso** | Show profile pills; select to upload and start | Open full profile list / configuration |
-| **Steam** | Show steam preset pills | Open steam settings |
-| **Beans** | Show bean preset pills | Open full bean / grinder settings |
-| **Hot Water** | Show water preset pills | Open water settings |
+| Gesture | Typical effect |
+|---------|---------------|
+| **Single tap** | Quick action — show pills, select a preset, tare the scale |
+| **Double-tap** | Open the full settings or configuration screen for that element |
+| **Long-press** | Same as double-tap in most places; also used to reveal a preview (e.g., long-press a profile pill to see its graph before loading it) |
 
-**Tap once** → pills appear for quick selection  
-**Double-tap or long-press** → full settings/configuration screen
+**Key examples on the idle screen:**
+
+| Element | Single tap | Double-tap / Long-press |
+|---------|-----------|------------------------|
+| Espresso button | Show favorited profile pills | Open full profile list |
+| Steam / Beans / Hot Water | Show preset pills | Open full settings for that function |
+| A profile or preset pill | Load it onto the machine | Preview its graph |
+| Temperature readout | — | Set a per-shot temperature override |
+| Weight readout | Tare the scale | Open brew-by-ratio dialog |
 
 > **Note:** Flush is accessible from the **bottom bar** (not a main tile), along with History, Favorites, and Settings.
 
@@ -293,6 +293,10 @@ Fields available:
 - **Stop at** — stop-at-weight target (g)
 - **Grinder / Burrs** — grinder and burr set for DYE metadata
 
+### Temperature Override
+
+You can also set a temperature override without opening the Brew Settings dialog: double-tap the temperature display on the idle screen. An override indicator appears next to the readout; tap it and press **Clear** to remove the override.
+
 ### Starting a Shot
 
 1. Tap the **Espresso pill** on the idle screen to select a profile
@@ -310,15 +314,7 @@ Tap the chart icon (top-right) to toggle between **Shot Chart** and **Cup Fill**
 
 The bottom bar shows real-time readouts: Time, Pressure (with target), Flow (mL/s), Temperature (°C), Weight flow (g/s), and current weight vs. target. **+10g** adds 10g to the SAW target on the fly; **Skip** advances to the next profile frame immediately.
 
-**Cup Fill** — 3D animated cup that fills as espresso pours:
-
-![Live espresso cup fill view showing coffee filling a glass cup with current and target weight](images/espresso-live-cup.png)
-
-The current phase label (e.g. "rise and hold") appears top-left. Tap the chart icon to switch back to the graph.
-
-### Shot Graph
-
-During extraction, the graph shows:
+The curves shown are:
 
 | Curve | Color | Description |
 |-------|-------|-------------|
@@ -328,11 +324,13 @@ During extraction, the graph shows:
 | Weight | Brown | Cup weight from scale (g) |
 | Target weight | Dashed | SAW stop target |
 
-**Frame markers** (vertical lines) mark transitions between profile frames.
+**Frame markers** (vertical lines) mark transitions between profile frames. Tap any legend item (v1.5.5+) to toggle that curve on/off.
 
-Tap any legend item (v1.5.5+) to toggle that curve on/off.
+**Cup Fill** — 3D animated cup that fills as espresso pours:
 
-> 📷 *[Screenshot: Shot graph with labeled curves and frame markers]*
+![Live espresso cup fill view showing coffee filling a glass cup with current and target weight](images/espresso-live-cup.png)
+
+The current phase label (e.g. "rise and hold") appears top-left. Tap the chart icon to switch back to the graph.
 
 ### Stop-at-Weight (SAW)
 
@@ -347,10 +345,6 @@ From **v1.2.11**, **Adaptive SAW** automatically learns your scale's characteris
 ### Stop-at-Volume (SAV)
 
 SAV uses the DE1's internal flow measurement. Set the target volume in the profile editor. Set to **0 to disable**. SAV and SAW are independent — whichever triggers first stops the shot.
-
-### Temperature Override
-
-Double-tap the temperature display on the idle screen to set a per-shot temperature override. An override indicator appears; tap and press "Clear" to remove it.
 
 ### Post-Shot Review
 
@@ -447,25 +441,7 @@ Tap **Flush** in the **bottom bar** to flush the group head. You can configure p
 
 ## 8. Shot History
 
-### Shot Graph
-
-The shot detail page shows the full extraction graph with labeled curves and frame markers.
-
-![Shot detail graph showing pressure, flow, temp, weight curves with frame labels](images/shot-detail-graph.png)
-
-Tap any legend dot to toggle that curve on/off. The bottom bar shows **AI Advice** (dial-in suggestions) and **Discuss** (open-ended AI chat about this shot).
-
-### Shot Metadata
-
-Scroll down below the graph to see the shot summary — duration, dose, output, ratio, rating, phase summary, beans, and grinder info.
-
-![Shot detail metadata showing dose, output, ratio, beans and grinder info](images/shot-detail-metadata.png)
-
-- **Re-Upload** — re-send to Visualizer.coffee
-- **View Debug Log** — BLE frame-level log for troubleshooting
-- **Delete Shot** — permanently removes the shot
-
-### Accessing Shot History
+### Browsing Shot History
 
 Tap the **History button** on the idle screen, or browse via the web interface at `http://<tablet-ip>:8888`.
 
@@ -499,6 +475,22 @@ Type in the search bar to filter by bean name, profile, roaster, grinder, or not
 **Combine with text**: `ethiopia dose:18 channeling:yes`
 
 Tap a keyword in the dialog to insert it into the search bar. Tap **Save** to save the current search as a preset; **Saved** to recall saved searches.
+
+### Viewing a Shot
+
+Tap **>** on any history row to open the shot detail. The full extraction graph shows labeled curves and frame markers:
+
+![Shot detail graph showing pressure, flow, temp, weight curves with frame labels](images/shot-detail-graph.png)
+
+Tap any legend dot to toggle that curve on/off. The bottom bar shows **AI Advice** (dial-in suggestions) and **Discuss** (open-ended AI chat about this shot).
+
+Scroll down below the graph to see the shot summary — duration, dose, output, ratio, rating, phase summary, beans, and grinder info:
+
+![Shot detail metadata showing dose, output, ratio, beans and grinder info](images/shot-detail-metadata.png)
+
+- **Re-Upload** — re-send to Visualizer.coffee
+- **View Debug Log** — BLE frame-level log for troubleshooting
+- **Delete Shot** — permanently removes the shot
 
 ### Comparing Shots
 
@@ -699,20 +691,8 @@ The burger menu (☰, top-right) gives access to everything else:
 | Restore Backup | Restore from a ZIP |
 | AI Conversations | Browse AI chat history |
 | Debugging Tools | View/download debug logs |
-
-### Features
-
-| Feature | How to access |
-|---------|--------------|
-| Shot history (browse, search, graphs) | Main page |
-| Layout Editor | Burger menu → Layout Editor |
-| Community widget library | Burger menu → Widget Library |
-| Upload images/videos for screensaver | Burger menu → Upload images |
-| Backup (full data ZIP download) | Burger menu → Backup |
-| Restore from backup | Burger menu → Restore |
-| Debug logs | Burger menu → Debug |
-| AI settings, Visualizer credentials | Settings panel |
-| App update (upload APK) | Burger menu → Update app |
+| Community Widget Library | Browse, download, and share layout widgets |
+| Update App | Upload a new APK directly from the browser |
 
 ### Security (HTTPS + TOTP)
 
@@ -777,6 +757,8 @@ Both the normal idle timer and the keep-awake window must expire before the mach
 ### History & Data Settings
 
 ![History & Data settings showing shot history, backup, share data, and export options](images/settings-history-data.png)
+
+This settings tab centralizes all data management: Auto-Favorites, Auto-Upload to Visualizer, device-to-device transfer, backup/restore, and DE1 app import.
 
 ### Device-to-Device Transfer
 
