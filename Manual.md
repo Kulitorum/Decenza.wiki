@@ -408,7 +408,7 @@ Tap **Flush** in the **bottom bar** to flush the group head. You can configure p
 - **Duration** — how long to flush (e.g., 3–10 seconds)
 - **Flow Rate** — how fast water flows (high = more aggressive clean)
 
-> 📷 *[Screenshot: Flush settings page with Quick, Normal, and Thorough presets]*
+![Flush page showing Quick, Normal, Thorough presets with Duration and Flow Rate controls](images/flush.png)
 
 ---
 
@@ -436,23 +436,36 @@ Scroll down below the graph to see the shot summary — duration, dose, output, 
 
 Tap the **History button** on the idle screen, or browse via the web interface at `http://<tablet-ip>:8888`.
 
-> 📷 *[Screenshot: Shot history list with search, sort controls and Load buttons]*
+![Shot history list showing search bar, Keywords button, and shot entries with Load/E/> buttons](images/shot-history.png)
+
+Each row shows date/time, profile name, bean (grind setting), dose → yield, duration, and upload status (☁ = uploaded to Visualizer). Tap **Load** to restore all settings from that shot. Tap **E** to edit the shot's metadata. Tap **>** to open the full shot detail.
+
+Check multiple shots (tap the checkbox on the left) to enable **Compare** mode.
 
 ### Searching and Filtering
 
-**Text search**: search by bean name, profile name, roaster, grinder, or notes.
+Type in the search bar to filter by bean name, profile, roaster, grinder, or notes. Tap **Keywords** for the full search syntax reference:
 
-**Numeric filter syntax** (v1.5.5+):
+![Search Syntax dialog showing keyword filters for rating, dose, yield, time, tds, ey, and quality flags](images/shot-history-search.png)
 
-| Expression | Meaning |
-|-----------|---------|
-| `rating>80` | Enjoyment rating above 80 |
-| `dose>17` | Dose over 17g |
-| `yield<40` | Yield less than 40g |
-| `tds>9` | TDS above 9% |
-| `ey>19` | Extraction yield above 19% |
+**Numeric keyword syntax:**
 
-Combine: `"Blonde" rating>80` finds shots with "Blonde" bean rated over 80.
+| Keyword | Field | Example |
+|---------|-------|---------|
+| `rating:` | Enjoyment (0–100) | `rating:70+` |
+| `dose:` | Dose weight (g) | `dose:16-18` |
+| `yield:` | Yield weight (g) | `yield:30-40` |
+| `time:` | Duration (seconds) | `time:25-35` |
+| `tds:` | TDS | `tds:1.3-1.5` |
+| `ey:` | Extraction yield (%) | `ey:18-22` |
+
+**Quality flag keywords:** `channeling:yes`, `temp:yes`, `grind:yes`, `skipframe:yes`
+
+**Range syntax**: `N` (exact), `N-M` (range), `N+` (minimum)
+
+**Combine with text**: `ethiopia dose:18 channeling:yes`
+
+Tap a keyword in the dialog to insert it into the search bar. Tap **Save** to save the current search as a preset; **Saved** to recall saved searches.
 
 ### Comparing Shots
 
