@@ -833,7 +833,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 ### Calibration
 
-![Calibration settings showing Weight Stop Timing, Heater Calibration, virtual scale, Steam Health](images/settings-calibration-2.png)
+![Calibration settings showing flow calibration, Weight Stop Timing, Heater Calibration, and Steam Health](images/settings-calibration-1.png)
 
 - **Weight Stop Timing** — learned lead time for Stop-at-Weight; tap Reset to clear
 - **Heater Calibration** — configure steam heater warm-up for consistent temperature
