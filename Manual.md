@@ -73,6 +73,8 @@ On first launch, Decenza opens to the idle screen and starts scanning for your D
 
 Decenza checks GitHub Releases for new versions and shows a prompt when an update is available. You can also update via the web interface (see [Web Server](#12-web-server-remote-access)). iOS updates go through the App Store and typically arrive 2–3 days after other platforms.
 
+To opt into **beta releases**, go to **Settings → About** and enable **"Include beta versions"**. Beta builds contain the latest features and fixes but may have rough edges — they are intended for users who want to stay on the cutting edge and are comfortable with the occasional issue. For a stable daily driver, leave this off and stick to full releases.
+
 Decenza is free and open source (Android, macOS, Windows, Linux). The source code is at [github.com/Kulitorum/Decenza](https://github.com/Kulitorum/Decenza).
 
 ---
