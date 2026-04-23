@@ -202,6 +202,31 @@ The idle screen shows four main operation buttons: Espresso, Steam, Hot Water, a
 ### Q: How do I change what's shown on the idle screen?
 From v1.3.0, the **Layout Editor** lets you freely configure the idle screen. Access it via Settings → Layout, or the web interface burger menu → Layout Editor. Widgets include action buttons, temperature, weight, weather, custom text (supports HTML and template variables like `%TEMP%`, `%STEAM_TEMP%`, `%PRESSURE%`), flip clock, and more. → [Manual: Layout Editor](Manual#9-layout-editor)
 
+### Q: I have a headless DE1 (no physical GHC buttons). How do I start and stop operations?
+
+A **headless** DE1 has no Group Head Controller — the app is the sole control surface. Decenza handles this fully:
+
+**Starting operations from the screen:**
+1. **Single-tap** any of the four operation buttons (Espresso, Steam, Hot Water, Flush) — the pill row for that function slides out showing your presets
+2. Tap a pill to start:
+   - Already-selected pill (highlighted): one tap starts immediately
+   - Unselected pill: first tap selects it (turns blue); second tap starts the operation
+3. Long-press the main button to open full settings for that function
+
+A **Stop** button appears on screen during any active operation.
+
+**Mini GHC layout widget**: In the **Layout Editor** (Settings → Layout), add the **"Mini GHC"** widget to your idle screen. This places five compact buttons — Espresso, Steam, Hot Water, Flush, and Stop — directly on the layout for instant access without navigating the pill menus. The widget is automatically enabled on headless machines and dimmed on machines with a physical GHC.
+
+**Keyboard shortcuts** (for an external keyboard or macro pad):
+- **E** — Start Espresso · **S** — Steam · **W** — Hot Water · **F** — Flush
+- **Space** — Stop / Idle · **P** — Sleep
+
+**Steam stop & purge**: In Settings → Machine, enable **"Headless — Single press to stop & purge"** so one button press stops steaming and purges the wand automatically.
+
+**Remote control**: The web interface (enable in Settings → History & Data) includes a **Remote Control** page accessible from any browser. **Decenza Pocket** extends remote control over the internet.
+
+→ [Manual: Headless Machines](Manual#headless-machines-no-ghc)
+
 ---
 
 ## Troubleshooting

@@ -312,6 +312,37 @@ You can also set a temperature override without opening the Brew Settings dialog
 3. On headless machines (no GHC): use the on-screen button, or keyboard shortcut **E**
 4. The screen switches to the extraction view
 
+### Headless Machines (no GHC)
+
+A **headless** DE1 has no physical Group Head Controller — the app is the sole control surface. Decenza is designed to work fully without a GHC.
+
+**Starting operations from the idle screen:**
+
+1. **Single-tap** the operation button (Espresso, Steam, Hot Water, or Flush) — the pill row for that function slides out showing your configured presets
+2. Tap a **pill**:
+   - If the pill is already selected (highlighted): one tap starts the operation immediately
+   - If the pill is not yet selected: first tap selects it (turns blue); second tap starts
+3. Long-press the main operation button to open the full settings for that function
+
+A **Stop** button appears on the active operation screen (shot, steam, hot water, flush) for headless machines.
+
+**Mini GHC layout widget**: The Layout Editor (Settings → Layout) includes a **"Mini GHC"** widget — five compact buttons (Espresso, Steam, Hot Water, Flush, Stop) you can place anywhere on the idle screen for instant one-tap access. The widget is active only on headless machines; it is dimmed and non-functional when a physical GHC is detected.
+
+**Keyboard shortcuts** (useful with an external keyboard or macro pad):
+
+| Key | Action |
+|-----|--------|
+| **E** | Start Espresso |
+| **S** | Start Steam |
+| **W** | Start Hot Water |
+| **F** | Start Flush |
+| **Space** | Stop / go to Idle |
+| **P** | Sleep |
+
+**Steam — single press stop & purge**: In **Settings → Machine**, enable **"Headless — Single press to stop & purge"** to combine the stop and wand-purge steps into one button press.
+
+**Remote control**: The web interface (**Settings → History & Data → Enable Server**, then open `http://<tablet-ip>:8888` → burger menu → **Remote Control**) lets you start and stop operations from any browser. **Decenza Pocket** extends this over the internet.
+
 ### Extraction Views
 
 Tap the chart icon (top-right) to toggle between **Shot Chart** and **Cup Fill** views.
@@ -409,13 +440,13 @@ Presets appear as pills on the idle screen. Tap a pill to load it and begin heat
 
 ### Auto-Flush After Steaming
 
-From **v1.2.0**: enable **"Steam wand auto-flush"** in Settings → Preferences. The purge runs automatically after a configurable delay without requiring a GHC button press.
+From **v1.2.0**: enable **"Auto flush wand"** in **Settings → Machine**. The purge runs automatically after a configurable delay without requiring a GHC button press.
 
 **"Headless — Single press to stop & purge"**: Combines stop and purge into one button press. Useful for machines without a GHC and for anyone who prefers one-step cleanup.
 
 ### Steam Heater Management
 
-**"Keep heater on when idle"** (Settings → Preferences):
+**"Keep heater on when idle"** (Settings → Machine):
 
 | Setting | Behavior |
 |---------|----------|
