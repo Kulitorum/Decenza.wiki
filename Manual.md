@@ -335,16 +335,30 @@ Double-tap the temperature display on the idle screen to set a per-shot temperat
 
 ### Post-Shot Review
 
-After a shot completes, the post-shot review screen appears. Enter:
-- Enjoyment rating
-- Dose and yield (if not already auto-captured)
-- TDS (and EY auto-calculates)
-- Bean and grinder notes
-- Free-form tasting notes
+After a shot completes, the Shot Review screen opens automatically (configurable in Settings → Machine → Shot Review Timer).
 
-You can also edit any historical shot later by tapping it in Shot History.
+**Part 1 — Graph and extraction quality:**
 
-> 📷 *[Screenshot: Post-shot review screen with metadata fields]*
+![Shot Review graph tab showing extraction curves, Clean extraction badge, and Shot Summary button](images/shot-review-graph.png)
+
+The graph is identical to the Shot Detail view. A **Clean extraction** badge (or a warning badge) appears based on automated quality detection. Tap **Shot Summary** for an AI-readable text summary, or the sparkle icon for AI dial-in advice.
+
+**Part 2 — Phase summary, rating, and measurements:**
+
+![Shot Review showing Phase Summary table, Rating slider, Notes field, and Measurements row](images/shot-review-rating.png)
+
+- **Phase Summary** — per-phase duration, avg pressure, avg flow, and weight contribution
+- **Rating** — drag the slider or tap 25/50/75/100 shortcuts
+- **Notes** — free-form tasting notes
+- **Measurements** — Dose, Out (yield), TDS%, EY% (auto-calculates from TDS + dose/yield)
+
+**Part 3 — Bean and grinder metadata:**
+
+![Shot Review metadata fields: Roaster, Coffee, Roast date, Roast level, Grinder brand, Model, Burrs, Setting, Beverage type, Barista, Preset, Shot date](images/shot-review-metadata.png)
+
+All fields carry forward from the active bean preset and profile. The ↑ arrow next to each field pushes the value back to the bean preset. Tap **Upload to Visualizer** to send immediately; **AI Advice** or **Discuss** to open AI analysis.
+
+You can edit any of these fields on any historical shot later by opening it from Shot History.
 
 ---
 
