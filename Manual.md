@@ -1053,13 +1053,15 @@ Reinstall the APK directly from the [GitHub releases page](https://github.com/Ku
 
 ### Submitting Bug Reports
 
-Open an issue at **https://github.com/Kulitorum/Decenza/issues**. Include:
+If you've found a bug, open an issue at **https://github.com/Kulitorum/Decenza/issues**. Include:
 - Decenza version number
 - Device model and Android/iOS version
 - Steps to reproduce
 - System debug log
 - Shot debug log (if shot-related)
 - Screenshot or screen recording if helpful
+
+If you're not sure whether something is a bug or just unexpected behaviour, the **[Decent Diaspora community on Basecamp](https://3.basecamp.com/3671212/buckets/7351439/messages/9472074660)** is the best place to ask — other users and the developer are active there and can help you figure out if it needs a GitHub issue.
 
 ---
 
