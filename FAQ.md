@@ -27,6 +27,8 @@
 
 ## Connecting to the DE1 and Scales
 
+*→ [Manual: Connecting Your Machine and Scale](Manual#2-connecting-your-machine-and-scale) · [Troubleshooting](Manual#18-troubleshooting)*
+
 This is by far the most common support topic in the community.
 
 ### Q: The app says "no device found" and won't connect to my DE1.
@@ -42,7 +44,7 @@ Tap the red **"Scale not found"** text in the top status bar to trigger an immed
 They can coexist as installed apps, but **only one can be connected to the machine at a time**. Always fully close (not just minimize) the DE1 app before using Decenza.
 
 ### Q: Does Decenza support my scale?
-Decenza supports a wide range of Bluetooth scales: Decent Scale, Skale (v1 and v2), Acaia Lunar/Pearl, Felicita, Eureka Precisa, Bookoo, and more. If your scale is not listed, check the GitHub issues page — community members have contributed support for additional scales.
+Decenza supports a wide range of Bluetooth scales: Decent Scale, Skale (v1 and v2), Acaia Lunar/Pearl, Felicita, Eureka Precisa, Bookoo, and more. If your scale is not listed, check the GitHub issues page — community members have contributed support for additional scales. → [Manual: Supported Scales](Manual#appendix-c-supported-scales)
 
 ### Q: Do I need to give Location permission on Android?
 Yes. Android requires the Location permission for Bluetooth Low Energy scanning. Grant it when prompted on first launch, or go to Android Settings → Apps → Decenza → Permissions.
@@ -53,6 +55,8 @@ Try: (1) Fully close the de1app. (2) Disable battery optimization for Decenza �
 ---
 
 ## Installation
+
+*→ [Manual: Getting Started](Manual#1-getting-started)*
 
 ### Q: Where do I download Decenza?
 Download the latest release from **https://github.com/Kulitorum/Decenza/releases**. On Android, tap the `.apk` file on your tablet to install. On Windows and macOS, download and run the installer. On Linux, use the AppImage.
@@ -81,6 +85,8 @@ The Decent-supplied Teclast tablet does not support the Play Store, so it was no
 ---
 
 ## Profiles
+
+*→ [Manual: Profiles](Manual#4-profiles)*
 
 ### Q: How do I add a profile to my favorites so it appears as a pill on the main screen?
 Double-tap or long-press the Espresso button → find the profile in the list → tap the **star icon** to mark it as a favorite. Starred profiles appear as "pills" on the idle screen.
@@ -116,8 +122,10 @@ Yes. In the profile editor (top section), enable **"Recommended dose"** and ente
 
 ## Espresso and Stop-at-Weight
 
+*→ [Manual: Espresso](Manual#5-espresso)*
+
 ### Q: How does Stop-at-Weight (SAW) work?
-Decenza monitors the scale and sends a stop command slightly before the target weight is reached, compensating for the drip that continues after the pump stops. From v1.2.11, **adaptive SAW** automatically learns your scale's lag time after 4–5 shots and converges to within ~0.3g accuracy.
+Decenza monitors the scale and sends a stop command slightly before the target weight is reached, compensating for the drip that continues after the pump stops. From v1.2.11, **adaptive SAW** automatically learns your scale's lag time after 4–5 shots and converges to within ~0.3g accuracy. → [Manual: Stop-at-Weight](Manual#stop-at-weight-saw)
 
 ### Q: My shots overshoot the target weight significantly.
 The adaptive SAW calibration (v1.2.11+) will tune itself to your scale over a few shots. You can view and reset the learned value in Settings → Options → SAW calibration card. Scales with higher Bluetooth latency may take longer to converge.
@@ -144,6 +152,8 @@ Useful for headless DE1 users or those with external keyboards/macro pads:
 
 ## Steam, Hot Water, and Flush
 
+*→ [Manual: Steam](Manual#6-steam) · [Hot Water and Flush](Manual#7-hot-water-and-flush)*
+
 ### Q: How does steaming work in Decenza?
 Select the Steam preset from the main screen. The steamer runs until the configured time expires. Remove the container, wipe the wand, then press Stop on the GHC (or the screen stop button on headless machines). The DE1 then automatically purges the steam wand.
 
@@ -159,6 +169,8 @@ This was a bug fixed in v1.2.9. Update to the latest version.
 ---
 
 ## Shot History
+
+*→ [Manual: Shot History](Manual#8-shot-history) · [Data Management](Manual#14-data-management)*
 
 ### Q: How do I import my shot history from the DE1 app?
 Go to Settings → Data and use the **"Import from DE1 App"** option. It imports shot files from the de1app folder and converts them to Decenza's database format, including all DYE data.
@@ -179,6 +191,8 @@ When you pull a shot, the profile name and an approximate location (±11 km) are
 
 ## The Idle Screen and Main Interface
 
+*→ [Manual: The Idle Screen](Manual#3-the-idle-screen) · [Layout Editor](Manual#9-layout-editor)*
+
 ### Q: How does the main screen work?
 The idle screen shows four main operation buttons: Espresso, Steam, Hot Water, and Flush. Tapping once reveals "pill" buttons for your selected presets. Double-tapping or long-pressing opens the full settings screen for that function.
 
@@ -186,11 +200,13 @@ The idle screen shows four main operation buttons: Espresso, Steam, Hot Water, a
 **Single-tap** the weight readout (brown/orange text) in the top status bar.
 
 ### Q: How do I change what's shown on the idle screen?
-From v1.3.0, the **Layout Editor** lets you freely configure the idle screen. Access it via Settings → Layout, or the web interface burger menu → Layout Editor. Widgets include action buttons, temperature, weight, weather, custom text (supports HTML and template variables like `%TEMP%`, `%STEAM_TEMP%`, `%PRESSURE%`), flip clock, and more.
+From v1.3.0, the **Layout Editor** lets you freely configure the idle screen. Access it via Settings → Layout, or the web interface burger menu → Layout Editor. Widgets include action buttons, temperature, weight, weather, custom text (supports HTML and template variables like `%TEMP%`, `%STEAM_TEMP%`, `%PRESSURE%`), flip clock, and more. → [Manual: Layout Editor](Manual#9-layout-editor)
 
 ---
 
 ## Troubleshooting
+
+*→ [Manual: Troubleshooting](Manual#18-troubleshooting)*
 
 ### Q: The app is stuck in simulation mode after I installed it.
 Close Decenza completely, then close the de1app completely. Reopen Decenza — it should find your machine via Bluetooth. If still simulated, go to Settings → Machine and check the simulator toggle.
@@ -220,6 +236,8 @@ Open an issue at **https://github.com/Kulitorum/Decenza/issues**. Include: Decen
 
 ## Web Server and Remote Access
 
+*→ [Manual: Web Server](Manual#12-web-server-remote-access)*
+
 ### Q: How do I enable the web server?
 Go to **Settings → Data → Enable Server**. The IP address and port (8888) will be shown. Access from any browser on the same network: `http://<tablet-ip>:8888`
 
@@ -239,6 +257,8 @@ From v1.5.5, you can secure it with **HTTPS and TOTP** (authenticator app) for i
 
 ## Auto-Wake and Sleep
 
+*→ [Manual: Automation](Manual#13-automation)*
+
 ### Q: Can Decenza automatically wake the machine at a scheduled time?
 Yes. From v1.2.0, go to **Settings → Preferences → Auto-Wake** to set a scheduled wake time and an auto-shutoff time.
 
@@ -252,6 +272,8 @@ There is a **normal idle timer** and a **"stay awake" window** (for the auto-wak
 
 ## AI Assistant
 
+*→ [Manual: AI Assistant](Manual#11-ai-assistant)*
+
 ### Q: How do I use the AI assistant?
 Go to **Settings → AI** and enter an API key for your preferred provider (OpenAI, Anthropic/Claude, Google Gemini, Ollama, or OpenRouter). Once configured, the AI chat is available on the main screen and in shot history/detail views.
 
@@ -262,11 +284,13 @@ The developer prefers Anthropic (Claude) as it tends to understand espresso well
 From v1.2.9, AI conversation history persists across app restarts, enabling multi-session dialing-in conversations.
 
 ### Q: Can the AI control the machine (MCP)?
-Yes, from v1.6.0. Decenza includes a **Model Context Protocol (MCP) server** that lets AI agents like Claude Desktop read machine state, shot history, and control the machine. Full documentation and an installer are included in the GitHub release.
+Yes, from v1.6.0. Decenza includes a **Model Context Protocol (MCP) server** that lets AI agents like Claude Desktop read machine state, shot history, and control the machine. Full documentation and an installer are included in the GitHub release. → [Manual: MCP Server](Manual#mcp-server-ai-agent-control)
 
 ---
 
 ## Screensavers
+
+*→ [Manual: Screensavers](Manual#10-screensavers)*
 
 ### Q: What screensavers does Decenza include?
 Live video stream, flip clock, Windows 95-style 3D pipes, shot map (decenza.coffee), CRT/Pip-Boy retro effect (v1.5.5+), custom image/video slideshow (upload via web server), and a blank screen option.
@@ -281,6 +305,8 @@ Decenza has an option to override the Android system screen-off timeout — enab
 
 ## Themes and Customization
 
+*→ [Manual: Themes and Language](Manual#16-themes-and-language)*
+
 ### Q: How do I change the app theme colors?
 Go to **Settings → Theme**. Adjust colors with sliders or hex codes, or use the **random color palette generator** for a harmonious AI-designed scheme.
 
@@ -291,6 +317,8 @@ Approximately 66 languages, using the device system language by default. Overrid
 
 ## Accessibility (TalkBack / VoiceOver)
 
+*→ [Manual: Accessibility](Manual#17-accessibility)*
+
 ### Q: Does Decenza support screen readers?
 Yes. Full TalkBack (Android) and VoiceOver (iOS) accessibility is a core design goal. Blind users can operate the machine independently — selecting profiles, starting/stopping shots, and receiving audio feedback during extraction.
 
@@ -300,6 +328,8 @@ Decenza uses a **first-tap-to-announce, second-tap-to-activate** pattern. The fi
 ---
 
 ## Data Migration and Backup
+
+*→ [Manual: Data Management](Manual#14-data-management)*
 
 ### Q: How do I move all my data to a new tablet or phone?
 On your current device: Settings → Data → Enable Server. On the new device: Settings → Data → Search for Devices. Select the source device → **Import All** transfers profiles, shots, settings, and AI conversations. Works across all platforms (Android → iOS, Android → Windows, etc.).
@@ -313,6 +343,8 @@ Yes. Web interface burger menu → Restore → upload a backup ZIP → select wh
 ---
 
 ## Miscellaneous
+
+*→ [Manual: Automation](Manual#13-automation) · [Settings Reference](Manual#15-settings-reference)*
 
 ### Q: Can Decenza connect to Home Assistant or other home automation systems?
 Yes. From v1.2.0, Decenza has an **MQTT client** that publishes machine state and receives commands. Configure it in Settings → Options. You can switch profiles remotely by publishing to the `decenza/profile/set` MQTT topic (v1.2.9+).
