@@ -647,17 +647,86 @@ The AI receives your full shot data as context — curves, profile, bean info, h
 
 From **v1.2.9**, conversation history persists across app restarts for multi-session dialing-in.
 
-### MCP Server (Advanced: AI Agent Control)
+### MCP Server (AI Agent Control)
 
-From **v1.6.0**, Decenza includes a **Model Context Protocol (MCP) server** that lets external AI agents like Claude Desktop read machine state, access shot history, and control the machine.
+From **v1.6.0**, Decenza includes a **Model Context Protocol (MCP) server** — a standard that lets external AI agents like Claude Desktop connect directly to your DE1. Unlike the in-app AI (which sends requests to a cloud provider through a chat interface), an MCP-connected AI works with your own AI agent that has direct, real-time access to the machine.
 
-**Setup**:
-1. **Settings → AI → MCP Server** → enable it
-2. A WebSocket URL is shown (e.g., `ws://192.168.1.100:8888/mcp`)
-3. On your Mac or Windows computer, run the installer included in the GitHub release (installs the Claude Desktop integration automatically)
-4. Ask Claude: "What can you do with my DE1?" to explore available tools
+#### Setting Up
 
-Configure **Access Level**: Monitor Only, Control, or Full Automation.
+1. Go to **Settings → AI → MCP Server** and toggle **Enable MCP Server**
+2. The connection URL appears (e.g., `http://192.168.1.100:8888/mcp`)
+3. On your Mac or Windows computer, run the installer from the [GitHub releases page](https://github.com/Kulitorum/Decenza/releases) — it configures Claude Desktop automatically
+4. Open Claude Desktop and ask: *"What can you do with my DE1?"* to explore available tools
+
+#### Access Levels
+
+| Level | What the AI can do |
+|-------|--------------------|
+| **Monitor Only** | Read machine state and live telemetry, browse shot history, read profiles and settings — no control |
+| **Control** | Everything above, plus: wake/sleep the machine, start/stop espresso/steam/hot water/flush, skip frames, tare the scale |
+| **Full Automation** | Everything above, plus: switch profiles, edit profile parameters, create/delete profiles, change settings, delete shots |
+
+#### Confirmation
+
+For safety, Decenza can require your approval before the AI acts:
+
+| Setting | Behavior |
+|---------|----------|
+| **None** | All allowed commands execute immediately |
+| **Dangerous Only** | Starting an operation (espresso, steam, etc.) and changing profiles or settings shows a confirmation dialog on the tablet; auto-denies after 15 seconds if not tapped |
+| **All Control** | Every control and write command requires confirmation |
+
+#### What the AI Can Do
+
+**Machine state and live telemetry:**
+- Current phase (idle, heating, ready, pouring…), connection status, water level, firmware version
+- Live pressure, flow, temperature, and scale weight; during an active shot, full time-series data so far
+
+**Shot history:**
+- List shots with filters (date range, profile, bean, enjoyment rating)
+- Full shot record with curves for any shot
+- Compare up to 3 shots side by side with auto-computed diffs (grind change, yield change, etc.)
+- Update shot metadata — notes, rating, dose, bean info, grinder settings
+
+**Profiles:**
+- List all profiles; read the active profile and its editable recipe parameters
+- Switch the active profile, edit parameters (temperature, flow targets, dose, etc.), regenerate frames
+- Create a new profile, save edits, or delete a profile
+
+**Settings:**
+- Read any setting across all categories
+- Write settings — brew temperature, stop-at-weight, steam duration, screensaver, and more
+- Reset stop-at-weight learning data; clear flow calibration
+
+**Machine control** *(Control level or above)*:
+- Wake or sleep the DE1
+- Start espresso (with optional per-shot brew overrides: dose, yield, temperature, grind)
+- Start steam, hot water, or flush; stop the current operation; skip to the next profile frame
+
+**Scale** *(Control level or above)*:
+- Get current weight and flow rate; tare; start/stop/reset the scale timer
+
+#### Dialing In with Claude Desktop
+
+The most powerful use case is using Claude Desktop as your shot-by-shot dialing advisor:
+
+1. Pull a shot — Claude is notified via a real-time update
+2. Claude calls `dialing_get_context` and gets the full picture in one call: shot curves, profile recipe, your last several shots with the same profile, bean metadata, and espresso reference tables
+3. Claude analyzes the shot using its own reasoning and suggests changes
+4. If you approve, Claude calls `settings_set` to adjust grind, dose, temperature, or yield directly
+5. Ask Claude how the shot tasted — it records your notes and tracks your dialing progress across sessions
+
+Unlike the in-app AI, there is no per-shot API cost: Claude Desktop runs locally and calls tools directly.
+
+#### Security
+
+The MCP server is **disabled by default** — you must explicitly enable it. It runs on the same port as the web server (8888). If you secure the web server with HTTPS + TOTP authentication, the MCP server inherits the same protection. Control tools are rate-limited to 10 commands per minute per session.
+
+#### Discuss Shot
+
+The **Discuss** button on the shot review screen and shot detail page opens your preferred AI app. When MCP is connected, that AI immediately has full shot context via the MCP tools and can start advising without you pasting anything.
+
+Configure which app opens in **Settings → AI → Discuss Shot**: Claude, Claude Desktop, ChatGPT, Gemini, Grok, a custom URL, or None to hide the button. When MCP is not connected, tapping Discuss copies a formatted shot summary to the clipboard for pasting into any AI chat.
 
 ---
 
