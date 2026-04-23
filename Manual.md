@@ -46,12 +46,16 @@ Decenza is available for multiple platforms. Follow the guide for your device.
    - **Files** — for importing profiles and managing backups
 5. Exclude Decenza from battery optimization: Android Settings → Battery → Battery Optimization → Decenza → "Don't optimize"
 
+> **If the APK won't install**: If Android reports the package as invalid or refuses to update, it may be treating the new version as a "downgrade" from a previous install. Uninstall the old version first, then install fresh from the latest APK.
+
 #### iOS
 
 1. Open the App Store and search for **"Decenza"**
-2. Tap **Get** and authenticate with Face ID or Apple ID ($10 purchase)
+2. Tap **Get** and authenticate with Face ID or Apple ID (**$10** — iOS is the only paid platform, to offset Apple Developer fees)
 3. Grant Bluetooth permissions when prompted
 4. Tap **Open** to launch
+
+> iOS releases are usually a few days behind other platforms due to Apple's review process.
 
 #### macOS / Windows / Linux
 
@@ -68,6 +72,8 @@ On first launch, Decenza opens to the idle screen and starts scanning for your D
 ### Automatic Updates
 
 Decenza checks GitHub Releases for new versions and shows a prompt when an update is available. You can also update via the web interface (see [Web Server](#12-web-server-remote-access)). iOS updates go through the App Store and typically arrive 2–3 days after other platforms.
+
+Decenza is free and open source (Android, macOS, Windows, Linux). The source code is at [github.com/Kulitorum/Decenza](https://github.com/Kulitorum/Decenza).
 
 ---
 
@@ -268,7 +274,7 @@ Each frame (Prefill, Fill, Compressing, Dripping, Pressurize, Extraction start, 
 
 ### Built-in Profiles
 
-Decenza ships with the same built-in profiles as the de1app (Classic, Adaptive, Spring Lever, D-Flow variants, Cleaning/Descale, etc.). These can be updated via the **"Update All"** button that appears when a new app version includes profile changes.
+Decenza ships with the same built-in profiles as the de1app (Classic, Adaptive, Spring Lever, D-Flow variants, Cleaning/Descale, etc.). These can be updated via the **"Update All"** button that appears when a new app version includes profile changes. To force-reimport a single built-in profile, long-press it in the profile list.
 
 ### Recommended Dose
 
@@ -336,7 +342,7 @@ The current phase label (e.g. "rise and hold") appears top-left. Tap the chart i
 
 SAW sends a stop command to the DE1 just before the target weight is reached, compensating for drip that continues after the pump stops.
 
-From **v1.2.11**, **Adaptive SAW** automatically learns your scale's characteristic lag after 4–5 shots and converges to ±0.3g accuracy. View or reset the learned value in Settings → Options → SAW calibration.
+From **v1.2.11**, **Adaptive SAW** automatically learns your scale's characteristic lag after 4–5 shots and converges to ±0.3g accuracy. View or reset the learned value in Settings → Calibration → Weight Stop Timing.
 
 **To set the target weight**:
 - Set it in the profile editor (yield/target weight field), or
@@ -519,7 +525,7 @@ Tap a shot → press **"Load"**. This restores the profile and all bean/grinder 
 5. **Default Shot Rating** — pre-fill the rating slider for new shots
 6. Or tap **Re-Upload** on any individual shot detail to upload manually
 
-All DYE metadata (bean, grinder, enjoyment, notes) is included in the upload.
+All DYE metadata (bean, grinder, enjoyment, notes) is included in the upload. If you discussed the shot with the AI assistant, the AI's recommendation is also included in the upload metadata.
 
 ### AI Shot Analysis
 
@@ -605,6 +611,7 @@ Configure in **Settings → Screensaver**:
 - **Auto-Wake** — scheduled wake days and time (also sets the stay-awake window)
 - **Video Category** — select which video/image category to rotate
 - **Display Type** — Videos & Images, Flip Clock, 3D Pipes, Shot Map, CRT, or Turn off
+- **Override system screen timeout** — enable this so Decenza controls the screen; without it, Android's own screen-off timer may blank the display before the screensaver activates
 
 ### Uploading Custom Media
 
@@ -882,7 +889,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 - **Theme Mode** — Follow system theme; choose Dark and Light theme variants
 - **Extraction View** — Shot Chart or Cup Fill visualization during espresso
 - **Water Level** — Show in ml; Water Refill Threshold (mm)
-- **Shot Map** — Share shots on the global map at decenza.coffee; GPS city detection
+- **Shot Map** — Share shots on the global map at decenza.coffee; location is approximated to ±11 km for privacy
 - **Shot Review Timer** — Return to idle after N minutes of reviewing a shot
 - **Screen Zoom** — Configure zoom per screen
 - **Pocket Integration** — Allow Decenza Pocket app remote viewing/control
