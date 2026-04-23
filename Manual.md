@@ -279,9 +279,23 @@ Fields available:
 1. Tap the **Espresso pill** on the idle screen to select a profile
 2. On machines with a GHC (Group Head Controller): press the Espresso button on the machine
 3. On headless machines (no GHC): use the on-screen button, or keyboard shortcut **E**
-4. The screen switches to the shot graph view
+4. The screen switches to the extraction view
 
-> 📷 *[Screenshot: EspressoPage with live shot in progress]*
+### Extraction Views
+
+Tap the chart icon (top-right) to toggle between **Shot Chart** and **Cup Fill** views.
+
+**Shot Chart** — live graph of all sensor curves as extraction progresses:
+
+![Live espresso shot graph showing pressure, flow, temp, and weight curves during Pouring phase](images/espresso-live-graph.png)
+
+The bottom bar shows real-time readouts: Time, Pressure (with target), Flow (mL/s), Temperature (°C), Weight flow (g/s), and current weight vs. target. **+10g** adds 10g to the SAW target on the fly; **Skip** advances to the next profile frame immediately.
+
+**Cup Fill** — 3D animated cup that fills as espresso pours:
+
+![Live espresso cup fill view showing coffee filling a glass cup with current and target weight](images/espresso-live-cup.png)
+
+The current phase label (e.g. "rise and hold") appears top-left. Tap the chart icon to switch back to the graph.
 
 ### Shot Graph
 
@@ -442,9 +456,15 @@ Combine: `"Blonde" rating>80` finds shots with "Blonde" bean rated over 80.
 
 ### Comparing Shots
 
-Select up to **3 shots** from the history list → tap **Compare**. The comparison view overlays all graphs and shows a side-by-side data table with differences highlighted.
+Select up to **3 shots** from the history list → tap **Compare**. The comparison view overlays all graphs and shows a side-by-side data table.
 
-> 📷 *[Screenshot: Shot comparison with overlaid pressure/flow curves]*
+![Compare Shots graph view with overlaid curves and frame markers for two shots](images/shot-compare-graph.png)
+
+Each shot gets its own line style (solid / dashed). Tap any curve label to toggle it. Colored vertical markers show where each shot's frames transitioned.
+
+![Compare Shots data table with side-by-side duration, dose, output, ratio, bean, and grinder](images/shot-compare-table.png)
+
+The data table shows duration, dose, output, ratio, rating, bean, grinder, and roast date side by side.
 
 ### Loading from History
 
