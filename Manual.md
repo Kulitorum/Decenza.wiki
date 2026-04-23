@@ -90,6 +90,8 @@ If auto-connect fails, go to **Settings → Connections** and tap **Scan Devices
 
 **Reconnecting**: The app attempts automatic reconnection when a previously connected DE1 comes back into range after a restart.
 
+![Settings Connections tab showing Machine and Scales/Refractometer panels](images/settings-connections.jpeg)
+
 ### Connecting a Scale
 
 Decenza supports a wide range of Bluetooth scales (see [Appendix C](#appendix-c-supported-scales)).
@@ -398,6 +400,24 @@ Tap **Flush** in the **bottom bar** to flush the group head. You can configure p
 
 ## 8. Shot History
 
+### Shot Graph
+
+The shot detail page shows the full extraction graph with labeled curves and frame markers.
+
+![Shot detail graph showing pressure, flow, temp, weight curves with frame labels](images/shot-detail-graph.png)
+
+Tap any legend dot to toggle that curve on/off. The bottom bar shows **AI Advice** (dial-in suggestions) and **Discuss** (open-ended AI chat about this shot).
+
+### Shot Metadata
+
+Scroll down below the graph to see the shot summary — duration, dose, output, ratio, rating, phase summary, beans, and grinder info.
+
+![Shot detail metadata showing dose, output, ratio, beans and grinder info](images/shot-detail-metadata.png)
+
+- **Re-Upload** — re-send to Visualizer.coffee
+- **View Debug Log** — BLE frame-level log for troubleshooting
+- **Delete Shot** — permanently removes the shot
+
 ### Accessing Shot History
 
 Tap the **History button** on the idle screen, or browse via the web interface at `http://<tablet-ip>:8888`.
@@ -432,9 +452,14 @@ Tap a shot → press **"Load"**. This restores the profile and all bean/grinder 
 
 ### Visualizer.coffee Upload
 
-1. Enter your Visualizer API key in **Settings → History** (or via the web interface Settings page)
-2. Enable **"Auto-upload"** to send each shot automatically
-3. Or tap the upload icon on any individual shot to upload manually
+![Visualizer settings showing account credentials and upload options](images/settings-visualizer.png)
+
+1. Enter your Visualizer **username/email and password** in **Settings → Visualizer**
+2. Tap **"Test Connection"** to verify credentials
+3. Enable **"Auto-Upload Shots"** to send each shot automatically after completion
+4. **Minimum Duration** — skip aborted shots shorter than this (default 6s)
+5. **Default Shot Rating** — pre-fill the rating slider for new shots
+6. Or tap **Re-Upload** on any individual shot detail to upload manually
 
 All DYE metadata (bean, grinder, enjoyment, notes) is included in the upload.
 
@@ -450,7 +475,7 @@ The Layout Editor (v1.3.0+) lets you customize every zone of the idle screen.
 
 Access: **Settings → Layout**, or the web interface burger menu → **Layout Editor**.
 
-> 📷 *[Screenshot: Layout Editor showing drag-and-drop widget panel]*
+![Layout settings page showing Status Bar widget list and live preview](images/settings-layout.png)
 
 ### Available Zones
 
@@ -514,9 +539,14 @@ Screensavers activate after a configurable idle timeout.
 | **Turn off display** | Blank screen (most power-efficient) |
 
 Configure in **Settings → Screensaver**:
-- Select type(s) to use
-- Set idle timeout before activation
-- Override the Android screen-off timeout (prevents the OS from going dark before the screensaver starts)
+
+![Screensaver settings with Auto-Wake schedule, Video Category selector, and Display type](images/settings-screensaver.png)
+
+- **Screen: Sleep after** — how long before the screen turns off completely
+- **Screensaver: Dim after / Dim amount** — when and how much to dim before full sleep
+- **Auto-Wake** — scheduled wake days and time (also sets the stay-awake window)
+- **Video Category** — select which video/image category to rotate
+- **Display Type** — Videos & Images, Flip Clock, 3D Pipes, Shot Map, CRT, or Turn off
 
 ### Uploading Custom Media
 
@@ -535,16 +565,18 @@ From v1.4.1, non-video screensavers (including the flip clock) are also availabl
 
 ### Setup
 
+![AI Settings showing provider selector, API key field, and estimated cost](images/settings-ai.png)
+
 1. Go to **Settings → AI**
 2. Choose a provider:
-   - **Anthropic (Claude)** — Recommended; strong espresso reasoning
+   - **Anthropic (Claude)** — Recommended; strong espresso reasoning (~$0.01/shot)
    - **OpenAI (ChatGPT)** — Widely used alternative
    - **Google Gemini** — Budget option
    - **OpenRouter** — Access multiple models via one API key
    - **Ollama** — Local/offline AI at no API cost
 3. Enter your **API key** (obtained from the provider's developer console)
 4. Tap **"Test Connection"** to verify
-5. Optionally enable **"Auto-show after shot"** for automatic dial-in suggestions
+5. Tap **"Continue Chat"** to open the AI conversation panel
 
 ### Using the Dialing Assistant
 
@@ -611,10 +643,14 @@ From **v1.5.5**, secure the web server for internet access:
 
 Decenza can publish machine state to an MQTT broker (e.g., Home Assistant, Node-RED).
 
-**Configure in Settings → Options → MQTT:**
+![MQTT settings showing broker config, publishing options, and Home Assistant auto-discovery](images/settings-mqtt.png)
+
+**Configure in Settings → MQTT:**
 - Broker address and port
 - Username/password (if required)
-- Base topic prefix (e.g., `decenza`)
+- **Publish Interval** — how often to send telemetry (default 1 second)
+- **Retain Messages** — broker keeps last value for new subscribers
+- **Home Assistant Auto-Discovery** — automatically creates sensors and switches in HA; tap "Publish Discovery Now" to trigger immediately
 
 **Published topics:**
 - `decenza/phase` — current machine phase ("idle", "heating", "ready", "espresso", etc.)
@@ -651,6 +687,10 @@ Both the normal idle timer and the keep-awake window must expire before the mach
 
 ## 14. Data Management
 
+### History & Data Settings
+
+![History & Data settings showing shot history, backup, share data, and export options](images/settings-history-data.png)
+
 ### Device-to-Device Transfer
 
 Transfer all data (profiles, shots, settings, AI conversations) between two Decenza devices over WiFi — works across platforms (Android → iOS, Android → Windows, etc.).
@@ -685,16 +725,40 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 ### Connections
 
-- **Bluetooth Devices** — scan, connect, and manage paired DE1, scales
-- **BLE Health Refresh** — reconnect all BLE devices on each wake from sleep (adds ~5s to wake time; prevents BLE stack issues)
+![Connections settings showing Machine status and Scales/Refractometer panel](images/settings-connections.jpeg)
 
-### Preferences / Options
+- **Machine** — DE1 connection status, firmware info; BLE scan
+- **Scales / Refractometer** — shows connected device, known devices list, Forget button
+- **Serial USB** — poll for USB-connected DE1 (disable to save battery)
+- **Scale connection alerts** — popup when scale disconnects
+- **Keep scale connected when DE1 sleeps** — recommended off for battery-only scales
 
-- **Keep heater on when idle** — steam boiler temperature during idle
-- **Steam wand auto-flush** — auto-purge after steaming; configurable delay
-- **Headless — Single press to stop & purge** — one-button stop + purge
-- **Auto-Wake** — scheduled wake/sleep times
-- **Idle sleep timeout** — auto-sleep after inactivity
+### Machine
+
+![Machine settings part 1: Battery Charging, Steam Heater, Theme Mode, Extraction View, Water Level](images/settings-machine-1.png)
+
+![Machine settings part 2: Shot Map, Shot Review Timer, Screen Zoom, Refill Kit, Pocket Integration, Simulation Mode](images/settings-machine-2.png)
+
+- **Battery Charging** — Smart Charging Mode: Off (always charge), On (55–65%), Night (90–95%) to extend battery lifespan
+- **Steam Heater** — Keep heater on when idle; Auto flush wand after N seconds; Two-tap to stop steaming
+- **Theme Mode** — Follow system theme; choose Dark and Light theme variants
+- **Extraction View** — Shot Chart or Cup Fill visualization during espresso
+- **Water Level** — Show in ml; Water Refill Threshold (mm)
+- **Shot Map** — Share shots on the global map at decenza.coffee; GPS city detection
+- **Shot Review Timer** — Return to idle after N minutes of reviewing a shot
+- **Screen Zoom** — Configure zoom per screen
+- **Pocket Integration** — Allow Decenza Pocket app remote viewing/control
+- **Simulation Mode** — Use the app without a connected DE1
+
+### Calibration
+
+![Calibration settings showing Weight Stop Timing, Heater Calibration, virtual scale, Steam Health](images/settings-calibration-2.png)
+
+- **Weight Stop Timing** — learned lead time for Stop-at-Weight; tap Reset to clear
+- **Heater Calibration** — configure steam heater warm-up for consistent temperature
+- **Enable virtual scale** — use DE1 flow data as a simulated scale
+- **Prefer Weight over Volume** — when a Bluetooth scale is paired, ignore SAV
+- **Steam Health** — tracks pressure/temperature drift from your clean-machine baseline; shows warning bars
 
 ### Shot History
 
@@ -723,7 +787,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 The **About** tab (Settings → About) shows the current app version, build number, and platform. It also surfaces DE1 firmware status and the software update panel.
 
-![Settings About tab showing version, DE1 firmware status, and software update controls](images/settings-about.jpeg)
+![Settings About tab showing version, DE1 firmware status, and software update controls](images/settings-about.png)
 
 - **Current Version** — app version, build number, and platform (Android/iOS/Windows/etc.)
 - **DE1 Firmware** — shows current firmware version with an "Up to date" indicator; tap **Manage** to check, update, or downgrade DE1 firmware
@@ -758,11 +822,13 @@ Use the **random color palette generator** to get a harmonious AI-designed color
 
 > 📷 *[Screenshot: Theme settings with color sliders]*
 
-### Language
+### Language and Accessibility
 
-Decenza is translated into approximately 66 languages and automatically uses your device's system language. To override: **Settings → Language**.
+![Lang & Access settings showing language list, translation panel, and accessibility controls](images/settings-lang-access.png)
 
-To customize individual translation strings (fix a translation, localize a term): **Settings → Language → "Browse and customize strings"**.
+**Languages**: Decenza is translated into approximately 66 languages and automatically uses your device's system language. To add, update, or switch a language: **Settings → Lang & Access → Languages**. Tap **"Browse & Customize Strings"** to edit individual translation strings.
+
+**Accessibility**: Enable screen reader support, voice announcements, and frame tick sounds from the right panel. See [Section 17](#17-accessibility) for full details.
 
 ---
 
