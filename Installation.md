@@ -135,8 +135,6 @@ getcap /usr/local/bin/Decenza
 /usr/local/bin/Decenza
 ```
 
-> Linux builds are occasionally delayed a day or two behind other platforms. If the latest release doesn't include a Linux binary yet, check back shortly.
-
 ### Troubleshooting: DE1 found but won't go Online
 
 If Decenza finds the DE1 in a scan but it never shows as Online, a stale BlueZ cache is the most common cause — especially after a routine OS or library update.
