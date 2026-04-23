@@ -6,7 +6,10 @@
 - **Source code**: [github.com/Kulitorum/Decenza](https://github.com/Kulitorum/Decenza)
 - **Bug reports**: [GitHub Issues](https://github.com/Kulitorum/Decenza/issues)
 - **Community**: [Decent Diaspora (Basecamp)](https://3.basecamp.com/3671212/buckets/7351439/messages/9472074660)
-- **Intro video**: [YouTube walkthrough](https://youtu.be/ZDzusLDaVVQ)
+- **Videos**:
+  - [Intro walkthrough (v1.5.5)](https://www.youtube.com/watch?v=Gf7bcL_sWvU&t=3s)
+  - [Layout Editor walkthrough](https://www.youtube.com/watch?v=DHtUZHtsPgs&t=8s)
+  - [Community tour — March 2026](https://www.youtube.com/watch?v=tp3iHz_ORHw)
 
 ---
 

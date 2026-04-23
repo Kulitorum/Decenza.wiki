@@ -35,7 +35,7 @@ This is by far the most common support topic in the community.
 The most common cause is that **the DE1 app (de1app) is still running in the background** and holds the Bluetooth connection. On Android, press the square "recent apps" button, find the de1app card, and swipe it closed completely. Then restart Decenza.
 
 ### Q: My scale shows as "Simulated scale" and I can't connect to the real one.
-Go to Settings → Bluetooth tab and press **"Scan for scales"**. Make sure the de1app is fully closed first, as it may be holding the BLE connection to the scale.
+Go to **Settings → Connections** and tap **"Scan for Devices"**. Make sure the de1app is fully closed first, as it may be holding the BLE connection to the scale.
 
 ### Q: The "Scale not found" indicator is showing. How do I reconnect?
 Tap the red **"Scale not found"** text in the top status bar to trigger an immediate re-scan. From v1.2.1 onwards, automatic scale reconnect is also built in.
@@ -44,7 +44,7 @@ Tap the red **"Scale not found"** text in the top status bar to trigger an immed
 They can coexist as installed apps, but **only one can be connected to the machine at a time**. Always fully close (not just minimize) the DE1 app before using Decenza.
 
 ### Q: Does Decenza support my scale?
-Decenza supports a wide range of Bluetooth scales: Decent Scale, Skale (v1 and v2), Acaia Lunar/Pearl, Felicita, Eureka Precisa, Bookoo, and more. If your scale is not listed, check the GitHub issues page — community members have contributed support for additional scales. → [Manual: Supported Scales](Manual#appendix-c-supported-scales)
+Decenza supports a wide range of Bluetooth scales: Decent Scale, Skale (v1 and v2), Acaia Lunar/Pearl, Felicita, Eureka Precisa, Bookoo, Atom Heart Éclair, Difluid, Hiroia, Solo Barista, Timemore, Varia Aku, and more. → [Manual: Supported Scales](Manual#appendix-c-supported-scales)
 
 ### Q: Do I need to give Location permission on Android?
 Yes. Android requires the Location permission for Bluetooth Low Energy scanning. Grant it when prompted on first launch, or go to Android Settings → Apps → Decenza → Permissions.
@@ -62,7 +62,7 @@ Try: (1) Fully close the de1app. (2) Disable battery optimization for Decenza �
 Download the latest release from **https://github.com/Kulitorum/Decenza/releases**. On Android, tap the `.apk` file on your tablet to install. On Windows and macOS, download and run the installer. On Linux, use the AppImage.
 
 ### Q: Will the APK run on the stock Decent Teclast tablet that came with my machine?
-Yes. The developer uses the Teclast P80X himself. It works, though it is somewhat slow on the 2 GB RAM version. For a better experience, consider a Samsung Galaxy Tab A9, Lenovo Tab One, or the Decent M50mini (~$100 range).
+Yes. The developer uses a Teclast tablet himself. It works well. For a similarly priced alternative, consider a Samsung Galaxy Tab A9, Lenovo Tab One, or the Decent M50mini (~$100 range).
 
 ### Q: The APK won't install — it says the package is invalid or won't update.
 This can happen when Android considers the new version a "downgrade" from a previously installed version. Uninstall the old version first, then reinstall from the latest APK on GitHub.
@@ -71,7 +71,7 @@ This can happen when Android considers the new version a "downgrade" from a prev
 Yes. It is available on the **Apple App Store** (search "Decenza"). iOS releases are usually a few days behind Android because Apple requires app review for each update.
 
 ### Q: Is there a macOS or Windows version?
-Yes. macOS and Windows builds are in every GitHub release. Linux AppImage builds are also produced (occasionally delayed due to CI issues).
+Yes. macOS, Windows, and Linux AppImage builds are all in every GitHub release.
 
 ### Q: Is Decenza free?
 On Android, Windows, macOS, and Linux — yes, completely free. On iOS, there is a $10 charge to help offset the Apple Developer Program fee and hardware costs.
@@ -110,7 +110,7 @@ Check the profile's stop-at-weight (SAW) and stop-at-volume (SAV) settings in th
 Yes — **long-press** a profile pill (the buttons that appear when you tap the Espresso button) to see a popup graph preview of the profile.
 
 ### Q: What are Auto-Favorites?
-Auto-Favorites (Settings → Shot History → enable "Auto-Favorites") automatically tracks your unique **bean + profile combinations** from shot history and presents them as a quick-access list. One tap loads all settings — profile, dose, bean info, grinder — from a past shot.
+Auto-Favorites automatically tracks your unique **bean + profile combinations** from shot history and presents them as a quick-access list. Enable and configure it from the Auto-Favorites screen. One tap loads all settings — profile, dose, bean info, grinder — from a past shot.
 
 ### Q: Why does "Update All" appear and what does it do?
 If new versions of built-in profiles were released with an app update, **Update All** re-imports them. You can also long-press an individual profile to force-reimport just that one.
@@ -128,7 +128,7 @@ Yes. In the profile editor (top section), enable **"Recommended dose"** and ente
 Decenza monitors the scale and sends a stop command slightly before the target weight is reached, compensating for the drip that continues after the pump stops. From v1.2.11, **adaptive SAW** automatically learns your scale's lag time after 4–5 shots and converges to within ~0.3g accuracy. → [Manual: Stop-at-Weight](Manual#stop-at-weight-saw)
 
 ### Q: My shots overshoot the target weight significantly.
-The adaptive SAW calibration (v1.2.11+) will tune itself to your scale over a few shots. You can view and reset the learned value in Settings → Options → SAW calibration card. Scales with higher Bluetooth latency may take longer to converge.
+The adaptive SAW calibration (v1.2.11+) will tune itself to your scale over a few shots. You can view and reset the learned value in **Settings → Calibration → Weight Stop Timing**. Scales with higher Bluetooth latency may take longer to converge.
 
 ### Q: How do I set a brew-by-ratio target?
 **Double-tap** the weight readout (brown/orange text in the top status bar) to open the Brew dialog. Set your dose and desired ratio; the yield is calculated automatically.
@@ -158,10 +158,10 @@ Useful for headless DE1 users or those with external keyboards/macro pads:
 Select the Steam preset from the main screen. The steamer runs until the configured time expires. Remove the container, wipe the wand, then press Stop on the GHC (or the screen stop button on headless machines). The DE1 then automatically purges the steam wand.
 
 ### Q: Is there a one-tap auto-purge after steaming?
-Yes. From v1.2.0, enable **"Steam wand auto-flush"** in Settings → Preferences. The purge runs automatically after a configurable delay without requiring a GHC button press. The "Headless Machine — Single press to stop & purge" option combines stop and purge into a single press.
+Yes. From v1.2.0, enable **"Auto flush wand"** in **Settings → Machine**. The purge runs automatically after a configurable delay without requiring a GHC button press. The "Headless Machine — Single press to stop & purge" option combines stop and purge into a single press.
 
 ### Q: How do I keep the steam heater off when I don't steam often?
-In Settings → Preferences, disable **"Keep heater on when idle"**. The steam heater will only activate when you actually start a steam operation, saving energy.
+In **Settings → Machine**, disable **"Keep heater on when idle"**. The steam heater will only activate when you actually start a steam operation, saving energy.
 
 ### Q: The steam is still heating up even with "Keep heater on when idle" turned off.
 This was a bug fixed in v1.2.9. Update to the latest version.
@@ -176,7 +176,7 @@ This was a bug fixed in v1.2.9. Update to the latest version.
 Go to Settings → Data and use the **"Import from DE1 App"** option. It imports shot files from the de1app folder and converts them to Decenza's database format, including all DYE data.
 
 ### Q: How do I compare shots?
-In the shot history view, select up to **3 shots** and tap **Compare**. This overlays the graphs for direct side-by-side comparison.
+In the shot history view, select shots and tap **Compare**. The comparison view shows 3 shots at a time with left/right navigation arrows when more are selected, so you can compare as many as you like.
 
 ### Q: What is the numeric search syntax in shot history?
 From v1.5.5, you can filter shots with expressions like `rating>80`, `dose>17`, `yield<40`, `tds>9`, `ey>19`.
@@ -260,7 +260,7 @@ From v1.5.5, you can secure it with **HTTPS and TOTP** (authenticator app) for i
 *→ [Manual: Automation](Manual#13-automation)*
 
 ### Q: Can Decenza automatically wake the machine at a scheduled time?
-Yes. From v1.2.0, go to **Settings → Preferences → Auto-Wake** to set a scheduled wake time and an auto-shutoff time.
+Yes. From v1.2.0, go to **Settings → Screensaver → Auto-Wake** to set a scheduled wake time and an auto-shutoff time.
 
 ### Q: Is there a remote wake app so I can turn on the machine from anywhere?
 Yes — **Decenza Pocket** (https://github.com/Kulitorum/DecenzaPocket/releases) is a companion app for Android and iOS that lets you wake/sleep the machine remotely, with a live screenshot view of the tablet. It works over the internet once paired on WiFi.
@@ -284,7 +284,7 @@ The developer prefers Anthropic (Claude) as it tends to understand espresso well
 From v1.2.9, AI conversation history persists across app restarts, enabling multi-session dialing-in conversations.
 
 ### Q: Can the AI control the machine (MCP)?
-Yes, from v1.6.0. Decenza includes a **Model Context Protocol (MCP) server** that lets AI agents like Claude Desktop read machine state, shot history, and control the machine. Full documentation and an installer are included in the GitHub release. → [Manual: MCP Server](Manual#mcp-server-ai-agent-control)
+Yes, from v1.5.5. Decenza includes a **Model Context Protocol (MCP) server** that lets AI agents like Claude Desktop read machine state, shot history, and control the machine. Full documentation and an installer are included in the GitHub release. → [Manual: MCP Server](Manual#mcp-server-ai-agent-control)
 
 ---
 
@@ -293,7 +293,7 @@ Yes, from v1.6.0. Decenza includes a **Model Context Protocol (MCP) server** tha
 *→ [Manual: Screensavers](Manual#10-screensavers)*
 
 ### Q: What screensavers does Decenza include?
-Live video stream, flip clock, Windows 95-style 3D pipes, shot map (decenza.coffee), CRT/Pip-Boy retro effect (v1.5.5+), custom image/video slideshow (upload via web server), and a blank screen option.
+Flip clock, 3D pipes, Strange Attractors, shot map (decenza.coffee), custom image/video slideshow (upload via web server), and a blank screen option.
 
 ### Q: How do I upload my own images or videos for the screensaver?
 Enable the web server in **Settings → Data → Enable Server**. Open the web URL in any browser on your network. In the burger menu, choose **"Upload images"**.
@@ -347,7 +347,7 @@ Yes. Web interface burger menu → Restore → upload a backup ZIP → select wh
 *→ [Manual: Automation](Manual#13-automation) · [Settings Reference](Manual#15-settings-reference)*
 
 ### Q: Can Decenza connect to Home Assistant or other home automation systems?
-Yes. From v1.2.0, Decenza has an **MQTT client** that publishes machine state and receives commands. Configure it in Settings → Options. You can switch profiles remotely by publishing to the `decenza/profile/set` MQTT topic (v1.2.9+).
+Yes. From v1.2.0, Decenza has an **MQTT client** that publishes machine state and receives commands. Configure it in **Settings → MQTT**. You can switch profiles remotely by publishing to the `decenza/profile/set` MQTT topic (v1.2.9+).
 
 ### Q: Is there an Obsidian plugin?
 Yes. From v1.3.3, an Obsidian plugin lets you browse and embed shot data in your Obsidian vault. Find it in the GitHub repository under `obsidian-plugin/`.

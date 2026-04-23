@@ -220,7 +220,7 @@ Profiles you use regularly should be added to **favorites**. Favorites appear as
 
 ### Auto-Favorites
 
-Auto-Favorites (Settings → Shot History → enable "Auto-Favorites") tracks your unique **bean + profile combinations** from shot history and presents them as a dynamic pill row. One tap loads all settings — profile, dose, bean info, grinder — from a past shot.
+Auto-Favorites tracks your unique **bean + profile combinations** from shot history and presents them as a dynamic pill row. Enable and configure it from the Auto-Favorites screen. One tap loads all settings — profile, dose, bean info, grinder — from a past shot.
 
 ![Auto-Favorites page showing combinations list with Info, Show, and Load buttons](images/auto-favorites.png)
 
@@ -502,7 +502,7 @@ Scroll down below the graph to see the shot summary — duration, dose, output, 
 
 ### Comparing Shots
 
-Select up to **3 shots** from the history list → tap **Compare**. The comparison view overlays all graphs and shows a side-by-side data table.
+Tap **Compare** from the history list. The comparison view overlays graphs and shows a side-by-side data table; it displays 3 shots at a time with navigation arrows when more are selected.
 
 ![Compare Shots graph view with overlaid curves and frame markers for two shots](images/shot-compare-graph.png)
 
@@ -574,6 +574,11 @@ The Custom Text widget supports **template variables** for live data:
 | `%PRESSURE%` | Current pressure (bar) |
 | `%FLOW%` | Current flow rate (mL/s) |
 | `%WEIGHT%` | Current scale weight (g) |
+| `%PROFILE%` | Active profile name |
+| `%DOSE%` | Dose (g) |
+| `%RATIO%` | Brew ratio |
+| `%TIME%` | Current time (HH:MM) |
+| `%DATE%` | Current date |
 
 Example:
 ```html
@@ -601,7 +606,7 @@ Screensavers activate after a configurable idle timeout.
 | **Flip Clock** | Retro split-flap clock |
 | **3D Pipes** | Windows 95-style animated pipes |
 | **Shot Map** | Live community map from decenza.coffee |
-| **CRT/Pip-Boy** | Retro CRT color effect (v1.5.5+) |
+| **Strange Attractors** | Animated mathematical attractor patterns |
 | **Turn off display** | Blank screen (most power-efficient) |
 
 Configure in **Settings → Screensaver**:
@@ -612,7 +617,7 @@ Configure in **Settings → Screensaver**:
 - **Screensaver: Dim after / Dim amount** — when and how much to dim before full sleep
 - **Auto-Wake** — scheduled wake days and time (also sets the stay-awake window)
 - **Video Category** — select which video/image category to rotate
-- **Display Type** — Videos & Images, Flip Clock, 3D Pipes, Shot Map, CRT, or Turn off
+- **Display Type** — Videos & Images, Flip Clock, 3D Pipes, Shot Map, Strange Attractors, or Turn off
 - **Override system screen timeout** — enable this so Decenza controls the screen; without it, Android's own screen-off timer may blank the display before the screensaver activates
 
 ### Uploading Custom Media
@@ -694,7 +699,7 @@ For safety, Decenza can require your approval before the AI acts:
 **Shot history:**
 - List shots with filters (date range, profile, bean, enjoyment rating)
 - Full shot record with curves for any shot
-- Compare up to 3 shots side by side with auto-computed diffs (grind change, yield change, etc.)
+- Compare shots side by side with auto-computed diffs (grind change, yield change, etc.) — 3 at a time with sliding window navigation
 - Update shot metadata — notes, rating, dose, bean info, grinder settings
 
 **Profiles:**
@@ -1001,7 +1006,7 @@ This means navigating the app feels natural with TalkBack/VoiceOver's standard s
 
 ### Font Scaling
 
-Go to **Settings → Accessibility → Font Size** to scale all UI text. Each page also has an individual **zoom setting** in the Layout Editor.
+Each page has an individual **zoom setting** in the Layout Editor, letting you scale text independently per zone.
 
 ---
 
@@ -1111,9 +1116,14 @@ Decenza supports 13+ Bluetooth scales, including:
 - Felicita Arc and others
 - Eureka Precisa
 - Bookoo
+- Atom Heart Éclair
+- Difluid
+- Hiroia
+- Solo Barista
+- Timemore
+- Varia Aku
 - Hario V60
 - Weightman
-- And more (community-contributed)
 
 If your scale is not listed, check the [GitHub issues page](https://github.com/Kulitorum/Decenza/issues) — community members have contributed support for additional models.
 
@@ -1135,8 +1145,8 @@ For users who need to access Decenza's files directly:
 - **Android**: `/data/data/io.github.kulitorum.decenza_de1/` (requires root to access directly; use app's Backup feature instead)
 - **iOS**: In the app's sandboxed container (use app's Backup feature)
 - **macOS**: `~/Library/Application Support/io.github.kulitorum.decenza_de1/`
-- **Windows**: `%APPDATA%\Kulitorum\Decenza\`
-- **Linux**: `~/.local/share/Kulitorum/Decenza/`
+- **Windows**: `%APPDATA%\DecentEspresso\Decenza\`
+- **Linux**: `~/.local/share/DecentEspresso/Decenza/`
 
 > On Android and iOS, direct file access is restricted by OS sandboxing. Use Decenza's built-in Backup/Restore and Import/Export features instead of accessing files directly.
 
