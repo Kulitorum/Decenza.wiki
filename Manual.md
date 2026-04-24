@@ -385,6 +385,22 @@ From **v1.2.11**, **Adaptive SAW** automatically learns your scale's characteris
 
 SAV uses the DE1's internal flow measurement. Set the target volume in the profile editor. Set to **0 to disable**. SAV and SAW are independent — whichever triggers first stops the shot.
 
+### Auto Flow Calibration
+
+The DE1's flow sensor accuracy varies across flow rate ranges and differs between individual machines. An uncalibrated sensor produces inaccurate yield readouts on screen and makes Stop-at-Weight less precise, because SAW relies on flow data to predict drip after the pump stops.
+
+Other DE1 apps solve this with a manual calibration tool: pull a shot into a container on a scale, compare the sensor reading to the scale reading, and adjust a slider. **Decenza calibrates automatically, per profile, with no manual steps.**
+
+After each shot where a Bluetooth scale was connected, Decenza scans the shot data for a *steady-state window* — a continuous stretch where pressure is stable, the scale and flow sensor are both measuring meaningful values, and the scale data is sufficiently recent. It then compares what the scale measured against what the profile targeted (for flow-controlled profiles) or what the sensor reported (for pressure-controlled profiles), correcting for the density of water at brew temperature (0.963 g/ml at ~93°C).
+
+Rather than updating the calibration factor after every shot — which would cause the machine to pull the next shot slightly differently, making comparison unreliable — Decenza accumulates results across **5 shots**, then applies the median as a blended update. The median is naturally resistant to outlier shots (channeling, partial pucks, scale bumps).
+
+**Per-profile calibration.** Because the sensor error varies at different flow rates, Decenza maintains a separate calibration factor per profile rather than one global value. It also tracks a global median across all espresso profiles, so a newly-created profile starts close to correct immediately without needing 5 shots to converge from zero.
+
+A brief toast appears whenever a calibration updates: "Flow cal updated for Filter 3: 1.00 → 1.08". The active factor for the loaded profile is shown on the Profile Info page with an "auto" label. If a factor lands in an unusually high range (possible on v1337+ firmware), it's shown in amber as a prompt to verify scale accuracy.
+
+**Auto flow calibration is on by default.** It requires no setup beyond pairing a Bluetooth scale. To view per-profile factors, clear a specific profile's calibration, or disable the feature entirely, go to **Settings → Calibration → Flow Calibration**.
+
 ### Post-Shot Review
 
 After a shot completes, the Shot Review screen opens automatically (configurable in Settings → Machine → Shot Review Timer).
@@ -452,6 +468,22 @@ From **v1.2.0**: enable **"Auto flush wand"** in **Settings → Machine**. The p
 |---------|----------|
 | **Enabled** (default) | Steam boiler stays warm during idle — faster start |
 | **Disabled** | Boiler turns off when idle — saves energy, adds heat-up wait |
+
+### Steam Health
+
+Scale builds up in the DE1's steam circuit gradually — typically over weeks or months — and the machine gives no warning until performance noticeably degrades. **Decenza tracks your machine's steam performance over time and warns you early**, before the milk texture or steaming speed changes in ways you'd notice.
+
+After 5 steam sessions, Decenza establishes a personal pressure baseline calibrated to your machine's specific hardware, your steam flow setting, and your water quality. Every subsequent session is compared against that baseline:
+
+- **Pressure trending upward** — Rising pressure at the same flow rate indicates restriction in the steam circuit. Scale is the most common cause. Decenza shows a warning bar and, once the drift is significant, a descale notification.
+- **Sudden pressure drop** — After a descale or steam-wand clean, Decenza detects the step change and automatically resets the baseline. A two-session confirmation prevents a single outlier from triggering a false reset.
+- **Temperature spike** — A sustained temperature excursion above 180°C during steaming triggers a separate warning independent of pressure tracking.
+
+Pressure readings are **normalized across different steam flow settings**, so switching between a light cortado steam and a full pitcher steam doesn't cause false alerts. The warning bars in **Settings → Calibration → Steam Health** show exactly how far your current readings have drifted from your personal baseline.
+
+Tap **Reset** in the Steam Health panel after a descale to clear history and start a fresh baseline on your newly-cleaned machine.
+
+No other DE1 app tracks steam health longitudinally. The DE1 machine itself only reports hardware-level faults — Steam Health catches the slow drift of a machine that's scaling up, while there's still time to act.
 
 ---
 
@@ -937,11 +969,12 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 ![Calibration settings showing flow calibration, Weight Stop Timing, Heater Calibration, and Steam Health](images/settings-calibration-1.png)
 
-- **Weight Stop Timing** — learned lead time for Stop-at-Weight; tap Reset to clear
-- **Heater Calibration** — configure steam heater warm-up for consistent temperature
-- **Enable virtual scale** — use DE1 flow data as a simulated scale
-- **Prefer Weight over Volume** — when a Bluetooth scale is paired, ignore SAV
-- **Steam Health** — tracks pressure/temperature drift from your clean-machine baseline; shows warning bars
+- **Flow Calibration** — per-profile multiplier written to the DE1 flow sensor. When auto calibration is enabled (default), this updates automatically after every 5 qualifying shots using your Bluetooth scale as ground truth. The current factor and "auto" or "global" source label are shown on the Profile Info page. Tap **Clear** to reset a profile's calibration; toggle **Disable auto calibration** to manage the multiplier manually. See [Auto Flow Calibration](#auto-flow-calibration).
+- **Weight Stop Timing** — the learned drip lead time for Stop-at-Weight. Adapts automatically after 4–5 shots; tap **Reset** to clear and let it re-learn (e.g., after changing your scale or basket).
+- **Heater Calibration** — fine-tune the steam heater's warm-up behaviour for consistent steam temperature from first use.
+- **Enable virtual scale** — use DE1 flow data as a simulated scale when no Bluetooth scale is connected. Flow-derived weight is less accurate than a real scale but enables SAW and yield tracking without hardware.
+- **Prefer Weight over Volume** — when a Bluetooth scale is paired, ignore SAV and rely on SAW alone. Useful when scale accuracy is higher than the DE1 flow sensor for your profile type.
+- **Steam Health** — longitudinal tracking of steam pressure and temperature. Shows warning bars when readings drift from your clean-machine baseline, indicating scale buildup in the steam circuit. Tap **Reset** after descaling to establish a new baseline. See [Steam Health](#steam-health).
 
 ### Shot History
 
@@ -973,11 +1006,32 @@ The **About** tab (Settings → About) shows the current app version, build numb
 ![Settings About tab showing version, DE1 firmware status, and software update controls](images/settings-about.png)
 
 - **Current Version** — app version, build number, and platform (Android/iOS/Windows/etc.)
-- **DE1 Firmware** — shows current firmware version with an "Up to date" indicator; tap **Manage** to check, update, or downgrade DE1 firmware
+- **DE1 Firmware** — shows the current firmware version with an "Up to date" or "Update available" indicator. Tap **Manage** to open the Firmware tab, where you can check for updates, install them over Bluetooth, or downgrade. Decenza updates the DE1 directly — **you do not need the original Decent tablet or any other app.** See [DE1 Firmware Updates](#de1-firmware-updates).
 - **Software Updates** — Check Now, Download & Install, or What's New; update notes displayed inline
 - **Auto-check for updates** — polls for new releases hourly
 - **Include beta versions** — opt into pre-release builds
 - **Support This Project** — link to support the developer
+
+### DE1 Firmware Updates
+
+Decenza includes a complete DE1 firmware updater. **No Decent tablet, no de1app, no other software needed** — you can keep your machine's firmware current from any phone, tablet, or computer where Decenza is installed.
+
+Updates transfer over Bluetooth in three phases: erase the inactive flash bank, upload the new firmware in chunks, then verify. The DE1 uses **dual-bank flash** — the currently-running firmware is never touched until verification succeeds, so a failed or interrupted update cannot brick the machine. A power-cycle after verify switches the active bank to the new firmware.
+
+Two firmware channels are available:
+
+| Channel | Description | Who should use it |
+|---------|-------------|-------------------|
+| **Stable** (default) | The same firmware Decent ships to all de1app users | Everyone |
+| **Nightly** (opt-in) | Pre-release builds from Decent's nightly channel | Testers and early adopters |
+
+**Update time on Android** is typically 15–20 minutes — Android's BLE stack serialises write acknowledgements at ~30 ms each, and a firmware image is ~29,000 chunks. On macOS and desktop platforms the same update takes 2–3 minutes. The upload runs in the background; you can use other parts of the app while it proceeds.
+
+Decenza checks for a new firmware version 30 seconds after startup (at most once per week). The check is a lightweight HTTP request that only downloads the 64-byte header — the full ~580 KB image is only downloaded when you tap "Update now".
+
+Downgrading is supported (matching de1app behaviour) — the Firmware tab labels the action "Downgrade now" and shows both the installed and available version.
+
+To manage firmware: **Settings → About → DE1 Firmware → Manage**.
 
 ### Language
 
