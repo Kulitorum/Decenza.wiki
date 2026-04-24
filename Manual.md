@@ -475,13 +475,13 @@ Scale builds up in the DE1's steam circuit gradually — typically over weeks or
 
 After 5 steam sessions, Decenza establishes a personal pressure baseline calibrated to your machine's specific hardware, your steam flow setting, and your water quality. Every subsequent session is compared against that baseline:
 
-- **Pressure trending upward** — Rising pressure at the same flow rate indicates restriction in the steam circuit. Scale is the most common cause. Decenza shows a warning bar and, once the drift is significant, a descale notification.
+- **Pressure trending upward** — Rising pressure at the same flow rate indicates restriction in the steam circuit. The two most common causes are limescale from water mineral deposits and milk residue from inadequate wand purging. Decenza shows a warning bar and, once the drift is significant, a cleaning notification.
 - **Sudden pressure drop** — After a descale or steam-wand clean, Decenza detects the step change and automatically resets the baseline. A two-session confirmation prevents a single outlier from triggering a false reset.
 - **Temperature spike** — A sustained temperature excursion above 180°C during steaming triggers a separate warning independent of pressure tracking.
 
 Pressure readings are **normalized across different steam flow settings**, so switching between a light cortado steam and a full pitcher steam doesn't cause false alerts. The warning bars in **Settings → Calibration → Steam Health** show exactly how far your current readings have drifted from your personal baseline.
 
-Tap **Reset** in the Steam Health panel after a descale to clear history and start a fresh baseline on your newly-cleaned machine.
+Tap **Reset** in the Steam Health panel after descaling or deep-cleaning the steam wand to clear history and start a fresh baseline on your clean machine.
 
 No other DE1 app tracks steam health longitudinally. The DE1 machine itself only reports hardware-level faults — Steam Health catches the slow drift of a machine that's scaling up, while there's still time to act.
 
