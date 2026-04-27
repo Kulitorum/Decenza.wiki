@@ -15,13 +15,14 @@
 9. [Layout Editor](#9-layout-editor)
 10. [Screensavers](#10-screensavers)
 11. [AI Assistant](#11-ai-assistant)
-12. [Web Server (Remote Access)](#12-web-server-remote-access)
-13. [Automation (MQTT, Auto-Wake, Decenza Pocket)](#13-automation)
-14. [Data Management](#14-data-management)
-15. [Settings Reference](#15-settings-reference)
-16. [Themes and Language](#16-themes-and-language)
-17. [Accessibility](#17-accessibility)
-18. [Troubleshooting](#18-troubleshooting)
+12. [MCP Server (AI Agent Control)](#12-mcp-server-ai-agent-control)
+13. [Web Server (Remote Access)](#13-web-server-remote-access)
+14. [Automation (MQTT, Auto-Wake, Decenza Pocket)](#14-automation)
+15. [Data Management](#15-data-management)
+16. [Settings Reference](#16-settings-reference)
+17. [Themes and Language](#17-themes-and-language)
+18. [Accessibility](#18-accessibility)
+19. [Troubleshooting](#19-troubleshooting)
 - [Appendix A: Keyboard Shortcuts](#appendix-a-keyboard-shortcuts)
 - [Appendix B: Glossary](#appendix-b-glossary)
 - [Appendix C: Supported Scales](#appendix-c-supported-scales)
@@ -71,7 +72,7 @@ On first launch, Decenza opens to the idle screen and starts scanning for your D
 
 ### Automatic Updates
 
-Decenza checks GitHub Releases for new versions and shows a prompt when an update is available. You can also update via the web interface (see [Web Server](#12-web-server-remote-access)). iOS updates go through the App Store and typically arrive 2–3 days after other platforms.
+Decenza checks GitHub Releases for new versions and shows a prompt when an update is available. You can also update via the web interface (see [Web Server](#13-web-server-remote-access)). iOS updates go through the App Store and typically arrive 2–3 days after other platforms.
 
 To opt into **beta releases**, go to **Settings → About** and enable **"Include beta versions"**. Beta builds contain the latest features and fixes but may have rough edges — they are intended for users who want to stay on the cutting edge and are comfortable with the occasional issue. For a stable daily driver, leave this off and stick to full releases.
 
@@ -724,90 +725,171 @@ The AI receives your full shot data as context — curves, profile, bean info, h
 
 From **v1.2.9**, conversation history persists across app restarts for multi-session dialing-in.
 
-### MCP Server (AI Agent Control)
+---
 
-From **v1.6.0**, Decenza includes a **Model Context Protocol (MCP) server** — a standard that lets external AI agents like Claude Desktop connect directly to your DE1. Unlike the in-app AI (which sends requests to a cloud provider through a chat interface), an MCP-connected AI works with your own AI agent that has direct, real-time access to the machine.
+## 12. MCP Server (AI Agent Control)
 
-#### Setting Up
+From **v1.6.0**, Decenza includes a **Model Context Protocol (MCP) server** — a standard that lets external AI agents like Claude Desktop connect directly to your DE1. Unlike the in-app AI (which sends requests to a cloud provider through a chat interface), an MCP-connected AI runs locally and has direct, real-time access to the machine.
+
+The MCP server exposes a broad tool set across seven categories — machine state, machine control, shot history, profiles, settings, scale, and BLE devices — plus seven live resources for push notifications. An external AI agent can do nearly everything the on-screen UI can do: start shots, edit profiles, switch themes, scan for BLE devices, trigger backups, and more.
+
+### Setting Up
 
 1. Go to **Settings → AI → MCP Server** and toggle **Enable MCP Server**
 2. The connection URL appears (e.g., `http://192.168.1.100:8888/mcp`)
 3. On your Mac or Windows computer, run the installer from the [GitHub releases page](https://github.com/Kulitorum/Decenza/releases) — it configures Claude Desktop automatically
 4. Open Claude Desktop and ask: *"What can you do with my DE1?"* to explore available tools
 
-#### Access Levels
+### Access Levels
+
+Three tiers of permission control how much the AI can do:
 
 | Level | What the AI can do |
 |-------|--------------------|
 | **Monitor Only** | Read machine state and live telemetry, browse shot history, read profiles and settings — no control |
-| **Control** | Everything above, plus: wake/sleep the machine, start/stop espresso/steam/hot water/flush, skip frames, tare the scale |
-| **Full Automation** | Everything above, plus: switch profiles, edit profile parameters, create/delete profiles, change settings, delete shots |
+| **Control** | Everything above, plus: wake/sleep the machine, start/stop espresso/steam/hot water/flush, skip frames, tare the scale, run backups, scan and connect BLE devices, control MQTT |
+| **Full Automation** | Everything above, plus: switch profiles, edit profile parameters, create/delete profiles, change settings, delete shots, apply themes |
 
-#### Confirmation
+### Confirmation
 
-For safety, Decenza can require your approval before the AI acts:
+Decenza uses a **hybrid confirmation system** because you may be at the machine (physically tending a shot) or at your desk (chatting with the AI):
 
 | Setting | Behavior |
 |---------|----------|
 | **None** | All allowed commands execute immediately |
-| **Dangerous Only** | Starting an operation (espresso, steam, etc.) and changing profiles or settings shows a confirmation dialog on the tablet; auto-denies after 15 seconds if not tapped |
-| **All Control** | Every control and write command requires confirmation |
+| **Dangerous Only** | Machine-start operations (espresso, steam, hot water, flush) show a dialog **on the tablet** with a 15-second auto-deny timeout. Profile and settings changes ask the AI to confirm with you **in chat** before re-calling the tool. |
+| **All Control** | Every control and write command requires confirmation through the appropriate channel |
 
-#### What the AI Can Do
+The two channels exist by design: when you're at the machine, the dialog goes where your eyes are; when you're at your desk, the AI confirms in the conversation you're already having.
 
-**Machine state and live telemetry:**
-- Current phase (idle, heating, ready, pouring…), connection status, water level, firmware version
-- Live pressure, flow, temperature, and scale weight; during an active shot, full time-series data so far
+### What the AI Can Do
 
-**Shot history:**
-- List shots with filters (date range, profile, bean, enjoyment rating)
+#### Machine state and live telemetry
+
+- Current phase (idle, heating, ready, pouring…), connection status, water level (ml + mm), firmware version, active profile name
+- Live pressure, flow, temperature, scale weight, and goal values
+- During an active shot, the full time-series so far (not just the latest sample), so the AI can detect channeling or stalling mid-shot
+- Steam-system health metrics (recent steam-out events, water-supply observations) for diagnosing steam-pour quality
+
+#### Shot history
+
+- List shots with filters: date range, profile, bean, enjoyment rating, paginated
 - Full shot record with curves for any shot
-- Compare shots side by side with auto-computed diffs (grind change, yield change, etc.) — 3 at a time with sliding window navigation
-- Update shot metadata — notes, rating, dose, bean info, grinder settings
+- Per-shot debug log (BLE frames, phase transitions, stop-at-weight events, flow calibration entries) for deep diagnostic work
+- Compare shots side by side with auto-computed diffs — 3 at a time with sliding-window navigation
+- Update any metadata field — enjoyment, notes, dose, yield, bean info, grinder settings, barista, TDS, EY
+- Delete shots *(Full Automation only)*
 
-**Profiles:**
-- List all profiles; read the active profile and its editable recipe parameters
-- Switch the active profile, edit parameters (temperature, flow targets, dose, etc.), regenerate frames
-- Create a new profile, save edits, or delete a profile
+#### Profiles
 
-**Settings:**
-- Read any setting across all categories
-- Write settings — brew temperature, stop-at-weight, steam duration, screensaver, and more
-- Reset stop-at-weight learning data; clear flow calibration
+- List all available profiles
+- Read the active profile and its editable recipe parameters (tailored to its editor type — D-Flow, A-Flow, Pressure, Flow, Advanced)
+- Switch the active profile
+- Edit recipe parameters (temperature, flow targets, dose, yield, etc.) — frames are regenerated and uploaded to the machine automatically
+- Save edits to disk
+- Create a new blank profile in any editor type
+- Delete a profile (built-in profiles revert to the original built-in version)
 
-**Machine control** *(Control level or above)*:
+#### Machine control *(Control level or above)*
+
 - Wake or sleep the DE1
-- Start espresso (with optional per-shot brew overrides: dose, yield, temperature, grind)
-- Start steam, hot water, or flush; stop the current operation; skip to the next profile frame
+- Start espresso, with optional **per-shot brew overrides** — dose, yield, temperature, grind — that match the BrewDialog you'd see in the UI; overrides apply to that shot only and do not permanently change the profile
+- Start steam, hot water, or flush
+- Stop the current operation
+- Skip to the next profile frame
 
-**Scale** *(Control level or above)*:
-- Get current weight and flow rate; tare; start/stop/reset the scale timer
+> **Note:** machine-start commands only fully work on DE1 v1.0 *headless* machines. Most machines with a Group Head Controller (GHC) require a physical button press to start a shot.
 
-#### Dialing In with Claude Desktop
+#### Scale *(Control level or above)*
+
+- Get current weight and flow rate
+- Tare (zero) the scale
+- Start, stop, or reset the scale's built-in timer
+
+#### BLE devices *(Control level or above)*
+
+- List discovered DE1 machines and scales
+- Start a fresh BLE scan
+- Connect to a DE1 by BLE address
+- Connect or disconnect a scale
+- Read the live connection status of the DE1 and scale
+
+#### Settings — full read/write parity
+
+The AI can read every setting Decenza exposes and write any setting that is not sensitive (API keys and passwords are excluded). Coverage spans every Settings tab:
+
+- **Preferences** — theme mode, dark/light theme names, auto-sleep, post-shot review timeout, extraction view, smart charging, steam options, refill kit override, per-screen scale, flow calibration
+- **Connections** — saved DE1 and scale addresses, scale type, USB scale toggle, known scales
+- **Espresso / Steam / Water / Flush** — temperatures, durations, presets, target volumes, vessel sizes
+- **DYE (Dial Your Espresso)** — dose, bean info, grinder, burrs
+- **Screensaver** — type, timeout, brightness, custom video selection
+- **Accessibility** — TalkBack/VoiceOver options, TTS volume, tick sounds, extraction announcements
+- **AI** — provider, model, MCP toggles, Discuss Shot app
+- **History / Data** — grouping, sort order, backup/restore
+- **Themes** — apply a preset theme by name (`Default Dark`, `Default Light`, or any user-created theme)
+- **Home Automation (MQTT)** — broker URL, topic, enabled toggle, plus connect/disconnect/publish-discovery actions
+- **Update / Language / Battery / Heater / Auto-favorites** — full coverage
+
+The AI can also reset stop-at-weight learning data and clear flow calibration multipliers from the settings tools.
+
+#### Housekeeping *(Control or Full Automation level)*
+
+- **Backup** — `backup_now` triggers an immediate backup of the database, settings, profiles, and media files
+- **Apply theme** — switch to a preset theme by name *(Full Automation)*
+- **MQTT** — connect to or disconnect from the broker, and publish Home Assistant discovery messages
+- **Debug log** — fetch the persisted app debug log for diagnostics (paginated)
+
+#### Live updates (push notifications)
+
+The MCP server exposes **resources** the AI can subscribe to for real-time updates without polling:
+
+| Resource | What changes trigger a notification |
+|---|---|
+| `decenza://machine/state` | Phase changes (idle → heating → ready → pouring …), connection events, water-level updates |
+| `decenza://machine/telemetry` | 1 Hz throttled live pressure / flow / temperature / weight during a shot |
+| `decenza://shots/recent` | A new shot is saved — used for the dialing-in flow |
+| `decenza://profiles/active` | The active profile changes |
+| `decenza://profiles/list` | A profile is added, edited, or deleted |
+| `decenza://debug/log` | Full persisted debug log + memory snapshot (on demand) |
+| `decenza://debug/memory` | RSS, peak RSS, QObject count, memory samples (on demand) |
+
+This is what makes "Claude noticed I just pulled a shot" possible — the dialing-in flow uses `decenza://shots/recent` to detect new shots without polling.
+
+### Dialing In with Claude Desktop
 
 The most powerful use case is using Claude Desktop as your shot-by-shot dialing advisor:
 
-1. Pull a shot — Claude is notified via a real-time update
-2. Claude calls `dialing_get_context` and gets the full picture in one call: shot curves, profile recipe, your last several shots with the same profile, bean metadata, and espresso reference tables
+1. Pull a shot — Claude is notified instantly via the `decenza://shots/recent` resource
+2. Claude calls `dialing_get_context` and gets the full picture in one call: shot curves, profile recipe, per-profile knowledge, your last several shots with the same profile family, bean metadata, grinder context (your observed setting range and step size), and espresso reference tables
 3. Claude analyzes the shot using its own reasoning and suggests changes
-4. If you approve, Claude calls `settings_set` to adjust grind, dose, temperature, or yield directly
-5. Ask Claude how the shot tasted — it records your notes and tracks your dialing progress across sessions
+4. If you approve, Claude calls `settings_set` to adjust grind, dose, temperature, or yield directly — or `profiles_set_active` to suggest a different profile
+5. Tell Claude how the shot tasted — it records your notes via `shots_update` and tracks your dialing progress across sessions
 
-Unlike the in-app AI, there is no per-shot API cost: Claude Desktop runs locally and calls tools directly.
+Unlike the in-app AI, there is no per-shot API cost: Claude Desktop runs locally and calls tools directly. Claude can also maintain a long conversation across many shots without context trimming.
 
-#### Security
-
-The MCP server is **disabled by default** — you must explicitly enable it. It runs on the same port as the web server (8888). If you secure the web server with HTTPS + TOTP authentication, the MCP server inherits the same protection. Control tools are rate-limited to 10 commands per minute per session.
-
-#### Discuss Shot
+### Discuss Shot
 
 The **Discuss** button on the shot review screen and shot detail page opens your preferred AI app. When MCP is connected, that AI immediately has full shot context via the MCP tools and can start advising without you pasting anything.
 
-Configure which app opens in **Settings → AI → Discuss Shot**: Claude, Claude Desktop, ChatGPT, Gemini, Grok, a custom URL, or None to hide the button. When MCP is not connected, tapping Discuss copies a formatted shot summary to the clipboard for pasting into any AI chat.
+You can also add a **Discuss layout widget** to your idle screen via the Layout Editor — tap once and the configured AI app opens with the most recent shot in scope, no shot-review navigation needed.
+
+Configure which app opens in **Settings → AI → Discuss Shot**: Claude, Claude Desktop, ChatGPT, Gemini, Grok, a custom URL, or None to hide the button entirely. When MCP is not connected, tapping Discuss copies a formatted shot summary to the clipboard for pasting into any AI chat.
+
+### Security and Limits
+
+The MCP server is **disabled by default** — you must explicitly enable it. It runs on the same port as the web server (8888). If you secure the web server with HTTPS + TOTP authentication, the MCP server inherits the same protection.
+
+Server-side limits:
+
+- **Rate limit** — max 60 control + settings calls per minute per session (read tools are unrestricted)
+- **Sessions** — max 8 concurrent MCP sessions; max 4 concurrent SSE (push-notification) streams
+- **Idle timeout** — a session that goes 30 minutes without activity is cleaned up
+- **Access enforcement** — tools outside the configured access level are filtered from the tool list and rejected if called anyway
+- **State validation** — control tools verify the machine is in a valid state before executing (e.g., you cannot start espresso unless the DE1 is in Ready)
 
 ---
 
-## 12. Web Server (Remote Access)
+## 13. Web Server (Remote Access)
 
 ### Enabling
 
@@ -850,7 +932,7 @@ From **v1.5.5**, secure the web server for internet access:
 
 ---
 
-## 13. Automation
+## 14. Automation
 
 ### MQTT (Home Automation)
 
@@ -898,7 +980,7 @@ Both the normal idle timer and the keep-awake window must expire before the mach
 
 ---
 
-## 14. Data Management
+## 15. Data Management
 
 ### History & Data Settings
 
@@ -936,7 +1018,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 ---
 
-## 15. Settings Reference
+## 16. Settings Reference
 
 ### Connections
 
@@ -997,7 +1079,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 ### Theme
 
-- Color customization and palette generator (see [Themes](#16-themes-and-language))
+- Color customization and palette generator (see [Themes](#17-themes-and-language))
 
 ### About
 
@@ -1046,7 +1128,7 @@ To manage firmware: **Settings → About → DE1 Firmware → Manage**.
 
 ---
 
-## 16. Themes and Language
+## 17. Themes and Language
 
 ### Changing the Theme
 
@@ -1068,11 +1150,11 @@ For CRT shaders, live preview, and additional theme options, use the web interfa
 
 **Languages**: Decenza is translated into approximately 66 languages and automatically uses your device's system language. To add, update, or switch a language: **Settings → Lang & Access → Languages**. Tap **"Browse & Customize Strings"** to edit individual translation strings.
 
-**Accessibility**: Enable screen reader support, voice announcements, and frame tick sounds from the right panel. See [Section 17](#17-accessibility) for full details.
+**Accessibility**: Enable screen reader support, voice announcements, and frame tick sounds from the right panel. See [Section 18](#18-accessibility) for full details.
 
 ---
 
-## 17. Accessibility
+## 18. Accessibility
 
 ### TalkBack (Android) and VoiceOver (iOS)
 
@@ -1095,7 +1177,7 @@ Each page has an individual **zoom setting** in the Layout Editor, letting you s
 
 ---
 
-## 18. Troubleshooting
+## 19. Troubleshooting
 
 ### Cannot Connect to DE1
 
