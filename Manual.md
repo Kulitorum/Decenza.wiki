@@ -735,7 +735,7 @@ The MCP server exposes a broad tool set across seven categories — machine stat
 
 ### Setting Up
 
-The MCP server runs inside Decenza on **any platform** (Android tablet, iOS, Windows, macOS, Linux). Claude Desktop on your Mac or Windows computer connects to it over your local WiFi network. iOS and Android Claude apps can connect through Claude Code Remote Control instead — see the in-app setup page for that flow.
+The MCP server runs inside Decenza on **any platform** (Android tablet, iOS, Windows, macOS, Linux). Claude Desktop on your **Mac or Windows computer** connects to it over your local WiFi network. The Claude iOS and Android apps are not currently supported as MCP clients.
 
 #### On the tablet — turn both servers on first
 
