@@ -219,6 +219,34 @@ Profiles you use regularly should be added to **favorites**. Favorites appear as
 
 ![Profiles page showing Selected list and Favorites panel](images/profiles.png)
 
+### Auto-Load Profile
+
+Pin a single profile as the one Decenza always **comes home to**. Useful if you keep one profile as your daily default but occasionally swap to an experimental one for a single shot — auto-load brings the default back without you walking through the profile picker.
+
+**To set the auto-load profile:**
+
+1. Open the profile selector (double-tap Espresso, or pick **Profiles** from the menu).
+2. Find your default profile in the Selected list. Tap the **⋮ (overflow)** button on its row.
+3. Choose **Set Auto-Load**.
+
+A pin icon appears next to the profile's title on the row, and a status strip pops in above the view filter showing the pinned profile name, a revert-minutes input, and a clear (×) button. The toast `Auto-load set to <name>` confirms.
+
+**When auto-load fires:**
+
+- **On app start.** Decenza loads the pinned profile once during startup, so the first profile you see after opening the app is always the one you pinned — never whatever was active when you last closed it.
+- **When the DE1 wakes from sleep.** If the machine went to sleep on a one-off profile, the auto-load profile is restored automatically the next time the DE1 comes out of sleep.
+- **After N idle minutes on the Idle screen.** If you've walked away from the machine and left it on a non-default profile, Decenza reverts to your pinned profile after the configured timeout. Touch input, navigating to another screen, and any machine activity all reset the timer; the count only runs while the Idle screen is showing and the machine is between operations.
+
+**Adjusting the idle timeout:** use the minutes spinner in the strip. Range is 0..60. Setting it to **0** ("Never") disables the inactivity trigger only — the startup and wake-from-sleep triggers still fire.
+
+**To disable auto-load** entirely, tap the **×** button on the strip, or open the overflow menu on the pinned row and choose **Disable Auto-Load**.
+
+**Notes:**
+
+- Only profiles in the **Selected** list are eligible. If you hide, de-select, or delete the pinned profile, auto-load is cleared and a toast (`Auto-load profile is no longer available`) confirms.
+- Decenza only loads the auto-load profile when it differs from the currently active profile, so triggering it a second time when it's already active is a no-op.
+- Auto-load and the idle revert-minutes setting round-trip through settings backup and restore.
+
 ### Auto-Favorites
 
 Auto-Favorites tracks your unique **bean + profile combinations** from shot history and presents them as a dynamic pill row. Enable and configure it from the Auto-Favorites screen. One tap loads all settings — profile, dose, bean info, grinder — from a past shot.
