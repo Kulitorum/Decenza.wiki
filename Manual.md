@@ -707,7 +707,7 @@ Configure in **Settings → Screensaver**:
 
 - **Screen: Sleep after** — how long before the screen turns off completely
 - **Screensaver: Dim after / Dim amount** — when and how much to dim before full sleep
-- **Auto-Wake** — scheduled wake days and time (also sets the stay-awake window)
+- **Auto-Wake** — scheduled wake days/time, plus the **Stay awake** duration that keeps the machine on after it wakes (see [Auto-Wake / Auto-Sleep](#14-automation))
 - **Video Category** — select which video/image category to rotate
 - **Display Type** — Videos & Images, Flip Clock, 3D Pipes, Shot Map, Strange Attractors, or Turn off
 - **Override system screen timeout** — enable this so Decenza controls the screen; without it, Android's own screen-off timer may blank the display before the screensaver activates
@@ -1006,15 +1006,21 @@ Decenza can publish machine state to an MQTT broker (e.g., Home Assistant, Node-
 
 ### Auto-Wake / Auto-Sleep
 
-Schedule the DE1 to turn on and off automatically.
+Schedule the DE1 to turn on automatically and stay on through your morning.
 
-**Settings → Preferences → Auto-Wake:**
-- Set a **wake time** (e.g., 7:00 AM)
-- Set a **keep-awake window** (e.g., stay on until 8:30 AM)
-- Set an **auto-sleep time**
-- Choose which days of the week
+**Settings → Screensaver → Auto-Wake:**
+- Choose the **days** and the **wake time** (e.g., 7:00 AM)
+- Set the **Stay awake** duration — how long to keep the machine on after the wake time (e.g., 8 h; up to 12 h)
 
-Both the normal idle timer and the keep-awake window must expire before the machine goes to sleep — this prevents the machine from sleeping mid-morning just because nobody pulled a shot for 20 minutes.
+**How the stay-awake window works:**
+
+- The window runs from the wake time to *wake time + Stay-awake duration* — e.g. wake 7:00 AM, stay awake 8 h → the machine stays on until 3:00 PM.
+- **Inside the window the machine stays on no matter what.** The schedule takes priority over the normal auto-sleep timeout, so the machine won't drop to sleep just because nobody pulled a shot for a while.
+- This holds even if the app wasn't running at the exact wake minute, you turned the machine on yourself, or the tablet had paused the app in the background. The window is checked against the clock continuously, not armed once at the wake moment.
+- A window may run past midnight — e.g. wake 10:00 PM, stay awake 8 h → on until 6:00 AM.
+- **Outside the window**, the normal auto-sleep / idle timeout applies as usual.
+
+> **Upgrading from an older version:** the machine now reliably stays on for the **full** duration you set. Earlier versions could sleep early (typically after the idle timeout) when the app wasn't running at the exact wake time — common on tablets that suspend the app overnight. If the machine now stays hot longer than you're used to, lower the **Stay awake** duration in **Settings → Screensaver**.
 
 ### Decenza Pocket (Companion App)
 
