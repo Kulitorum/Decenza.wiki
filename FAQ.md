@@ -27,7 +27,7 @@
 
 ## Connecting to the DE1 and Scales
 
-*→ [Manual: Connecting Your Machine and Scale](Manual#2-connecting-your-machine-and-scale) · [Troubleshooting](Manual#19-troubleshooting)*
+*→ [Manual: Connecting Your Machine and Scale](Manual#2-connecting-your-machine-and-scale) · [Troubleshooting](Manual#20-troubleshooting)*
 
 This is by far the most common support topic in the community.
 
@@ -170,7 +170,7 @@ This was a bug fixed in v1.2.9. Update to the latest version.
 
 ## Shot History
 
-*→ [Manual: Shot History](Manual#8-shot-history) · [Data Management](Manual#15-data-management)*
+*→ [Manual: Shot History](Manual#8-shot-history) · [Data Management](Manual#16-data-management)*
 
 ### Q: How do I import my shot history from the DE1 app?
 Go to Settings → Data and use the **"Import from DE1 App"** option. It imports shot files from the de1app folder and converts them to Decenza's database format, including all DYE data.
@@ -231,7 +231,7 @@ A **Stop** button appears on screen during any active operation.
 
 ## Troubleshooting
 
-*→ [Manual: Troubleshooting](Manual#19-troubleshooting)*
+*→ [Manual: Troubleshooting](Manual#20-troubleshooting)*
 
 ### Q: The app is stuck in simulation mode after I installed it.
 Close Decenza completely, then close the de1app completely. Reopen Decenza — it should find your machine via Bluetooth. If still simulated, go to Settings → Machine and check the simulator toggle.
@@ -330,7 +330,7 @@ Decenza has an option to override the Android system screen-off timeout — enab
 
 ## Themes and Customization
 
-*→ [Manual: Themes and Language](Manual#17-themes-and-language)*
+*→ [Manual: Themes and Language](Manual#18-themes-and-language)*
 
 ### Q: How do I change the app theme colors?
 Go to **Settings → Theme**. Adjust colors with sliders or hex codes, or use the **random color palette generator** for a harmonious AI-designed scheme.
@@ -342,7 +342,7 @@ Approximately 66 languages, using the device system language by default. Overrid
 
 ## Accessibility (TalkBack / VoiceOver)
 
-*→ [Manual: Accessibility](Manual#18-accessibility)*
+*→ [Manual: Accessibility](Manual#19-accessibility)*
 
 ### Q: Does Decenza support screen readers?
 Yes. Full TalkBack (Android) and VoiceOver (iOS) accessibility is a core design goal. Blind users can operate the machine independently — selecting profiles, starting/stopping shots, and receiving audio feedback during extraction.
@@ -354,7 +354,7 @@ Decenza uses a **first-tap-to-announce, second-tap-to-activate** pattern. The fi
 
 ## Data Migration and Backup
 
-*→ [Manual: Data Management](Manual#15-data-management)*
+*→ [Manual: Data Management](Manual#16-data-management)*
 
 ### Q: How do I move all my data to a new tablet or phone?
 On your current device: Settings → Data → Enable Server. On the new device: Settings → Data → Search for Devices. Select the source device → **Import All** transfers profiles, shots, settings, and AI conversations. Works across all platforms (Android → iOS, Android → Windows, etc.).
@@ -369,7 +369,7 @@ Yes. Web interface burger menu → Restore → upload a backup ZIP → select wh
 
 ## Miscellaneous
 
-*→ [Manual: Automation](Manual#14-automation) · [Settings Reference](Manual#16-settings-reference)*
+*→ [Manual: Automation](Manual#14-automation) · [Settings Reference](Manual#17-settings-reference)*
 
 ### Q: Can Decenza connect to Home Assistant or other home automation systems?
 Yes. From v1.2.0, Decenza has an **MQTT client** that publishes machine state and receives commands. Configure it in **Settings → MQTT**. You can switch profiles remotely by publishing to the `decenza/profile/set` MQTT topic (v1.2.9+).

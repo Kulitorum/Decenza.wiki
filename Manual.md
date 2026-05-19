@@ -18,11 +18,12 @@
 12. [MCP Server (AI Agent Control)](#12-mcp-server-ai-agent-control)
 13. [Web Server (Remote Access)](#13-web-server-remote-access)
 14. [Automation (MQTT, Auto-Wake, Decenza Pocket)](#14-automation)
-15. [Data Management](#15-data-management)
-16. [Settings Reference](#16-settings-reference)
-17. [Themes and Language](#17-themes-and-language)
-18. [Accessibility](#18-accessibility)
-19. [Troubleshooting](#19-troubleshooting)
+15. [Home Screen Widget](#15-home-screen-widget)
+16. [Data Management](#16-data-management)
+17. [Settings Reference](#17-settings-reference)
+18. [Themes and Language](#18-themes-and-language)
+19. [Accessibility](#19-accessibility)
+20. [Troubleshooting](#20-troubleshooting)
 - [Appendix A: Keyboard Shortcuts](#appendix-a-keyboard-shortcuts)
 - [Appendix B: Glossary](#appendix-b-glossary)
 - [Appendix C: Supported Scales](#appendix-c-supported-scales)
@@ -1034,7 +1035,62 @@ Schedule the DE1 to turn on automatically and stay on through your morning.
 
 ---
 
-## 15. Data Management
+## 15. Home Screen Widget
+
+*New in v1.7.6.*
+
+The Home Screen widget shows your DE1's current state and most recent espresso at a glance, without opening the app. Available on **iOS** and **Android**. Tap the widget to open Decenza.
+
+### What it shows
+
+- **Machine state** — `Sleep`, `Idle`, `Heating`, `Ready`, `Preheating`, `Pouring`, `Steaming`, `Hot Water`, `Flushing`, and so on.
+- **Temperature**, rendered for the current state:
+  - Heating → `Heating 84 → 93 °C` (current → target)
+  - Ready → `Ready · 93 °C`
+  - Steaming → `138 °C steam`
+- **Last shot** (medium/large sizes only) — yield and duration of your most recent saved espresso, e.g. `Last: 36.1g · 28s`.
+- **Connection / freshness**:
+  - When Decenza isn't connected to the DE1, the widget shows `Disconnected — Tap to open`. It never displays a temperature as if it were current when the app is disconnected.
+  - When the displayed data is older than about 3 minutes the widget appends `updated N min ago` so you can tell at a glance it's not live.
+
+Two widget sizes are supported on iOS (Small and Medium); Android widgets are resizable. The **Small** size shows only the machine state and temperature — long state labels would otherwise be truncated. **Medium** and larger sizes also show the last-shot summary and the freshness line.
+
+> The widget is **read-only** — it doesn't control the machine. Tap it to open the app for anything else.
+
+### Adding the widget — iOS
+
+1. Long-press an empty area of the Home Screen until the icons jiggle.
+2. Tap the **+** button at the top-left, then search for **Decenza**.
+3. Pick a size (Small or Medium), tap **Add Widget**, then **Done**.
+
+> **Requires iOS 17 or later** and Decenza installed from the App Store. After installing or updating Decenza, open the app once so it can publish its first status snapshot — the widget will then start showing real values.
+
+### Adding the widget — Android
+
+1. Long-press an empty spot on the Home Screen and choose **Widgets**.
+2. Scroll to **Decenza** and drag it onto the Home Screen.
+3. Drag the corner handles to resize. Taller widgets reveal the last-shot and freshness lines.
+
+> **Requires Android 9 (API 28) or later.** The widget reads data the running app writes, so Decenza needs to have run at least once on the current boot for the widget to show live status.
+
+### How updates work
+
+- **Android**: while Decenza is running and connected to the DE1 (including when the app is in the background, thanks to the BLE foreground service), the widget refreshes promptly on every state change.
+- **iOS**: while Decenza is connected (including backgrounded, thanks to Bluetooth background mode), the widget reads the latest snapshot the app publishes. iOS refreshes widgets on its own schedule; an instant push refresh from the app isn't currently supported on iOS, so during very fast state changes you may briefly see slightly stale data — the freshness line keeps it honest.
+
+The widget shows the most recent **saved** espresso. Aborted shots and steam sessions don't update the last-shot line.
+
+### Troubleshooting
+
+- **Widget is stuck on "Disconnected"** while the app is connected:
+  - On **iOS**, force-quit and reopen Decenza so it republishes the snapshot.
+  - On either platform, make sure the device hasn't been low on memory (the OS can reclaim the app process; once Decenza re-runs the widget will update).
+- **Last shot isn't updating**: the widget shows the most recent shot that was **saved** to Shot History. If you have auto-save turned off and don't keep the shot, the widget won't display it.
+- **Widget isn't in the picker**: open Decenza at least once after a fresh install or update, then return to the widget picker. On iOS, also confirm you're on iOS 17 or later.
+
+---
+
+## 16. Data Management
 
 ### History & Data Settings
 
@@ -1072,7 +1128,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 ---
 
-## 16. Settings Reference
+## 17. Settings Reference
 
 ### Connections
 
@@ -1133,7 +1189,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 ### Theme
 
-- Color customization and palette generator (see [Themes](#17-themes-and-language))
+- Color customization and palette generator (see [Themes](#18-themes-and-language))
 
 ### About
 
@@ -1182,7 +1238,7 @@ To manage firmware: **Settings → About → DE1 Firmware → Manage**.
 
 ---
 
-## 17. Themes and Language
+## 18. Themes and Language
 
 ### Changing the Theme
 
@@ -1204,11 +1260,11 @@ For CRT shaders, live preview, and additional theme options, use the web interfa
 
 **Languages**: Decenza is translated into approximately 66 languages and automatically uses your device's system language. To add, update, or switch a language: **Settings → Lang & Access → Languages**. Tap **"Browse & Customize Strings"** to edit individual translation strings.
 
-**Accessibility**: Enable screen reader support, voice announcements, and frame tick sounds from the right panel. See [Section 18](#18-accessibility) for full details.
+**Accessibility**: Enable screen reader support, voice announcements, and frame tick sounds from the right panel. See [Section 19](#19-accessibility) for full details.
 
 ---
 
-## 18. Accessibility
+## 19. Accessibility
 
 ### TalkBack (Android) and VoiceOver (iOS)
 
@@ -1231,7 +1287,7 @@ Each page has an individual **zoom setting** in the Layout Editor, letting you s
 
 ---
 
-## 19. Troubleshooting
+## 20. Troubleshooting
 
 ### Cannot Connect to DE1
 
