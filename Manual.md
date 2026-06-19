@@ -478,7 +478,7 @@ The graph is identical to the Shot Detail view. A **Clean extraction** badge (or
 
 **Part 3 — Bean, equipment, and dial-in metadata:**
 
-![Shot Review metadata fields: Roaster, Coffee, Roast date, Roast level, Equipment, Grind setting, RPM, Beverage type, Barista, Preset, Shot date](images/shot-review-metadata.png)
+![Shot Review metadata: read-only Beans and Equipment lines with Change Beans / Change Equipment and an info button, plus Grind setting, Beverage type, Barista, Preset, and Shot date (an RPM field sits next to Grind setting for adjustable-RPM grinders)](images/shot-review-metadata.png)
 
 All fields carry forward from the active bean preset and profile. The ↑ arrow next to each field pushes the value back to the bean preset. The **Equipment** line is read-only — it shows the package the shot was pulled on, with an **info** button and a **Change Equipment** button to re-point the shot to a different package. The **grind setting** and **RPM** remain editable (RPM only for adjustable-RPM grinders). Tap **Upload to Visualizer** to send immediately; **AI Advice** or **Discuss** to open AI analysis.
 
