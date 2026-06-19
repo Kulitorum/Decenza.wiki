@@ -182,6 +182,8 @@ Create and edit presets from this page. The active preset's details are automati
 
 Beans are tracked as **bags** — each bag is one physical bag of coffee in your inventory. Double-tapping **Beans** opens the **Bag Inventory** page (one card per bag, plus **Add New Bag**). The active bag's details attach to every shot, and its grind dial-in is remembered per bag — switching bags restores that bag's last setting.
 
+![Bag Inventory page showing bag cards with roaster, roast date, freeze state, and Find in Bean Base / Bag finished / Edit / Thaw actions](images/bag-inventory.png)
+
 Each bag card offers:
 - **Edit** (pencil) — open the Edit Bag dialog to change roaster, coffee, roast date/level, grind setting, dose, notes, and equipment.
 - **Find in Bean Base** — look the coffee up in the Bean Base and link its canonical roaster/origin/process details. Once a bag is linked, this is replaced by an **info** (ⓘ) button that shows those details.
@@ -194,6 +196,8 @@ Each bag card offers:
 ### Equipment Packages
 
 Your grinder lives in an **equipment package** — a saved grinder setup (brand, model, burr set) you can switch between independently of your beans. Double-tap the **Equipment** button on the idle screen to open the equipment page, where you add, edit, and remove packages.
+
+![Equipment page showing package cards with grinder, burrs, grind setting, RPM, and RPM-adjustable label, plus Add Equipment / Remove / Edit](images/equipment-page.png)
 
 A package's grinder identity is frozen once it has been used in a shot: editing the grinder on a used package creates a new package and retires the old one (kept for history, so past shots still show the grinder they were actually pulled on). The **grind setting** and **RPM** stay editable and are remembered per package — switching packages restores that package's last dial.
 
