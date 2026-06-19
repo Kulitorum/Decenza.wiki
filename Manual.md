@@ -203,6 +203,8 @@ A package's grinder identity is frozen once it has been used in a shot: editing 
 
 The active package's grinder is attached to each shot. You can switch packages from the equipment page, from the Brew Settings dialog, or while editing a bean bag. Anywhere the equipment line appears you'll find an **info** button (view the package's contents) next to a **Switch / Add** button. RPM is shown only when the grinder supports adjustable RPM.
 
+![Equipment info dialog showing the package name, grinder, burrs, and last grind setting with RPM](images/equipment-info.png)
+
 ### Status Bar (Top)
 
 - **Temperature** — group head temperature; double-tap to set a per-shot override
