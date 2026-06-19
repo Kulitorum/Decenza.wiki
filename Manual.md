@@ -189,7 +189,7 @@ Each bag card offers:
 - **Find in Bean Base** — look the coffee up in the Bean Base and link its canonical roaster/origin/process details. Once a bag is linked, this is replaced by an **info** (ⓘ) button that shows those details.
 - **Bag finished** — remove a used-up bag from inventory. Shot history is kept; the bag simply leaves the active list. (A bag with linked shots can't be deleted outright — use **Bag finished** instead.)
 
-**Freezing**: set a **frozen date** when editing a bag you're freezing. Frozen bags then show a **Thaw** button — tap it when you take the beans back out to record the defrost date. Both dates are recorded on the bag and carried onto its shots.
+**Freezing**: set a **frozen date** when editing a bag you're freezing. Frozen bags then show a **Thaw** button — tap it when you take the beans back out to record the defrost date. Both dates are recorded on the bag and carried onto its shots. Once thawed, the card shows **"Def Nd"** (days since defrost); before that, a frozen bag simply reads **Frozen**.
 
 **Change Beans**: from the Brew Settings dialog, tap **Change Beans** to switch the active bag or add a new one. The same fields (including freeze state and equipment) are captured for the next pulls.
 
