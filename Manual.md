@@ -180,14 +180,14 @@ Create and edit presets from this page. The active preset's details are automati
 
 ### Bean Bags
 
-Beans are tracked as **bags** — each bag is one physical bag of coffee in your inventory. The Beans page lists your bags; the **active** bag's details attach to every shot, and its grind dial-in is remembered per bag (switching bags restores that bag's last setting).
+Beans are tracked as **bags** — each bag is one physical bag of coffee in your inventory. Double-tapping **Beans** opens the **Bag Inventory** page (one card per bag, plus **Add New Bag**). The active bag's details attach to every shot, and its grind dial-in is remembered per bag — switching bags restores that bag's last setting.
 
 Each bag card offers:
-- **Edit** — open the Edit Bag dialog to change roaster, coffee, roast date/level, grind setting, dose, notes, and equipment.
-- **Find in Bean Base** — look the coffee up in the Bean Base and link its canonical roaster/origin/process details.
+- **Edit** (pencil) — open the Edit Bag dialog to change roaster, coffee, roast date/level, grind setting, dose, notes, and equipment.
+- **Find in Bean Base** — look the coffee up in the Bean Base and link its canonical roaster/origin/process details. Once a bag is linked, this is replaced by an **info** (ⓘ) button that shows those details.
 - **Bag finished** — remove a used-up bag from inventory. Shot history is kept; the bag simply leaves the active list. (A bag with linked shots can't be deleted outright — use **Bag finished** instead.)
 
-**Freezing**: if you freeze beans, set a **frozen date** when editing the bag and a **defrost date** when you take them back out. Both are recorded on the bag and carried onto its shots.
+**Freezing**: set a **frozen date** when editing a bag you're freezing. Frozen bags then show a **Thaw** button — tap it when you take the beans back out to record the defrost date. Both dates are recorded on the bag and carried onto its shots.
 
 **Change Beans**: from the Brew Settings dialog, tap **Change Beans** to switch the active bag or add a new one. The same fields (including freeze state and equipment) are captured for the next pulls.
 
