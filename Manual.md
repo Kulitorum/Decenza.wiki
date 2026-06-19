@@ -345,7 +345,7 @@ In the profile editor (top section), enable **"Recommended dose"** and enter a v
 
 Before starting a shot, tap the **settings icon** (gear) next to the active profile pill, or access it via the Espresso button long-press, to open the Brew Settings dialog — a quick-access overlay for per-shot overrides without entering the full profile editor.
 
-![Brew Settings dialog showing profile, bean, dose, ratio, stop weight, and grinder fields](images/brew-settings.png)
+![Brew Settings dialog showing profile, beans, temp, dose, ratio, stop weight, the Equipment line with info and Switch buttons, and the Grind setting + RPM fields](images/brew-settings.png)
 
 Fields available:
 - **Profile** — switch profiles without leaving the idle screen
