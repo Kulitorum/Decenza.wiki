@@ -172,11 +172,32 @@ Tapping **Hot Water** or **Steam** shows similar pill rows for those presets:
 
 ### Bean Presets
 
-Bean presets store your coffee information — roaster, coffee name, grinder model, burr set, grind setting, and barista. Double-tap the **Beans** button to open the full bean management page.
+Bean presets store your coffee information — roaster, coffee name, roast date and level, grind setting, and barista. Double-tap the **Beans** button to open the full bean management page.
 
 ![Beans page showing bean preset list and detail form](images/beans.png)
 
-Create and edit presets from this page. The active preset's details are automatically attached to each shot as DYE metadata.
+Create and edit presets from this page. The active preset's details are automatically attached to each shot as DYE metadata. The grinder itself is no longer part of the bean — it lives in a separate **equipment package** (see below).
+
+### Bean Bags
+
+Beans are tracked as **bags** — each bag is one physical bag of coffee in your inventory. The Beans page lists your bags; the **active** bag's details attach to every shot, and its grind dial-in is remembered per bag (switching bags restores that bag's last setting).
+
+Each bag card offers:
+- **Edit** — open the Edit Bag dialog to change roaster, coffee, roast date/level, grind setting, dose, notes, and equipment.
+- **Find in Bean Base** — look the coffee up in the Bean Base and link its canonical roaster/origin/process details.
+- **Bag finished** — remove a used-up bag from inventory. Shot history is kept; the bag simply leaves the active list. (A bag with linked shots can't be deleted outright — use **Bag finished** instead.)
+
+**Freezing**: if you freeze beans, set a **frozen date** when editing the bag and a **defrost date** when you take them back out. Both are recorded on the bag and carried onto its shots.
+
+**Change Beans**: from the Brew Settings dialog, tap **Change Beans** to switch the active bag or add a new one. The same fields (including freeze state and equipment) are captured for the next pulls.
+
+### Equipment Packages
+
+Your grinder lives in an **equipment package** — a saved grinder setup (brand, model, burr set) you can switch between independently of your beans. Double-tap the **Equipment** button on the idle screen to open the equipment page, where you add, edit, and remove packages.
+
+A package's grinder identity is frozen once it has been used in a shot: editing the grinder on a used package creates a new package and retires the old one (kept for history, so past shots still show the grinder they were actually pulled on). The **grind setting** and **RPM** stay editable and are remembered per package — switching packages restores that package's last dial.
+
+The active package's grinder is attached to each shot. You can switch packages from the equipment page, from the Brew Settings dialog, or while editing a bean bag. Anywhere the equipment line appears you'll find an **info** button (view the package's contents) next to a **Switch / Add** button. RPM is shown only when the grinder supports adjustable RPM.
 
 ### Status Bar (Top)
 
@@ -329,7 +350,8 @@ Fields available:
 - **Dose** — grams of coffee in
 - **Ratio** — brew ratio (yield auto-calculates from dose × ratio)
 - **Stop at** — stop-at-weight target (g)
-- **Grinder / Burrs** — grinder and burr set for DYE metadata
+- **Equipment** — the active equipment package (grinder); tap the **info** button to view its contents or **Switch** to change it
+- **Grind setting / RPM** — per-shot dial-in (RPM appears only for adjustable-RPM grinders)
 
 ### Temperature Override
 
@@ -450,11 +472,11 @@ The graph is identical to the Shot Detail view. A **Clean extraction** badge (or
 - **Notes** — free-form tasting notes
 - **Measurements** — Dose, Out (yield), TDS%, EY% (auto-calculates from TDS + dose/yield)
 
-**Part 3 — Bean and grinder metadata:**
+**Part 3 — Bean, equipment, and dial-in metadata:**
 
-![Shot Review metadata fields: Roaster, Coffee, Roast date, Roast level, Grinder brand, Model, Burrs, Setting, Beverage type, Barista, Preset, Shot date](images/shot-review-metadata.png)
+![Shot Review metadata fields: Roaster, Coffee, Roast date, Roast level, Equipment, Grind setting, RPM, Beverage type, Barista, Preset, Shot date](images/shot-review-metadata.png)
 
-All fields carry forward from the active bean preset and profile. The ↑ arrow next to each field pushes the value back to the bean preset. Tap **Upload to Visualizer** to send immediately; **AI Advice** or **Discuss** to open AI analysis.
+All fields carry forward from the active bean preset and profile. The ↑ arrow next to each field pushes the value back to the bean preset. The **Equipment** line is read-only — it shows the package the shot was pulled on, with an **info** button and a **Change Equipment** button to re-point the shot to a different package. The **grind setting** and **RPM** remain editable (RPM only for adjustable-RPM grinders). Tap **Upload to Visualizer** to send immediately; **AI Advice** or **Discuss** to open AI analysis.
 
 You can edit any of these fields on any historical shot later by opening it from Shot History.
 
