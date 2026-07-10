@@ -17,8 +17,9 @@
 
 | Page | Description |
 |------|-------------|
+| [[Quick-Start]] | **New here?** Install → connect → your first drink, in a few minutes |
 | [[FAQ]] | Answers to the most common questions from the community |
-| [[Manual]] | Complete user manual *(coming soon)* |
+| [[Manual]] | Complete user manual — features, workflows, and settings |
 | [[Installation]] | Step-by-step install guide for all platforms |
 
 ---

@@ -9,6 +9,7 @@
 - [Connecting to the DE1 and Scales](#connecting-to-the-de1-and-scales) *(most common issue)*
 - [Installation](#installation)
 - [Profiles](#profiles)
+- [Recipes and Beans](#recipes-and-beans)
 - [Espresso and Stop-at-Weight](#espresso-and-stop-at-weight)
 - [Steam, Hot Water, and Flush](#steam-hot-water-and-flush)
 - [Shot History](#shot-history)
@@ -27,7 +28,7 @@
 
 ## Connecting to the DE1 and Scales
 
-*→ [Manual: Connecting Your Machine and Scale](Manual#2-connecting-your-machine-and-scale) · [Troubleshooting](Manual#20-troubleshooting)*
+*→ [Manual: Connecting Your Machine and Scale](Manual#2-connecting-your-machine-and-scale) · [Troubleshooting](Manual#21-troubleshooting)*
 
 This is by far the most common support topic in the community.
 
@@ -89,25 +90,25 @@ The Decent-supplied Teclast tablet does not support the Play Store, so it was no
 *→ [Manual: Profiles](Manual#4-profiles)*
 
 ### Q: How do I add a profile to my favorites so it appears as a pill on the main screen?
-Double-tap or long-press the Espresso button → find the profile in the list → tap the **star icon** to mark it as a favorite. Starred profiles appear as "pills" on the idle screen.
+Double-tap or long-press the Profiles button → find the profile in the list → tap the **star icon** to mark it as a favorite. Starred profiles appear as "pills" on the idle screen.
 
 ### Q: How do I edit a profile?
-Long-press or double-tap a pill on the idle screen (or double-tap the Espresso button and select the profile) to open the editor. When you exit, you will be asked to **Discard**, **Save As** (new name), or **Overwrite** the existing profile.
+Long-press or double-tap a pill on the idle screen (or double-tap the Profiles button and select the profile) to open the editor. When you exit, you will be asked to **Discard**, **Save As** (new name), or **Overwrite** the existing profile.
 
 ### Q: How do I create a new profile from scratch?
 Open any profile in the editor, make your changes, and choose **"Save As"** with a new name when exiting. Decenza does not have a blank "create from scratch" option — always start from an existing profile.
 
 ### Q: How do I import profiles from the DE1 app?
-Double-tap the Espresso button → tap **"Tablet"** (or "Import from DE1 App") → it will scan for the de1app folder and import all profiles.
+Double-tap the Profiles button → tap **"Tablet"** (or "Import from DE1 App") → it will scan for the de1app folder and import all profiles.
 
 ### Q: How do I import profiles from Visualizer.coffee?
-Double-tap Espresso → select **"Visualizer"** from the import options. Enter your Visualizer credentials in Settings first.
+Double-tap Profiles → select **"Visualizer"** from the import options. Enter your Visualizer credentials in Settings first.
 
 ### Q: I have a profile that stops the shot at the wrong time.
 Check the profile's stop-at-weight (SAW) and stop-at-volume (SAV) settings in the profile editor. A value of **0 means disabled**. If both are set, whichever triggers first stops the shot. If shots stop unexpectedly early, look for a SAV value that was unintentionally set.
 
 ### Q: Can I preview a profile's graph before selecting it?
-Yes — **long-press** a profile pill (the buttons that appear when you tap the Espresso button) to see a popup graph preview of the profile.
+Yes — **long-press** a profile pill (the buttons that appear when you tap the Profiles button) to see a popup graph preview of the profile.
 
 ### Q: What are Auto-Favorites?
 Auto-Favorites automatically tracks your unique **bean + profile combinations** from shot history and presents them as a quick-access list. Enable and configure it from the Auto-Favorites screen. One tap loads all settings — profile, dose, bean info, grinder — from a past shot.
@@ -120,9 +121,38 @@ Yes. In the profile editor (top section), enable **"Recommended dose"** and ente
 
 ---
 
+## Recipes and Beans
+
+*→ [Manual: Recipes](Manual#5-recipes)*
+
+### Q: What is a "recipe" and how is it different from a profile?
+A **recipe** is the whole drink saved as one tap — it bundles a profile *plus* a specific bag of beans, the equipment package, dose/yield/temperature, grind, and any milk or hot-water steps. A profile only describes how the shot is pulled; a recipe ties everything together so one tap loads the entire drink. You can still brew with just a profile — recipes are optional.
+
+### Q: My idle screen now leads with "Recipes" instead of Espresso. What happened?
+Decenza 2.0 defaults to a recipes-first idle screen; the Espresso/Profiles button moved to the bottom bar (it works exactly as before). If you upgraded, you were shown a one-time offer to switch — you can always rearrange things yourself in **Settings → Layout**.
+
+### Q: How do I make a recipe?
+Tap **Recipes** on the idle screen (double-tap to open the full page), then **Add Recipe**. A short wizard walks you through drink type → beans → profile → details. Or turn a great shot into a recipe: tap the **Recipe** button next to **Load** on any Shot History row.
+
+### Q: How do I look up a coffee's details so I don't have to type them?
+Two ways, and the second is the backup for the first:
+1. **Search by name** — in the bean/bag editor, search the coffee against the community **Bean Base** (Loffee Labs / Visualizer) and pick the match; roaster, origin, process, and tasting notes fill in automatically.
+2. **Paste the product URL** — if the coffee isn't found in search, paste the roaster's product-page URL and tap **Get info from page**. Decenza reads the page (falling back to your AI provider for script-rendered shop pages) and fills in the empty fields, including the photo. *(URL extraction needs an AI provider configured in Settings → AI.)*
+
+### Q: Can I track tea, not just coffee?
+Yes. On the Bag Inventory page tap **Add Tea** (instead of Add Coffee). Tea bags store steeping temperature and leaf dose, and you can make a **tea recipe** — including a "Just hot water — no profile" tea that brews by starting Hot Water. Tea details can be looked up by name or pulled from a vendor URL, exactly like coffee.
+
+### Q: What happened to "bean presets"?
+They became **bean bags** — one card per physical bag in your inventory. The active bag *is* your bean state (no separate "save preset" step), each bag remembers its own grind, and bags carry freeze/thaw dates. Double-tap **Beans** to open the Bag Inventory.
+
+### Q: A recipe says "Bag finished — tap to choose beans." What do I do?
+That recipe's bag is no longer in your inventory. It still works (it uses that bag's last grind), but tap the message to point it at a current bag. Decenza also re-links recipes automatically when you finish or restock a bag.
+
+---
+
 ## Espresso and Stop-at-Weight
 
-*→ [Manual: Espresso](Manual#5-espresso)*
+*→ [Manual: Espresso](Manual#6-espresso)*
 
 ### Q: How does Stop-at-Weight (SAW) work?
 Decenza monitors the scale and sends a stop command slightly before the target weight is reached, compensating for the drip that continues after the pump stops. From v1.2.11, **adaptive SAW** automatically learns your scale's lag time after 4–5 shots and converges to within ~0.3g accuracy. → [Manual: Stop-at-Weight](Manual#stop-at-weight-saw)
@@ -152,7 +182,7 @@ Useful for headless DE1 users or those with external keyboards/macro pads:
 
 ## Steam, Hot Water, and Flush
 
-*→ [Manual: Steam](Manual#6-steam) · [Hot Water and Flush](Manual#7-hot-water-and-flush)*
+*→ [Manual: Steam](Manual#7-steam) · [Hot Water and Flush](Manual#8-hot-water-and-flush)*
 
 ### Q: How does steaming work in Decenza?
 Select the Steam preset from the main screen. The steamer runs until the configured time expires. Remove the container, wipe the wand, then press Stop on the GHC (or the screen stop button on headless machines). The DE1 then automatically purges the steam wand.
@@ -170,7 +200,7 @@ This was a bug fixed in v1.2.9. Update to the latest version.
 
 ## Shot History
 
-*→ [Manual: Shot History](Manual#8-shot-history) · [Data Management](Manual#16-data-management)*
+*→ [Manual: Shot History](Manual#9-shot-history) · [Data Management](Manual#17-data-management)*
 
 ### Q: How do I import my shot history from the DE1 app?
 Go to Settings → Data and use the **"Import from DE1 App"** option. It imports shot files from the de1app folder and converts them to Decenza's database format, including all DYE data.
@@ -191,23 +221,23 @@ When you pull a shot, the profile name and an approximate location (±11 km) are
 
 ## The Idle Screen and Main Interface
 
-*→ [Manual: The Idle Screen](Manual#3-the-idle-screen) · [Layout Editor](Manual#9-layout-editor)*
+*→ [Manual: The Idle Screen](Manual#3-the-idle-screen) · [Layout Editor](Manual#10-layout-editor)*
 
 ### Q: How does the main screen work?
-The idle screen shows four main operation buttons: Espresso, Steam, Hot Water, and Flush. Tapping once reveals "pill" buttons for your selected presets. Double-tapping or long-pressing opens the full settings screen for that function.
+On a fresh 2.0 install the idle screen leads with **Recipes** and shows a center row of **Recipes, Beans, Steam, and Hot water** buttons (Profiles and Flush live in the bottom bar; the layout is customizable in Settings → Layout). Tapping a button once reveals "pill" buttons for your recipes/presets. Double-tapping or long-pressing opens the full page for that function.
 
 ### Q: How do I tare the scale from the idle screen?
 **Single-tap** the weight readout (brown/orange text) in the top status bar.
 
 ### Q: How do I change what's shown on the idle screen?
-From v1.3.0, the **Layout Editor** lets you freely configure the idle screen. Access it via Settings → Layout, or the web interface burger menu → Layout Editor. Widgets include action buttons, temperature, weight, weather, custom text (supports HTML and template variables like `%TEMP%`, `%STEAM_TEMP%`, `%PRESSURE%`), flip clock, and more. → [Manual: Layout Editor](Manual#9-layout-editor)
+From v1.3.0, the **Layout Editor** lets you freely configure the idle screen. Access it via Settings → Layout, or the web interface burger menu → Layout Editor. Widgets include action buttons, temperature, weight, weather, custom text (supports HTML and template variables like `%TEMP%`, `%STEAM_TEMP%`, `%PRESSURE%`), flip clock, and more. → [Manual: Layout Editor](Manual#10-layout-editor)
 
 ### Q: I have a headless DE1 (no physical GHC buttons). How do I start and stop operations?
 
 A **headless** DE1 has no Group Head Controller — the app is the sole control surface. Decenza handles this fully:
 
 **Starting operations from the screen:**
-1. **Single-tap** any of the four operation buttons (Espresso, Steam, Hot Water, Flush) — the pill row for that function slides out showing your presets
+1. **Single-tap** an operation button (Recipes, Steam, Hot Water, or Profiles/Flush from the bottom bar) — the pill row for that function slides out showing your recipes/presets
 2. Tap a pill to start:
    - Already-selected pill (highlighted): one tap starts immediately
    - Unselected pill: first tap selects it (turns blue); second tap starts the operation
@@ -231,7 +261,7 @@ A **Stop** button appears on screen during any active operation.
 
 ## Troubleshooting
 
-*→ [Manual: Troubleshooting](Manual#20-troubleshooting)*
+*→ [Manual: Troubleshooting](Manual#21-troubleshooting)*
 
 ### Q: The app is stuck in simulation mode after I installed it.
 Close Decenza completely, then close the de1app completely. Reopen Decenza — it should find your machine via Bluetooth. If still simulated, go to Settings → Machine and check the simulator toggle.
@@ -261,7 +291,7 @@ Open an issue at **https://github.com/Kulitorum/Decenza/issues**. Include: Decen
 
 ## Web Server and Remote Access
 
-*→ [Manual: Web Server](Manual#13-web-server-remote-access)*
+*→ [Manual: Web Server](Manual#14-web-server-remote-access)*
 
 ### Q: How do I enable the web server?
 Go to **Settings → Data → Enable Server**. The IP address and port (8888) will be shown. Access from any browser on the same network: `http://<tablet-ip>:8888`
@@ -282,7 +312,7 @@ From v1.5.5, you can secure it with **HTTPS and TOTP** (authenticator app) for i
 
 ## Auto-Wake and Sleep
 
-*→ [Manual: Automation](Manual#14-automation)*
+*→ [Manual: Automation](Manual#15-automation)*
 
 ### Q: Can Decenza automatically wake the machine at a scheduled time?
 Yes. From v1.2.0, go to **Settings → Screensaver → Auto-Wake** to set a scheduled wake time and an auto-shutoff time.
@@ -297,7 +327,7 @@ There is a **normal idle timer** and a **"stay awake" window** (for the auto-wak
 
 ## AI Assistant
 
-*→ [Manual: AI Assistant](Manual#11-ai-assistant)*
+*→ [Manual: AI Assistant](Manual#12-ai-assistant)*
 
 ### Q: How do I use the AI assistant?
 Go to **Settings → AI** and enter an API key for your preferred provider (OpenAI, Anthropic/Claude, Google Gemini, Ollama, or OpenRouter). Once configured, the AI chat is available on the main screen and in shot history/detail views.
@@ -315,7 +345,7 @@ Yes, from v1.5.5. Decenza includes a **Model Context Protocol (MCP) server** tha
 
 ## Screensavers
 
-*→ [Manual: Screensavers](Manual#10-screensavers)*
+*→ [Manual: Screensavers](Manual#11-screensavers)*
 
 ### Q: What screensavers does Decenza include?
 Flip clock, 3D pipes, Strange Attractors, shot map (decenza.coffee), custom image/video slideshow (upload via web server), and a blank screen option.
@@ -330,7 +360,7 @@ Decenza has an option to override the Android system screen-off timeout — enab
 
 ## Themes and Customization
 
-*→ [Manual: Themes and Language](Manual#18-themes-and-language)*
+*→ [Manual: Themes and Language](Manual#19-themes-and-language)*
 
 ### Q: How do I change the app theme colors?
 Go to **Settings → Theme**. Adjust colors with sliders or hex codes, or use the **random color palette generator** for a harmonious AI-designed scheme.
@@ -342,7 +372,7 @@ Approximately 66 languages, using the device system language by default. Overrid
 
 ## Accessibility (TalkBack / VoiceOver)
 
-*→ [Manual: Accessibility](Manual#19-accessibility)*
+*→ [Manual: Accessibility](Manual#20-accessibility)*
 
 ### Q: Does Decenza support screen readers?
 Yes. Full TalkBack (Android) and VoiceOver (iOS) accessibility is a core design goal. Blind users can operate the machine independently — selecting profiles, starting/stopping shots, and receiving audio feedback during extraction.
@@ -354,7 +384,7 @@ Decenza uses a **first-tap-to-announce, second-tap-to-activate** pattern. The fi
 
 ## Data Migration and Backup
 
-*→ [Manual: Data Management](Manual#16-data-management)*
+*→ [Manual: Data Management](Manual#17-data-management)*
 
 ### Q: How do I move all my data to a new tablet or phone?
 On your current device: Settings → Data → Enable Server. On the new device: Settings → Data → Search for Devices. Select the source device → **Import All** transfers profiles, shots, settings, and AI conversations. Works across all platforms (Android → iOS, Android → Windows, etc.).
@@ -369,7 +399,7 @@ Yes. Web interface burger menu → Restore → upload a backup ZIP → select wh
 
 ## Miscellaneous
 
-*→ [Manual: Automation](Manual#14-automation) · [Settings Reference](Manual#17-settings-reference)*
+*→ [Manual: Automation](Manual#15-automation) · [Settings Reference](Manual#18-settings-reference)*
 
 ### Q: Can Decenza connect to Home Assistant or other home automation systems?
 Yes. From v1.2.0, Decenza has an **MQTT client** that publishes machine state and receives commands. Configure it in **Settings → MQTT**. You can switch profiles remotely by publishing to the `decenza/profile/set` MQTT topic (v1.2.9+).
