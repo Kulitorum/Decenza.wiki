@@ -381,7 +381,7 @@ A **recipe** is the whole drink saved as a single one-tap object. Where a *profi
 - a **specific bag** from your inventory (not just "a bean" — the exact bag, so two bags of the same coffee at different ages stay distinct),
 - the **equipment package** (grinder + basket),
 - **dose, yield, and brew temperature**,
-- **grind** — either "follow the bag" or a dial pinned to this recipe,
+- **grind** — the recipe's own dial (and RPM, for RPM-capable grinders),
 - an optional **milk / steam** block,
 - an optional **hot-water** block (what turns a shot into an Americano or long black, or brews a hot-water tea),
 - a **drink type** (espresso, filter, americano, long black, latte/cappuccino, or tea).
@@ -405,7 +405,7 @@ In 2.0 the idle screen leads with **Recipes**. On a fresh install the center row
 
 ### Activating a Recipe
 
-Tapping a recipe — from an idle pill, the Recipes page, the web interface, or an AI agent — loads the **entire drink** in one step. Activation sets, in order: the **profile → the linked bag** (its beans and roast date apply) **→ equipment package → grind** (inherited from the bag or the recipe's pinned dial) **→ dose → yield and temperature → the milk block → the hot-water block**. For a milk drink it also starts warming the steam heater in the background. The active recipe is marked with an **Active** badge on its card and a highlighted pill.
+Tapping a recipe — from an idle pill, the Recipes page, the web interface, or an AI agent — loads the **entire drink** in one step. Activation sets, in order: the **profile → the linked bag** (its beans and roast date apply; a recipe with no beans clears the bag selection) **→ equipment package → the recipe's own grind → dose → yield and temperature → the milk block → the hot-water block**. For a milk drink it also starts warming the steam heater in the background. The active recipe is marked with an **Active** badge on its card and a highlighted pill.
 
 - **Milk recipes hold the steam heater warm** while active (it takes several minutes to heat), so it's ready when you are. Switching to a milk-less recipe or deactivating releases the hold.
 - **Editing while active writes through**: changing dose, yield, temperature, milk, or the hot-water vessel updates the active recipe in place. Changing the **profile, bag, or equipment** deactivates it (re-selecting the same one does not).
@@ -428,7 +428,7 @@ The wizard walks **drink-type-first** through five steps — **Drink type → Be
 
    ![Recipe wizard Profile step: profiles grouped under "Used with this bean", "Recommended", and "All profiles" headers with reason tags](images/recipe-wizard-profile.png)
 
-4. **Details** — dose, yield, and a temperature offset, all **prefilled and collapsed**. A hint line tells you where the numbers came from (your last shot with this bean+profile, the profile's recommended values, or a tea's brewing instructions), and a grind hint shows the bag's latest dial plus a *direction only* ("start finer/coarser") when the chosen profile differs. **Reset to profile** reverts to the profile's own numbers.
+4. **Details** — equipment, dose, yield, a temperature offset, and the grind, all **prefilled and collapsed**. Equipment comes first so the RPM field knows whether your grinder supports it. A hint line tells you where the numbers came from (your last shot with this bean+profile, the profile's recommended values, or a tea's brewing instructions), and a grind hint shows the bag's latest dial plus a *direction only* ("start finer/coarser") when the chosen profile differs. **Reset to profile** reverts to the profile's own numbers.
 
    ![Recipe wizard Details step: collapsed dose, yield, and grind cards with a hint explaining where the numbers came from and a Reset to profile action](images/recipe-wizard-details.png)
 
@@ -461,9 +461,9 @@ Any recipe can carry a **milk block**, a **hot-water block**, both, or neither �
 - **Milk** stores a milk weight and a snapshot of the chosen steam-pitcher preset; cards show it as a weight (e.g. "200 g milk"). See [Steam](#7-steam).
 - **Hot water** makes an **Americano** (water *after* the shot, the default) or a **long black** (water *before*). The amount, temperature, and flow come from the selected **water vessel** — there's no separate per-recipe water amount. See [Hot Water and Flush](#8-hot-water-and-flush).
 
-### Grind: Follow the Bag, or Pin It
+### Grind: the Recipe's Own
 
-By default a recipe **follows its linked bag's grind** — re-dialing the bag updates every recipe that inherits from it, and the wizard shows *"Follows the bag: &lt;setting&gt;."* Turn on the grind override to **pin** a private dial that re-dials won't touch ("this recipe only"). Bean-less recipes always keep the grind on the recipe.
+Every recipe has **its own grind** (and RPM, when the grinder supports it). When you create a recipe, the grind field starts from the linked bag's current dial — or from your last shot with that bean and profile, when one exists — as an editable default; from then on the value belongs to the recipe. Adjusting the grind while a recipe is selected keeps the recipe up to date automatically, and the bag always remembers the last grind dialed with it, so a new recipe for the same bag starts from where you left off. There is no follow/pin choice to make.
 
 ### Bag Links and Automatic Relinking
 
@@ -474,7 +474,7 @@ Because a recipe links a **specific bag**, Decenza keeps the link healthy for yo
 - A guard protects deliberate two-bag comparisons (it won't collapse two recipes onto one bag).
 - Every automatic move shows a brief **toast** ("recipe(s) moved to &lt;bag&gt;").
 
-A recipe whose bag is no longer in inventory is **stale**: it still lists and activates fully (using that bag's last grind), but its card reads **"Bag finished — tap to choose beans"** and its idle pill dims. Tap the stale affordance to open a bag picker scoped to just that recipe (a tea recipe only sees tea bags) and re-point the link.
+A recipe whose bag is no longer in inventory is **stale**: it still lists and activates fully (with its own grind), but its card reads **"Bag finished — tap to choose beans"** and its idle pill dims. Tap the stale affordance to open a bag picker scoped to just that recipe (a tea recipe only sees tea bags) and re-point the link.
 
 ![A stale recipe card showing "Bag finished — tap to choose beans" in a warning color](images/recipe-card-stale.png)
 
@@ -505,7 +505,7 @@ You configure the widget per instance in the [Layout Editor](#10-layout-editor):
 - **Stacked details** — push the trailing details onto their own line below the sentence.
 - **Final yield only** — show just the effective target yield instead of the "profile-default → target" arrow.
 
-A temperature override tints the plan; a cleaning/descale profile replaces it with a **"no coffee in the portafilter!"** warning. Grind shows RPM only when RPM was actually recorded and the grinder supports it.
+The plan tints amber only when a **deliberate temperature override** is active (it clears when you switch profiles or recipes, or tap Clear in Brew Settings); a cleaning/descale profile replaces it with a **"no coffee in the portafilter!"** warning. Grind shows RPM only when RPM was actually recorded and the grinder supports it.
 
 ### Recipes on the Web and via AI
 
