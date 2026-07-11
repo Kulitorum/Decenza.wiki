@@ -408,7 +408,7 @@ In 2.0 the idle screen leads with **Recipes**. On a fresh install the center row
 Tapping a recipe — from an idle pill, the Recipes page, the web interface, or an AI agent — loads the **entire drink** in one step. Activation sets, in order: the **profile → the linked bag** (its beans and roast date apply; a recipe with no beans clears the bag selection) **→ equipment package → the recipe's own grind → dose → yield and temperature → the milk block → the hot-water block**. For a milk drink it also starts warming the steam heater in the background. The active recipe is marked with an **Active** badge on its card and a highlighted pill.
 
 - **Milk recipes hold the steam heater warm** while active (it takes several minutes to heat), so it's ready when you are. Switching to a milk-less recipe or deactivating releases the hold.
-- **Editing while active writes through**: changing dose, yield, temperature, milk, or the hot-water vessel updates the active recipe in place. Changing the **profile, bag, or equipment** deactivates it (re-selecting the same one does not).
+- **Editing while active writes through**: changing dose, grind, milk, or the hot-water vessel updates the active recipe in place. **Yield and temperature are the exception** — dialing them in Brew Settings adjusts the *next brew only*, exactly as with a plain profile; to save the shown value into the recipe, tap that row's **Update Recipe** button (see [Brew Settings](#brew-settings-dialog)). Re-activating the recipe restores its saved values. Changing the **profile, bag, or equipment** deactivates it (re-selecting the same one does not).
 
 ### Creating a Recipe
 
@@ -505,7 +505,7 @@ You configure the widget per instance in the [Layout Editor](#10-layout-editor):
 - **Stacked details** — push the trailing details onto their own line below the sentence.
 - **Final yield only** — show just the effective target yield instead of the "profile-default → target" arrow.
 
-The plan tints amber only when a **deliberate temperature override** is active (it clears when you switch profiles or recipes, or tap Clear in Brew Settings); a cleaning/descale profile replaces it with a **"no coffee in the portafilter!"** warning. Grind shows RPM only when RPM was actually recorded and the grinder supports it.
+When a **deliberate override** is active, only that item tints amber — the temperature, and/or the yield's *"36.0 → 40.0 g"* arrow — while the rest of the line keeps its normal color. It's the same amber the Brew Settings values use, and it clears the same way (switch profiles or recipes, or tap Clear in Brew Settings). A cleaning/descale profile replaces the plan with a **"no coffee in the portafilter!"** warning. Grind shows RPM only when RPM was actually recorded and the grinder supports it.
 
 ### Recipes on the Web and via AI
 
@@ -524,12 +524,16 @@ Before starting a shot, tap the **settings icon** (gear) next to the active prof
 Fields available:
 - **Profile** — switch profiles without leaving the idle screen
 - **Roaster / Coffee** — update bean information
-- **Temp** — per-shot temperature override
+- **Temp Delta** — per-shot temperature override, shown as an offset from the profile; its **Update Profile** button bakes the shown temperature into the profile itself
 - **Dose** — grams of coffee in
 - **Ratio** — brew ratio (yield auto-calculates from dose × ratio)
-- **Stop at** — stop-at-weight target (g)
+- **Stop at** — stop-at-weight target (g); its **Update Profile** button saves the shown target as the profile's default
 - **Equipment** — the active equipment package (grinder); tap the **info** button to view its contents or **Switch** to change it
 - **Grind setting / RPM** — per-shot dial-in (RPM appears only for adjustable-RPM grinders)
+
+**Amber means "Clear resets it."** Each editable value shows in the normal text color at its baseline and turns **amber** when it differs from what the **Clear** button would restore — the profile temperature, the bag's remembered dose, the profile's ratio and target weight. (The Dose cup value is never tinted; Clear doesn't touch it.) The same amber marks the overridden item on the Shot Plan widget, so the two surfaces always agree.
+
+**With a recipe active** the dialog slims down: the recipe owns the profile, beans, and equipment, so those three rows are replaced by a single **Recipe** row that quick-switches between your recipes — picking a different one activates that whole drink and re-fills the dialog's values. The dial-in fields work exactly as before, and the two row buttons read **Update Recipe** instead of Update Profile: they save the shown temperature / stop-at weight into the *recipe* (the shared profile is never touched, so sibling recipes on the same profile are unaffected). A yield or temperature tweak committed with just OK applies to the next brew only — re-activating the recipe restores its saved values.
 
 ### Dose Auto-Capture
 
@@ -648,6 +652,8 @@ After a shot completes, the Shot Review screen opens automatically (configurable
 ![Shot Review graph tab showing extraction curves, Clean extraction badge, and Shot Summary button](images/shot-review-graph.png)
 
 The graph is identical to the Shot Detail view. A **Clean extraction** badge (or a warning badge) appears based on automated quality detection. Tap **Shot Summary** for an AI-readable text summary, or the sparkle icon for AI dial-in advice.
+
+At the top of both Shot Review and Shot Detail, **amber marks what was overridden when that shot was pulled**: the temperature in the title highlights if the shot ran with a temperature override, and the yield in the dial-in line under the title highlights if the target was dialed off the profile's default. Both read from the shot's own record — the current dial never changes how a saved shot displays.
 
 **Part 2 — Phase summary, rating, and measurements:**
 
