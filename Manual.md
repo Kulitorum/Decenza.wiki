@@ -1061,7 +1061,7 @@ The MCP server exposes a broad tool set across seven categories — machine stat
 
 ### Setting Up
 
-The MCP server runs inside Decenza on **any platform** (Android tablet, iOS, Windows, macOS, Linux). Claude Desktop on your **Mac or Windows computer** connects to it over your local WiFi network. The Claude iOS and Android apps are not currently supported as MCP clients.
+The MCP server runs inside Decenza on **any platform** (Android tablet, iOS, Windows, macOS, Linux). Claude Desktop on your **Mac or Windows computer** connects to it over your local WiFi network (below). From **v2.0**, the **Claude and ChatGPT mobile apps** can also connect — from anywhere, not just your home network — using the built-in **Remote Access** connector ([see below](#remote-access-from-anywhere)).
 
 #### On the tablet — turn both servers on first
 
@@ -1085,6 +1085,28 @@ Confirm both are on before moving to the computer.
 7. **Ask Claude:** *"What's the current state of my espresso machine?"* If you see live water level, profile, and machine phase in the answer, you're connected.
 
 To remove the connection later, the same `/mcp/setup` page shows the matching uninstall command.
+
+### Remote Access (from anywhere)
+
+The setup above works over your **local WiFi**. From **v2.0**, Decenza can also make the MCP server reachable over the **public internet**, so the **Claude and ChatGPT mobile apps** can control your DE1 when you're away from home. It is **off by default** and fully opt-in. Only the tokenized MCP connector is exposed — nothing else on your device — and the link is protected by a secret token you can rotate or revoke at any time.
+
+Configure it in **Settings → AI → MCP Server → Remote Access**, or from the [web settings page](#14-web-server-remote-access) (easier on a computer with a keyboard). There are two methods:
+
+- **Tailscale (built-in)** — the simplest option, with no server of your own to run. Decenza runs an embedded [Tailscale](https://tailscale.com) node and publishes a stable, private public link of the form `https://decenza-<device>.<your-tailnet>.ts.net/mcp/<token>`. One-time setup:
+  1. Turn on **Enable remote access** and choose **Tailscale**.
+  2. Open the **sign-in link** shown and authorize the device on your (free) Tailscale account.
+  3. In the [Tailscale admin console](https://login.tailscale.com/admin), enable **Funnel** (Access controls → add the Funnel node attribute) and **HTTPS certificates** (on the DNS page). Funnel is what makes the link reachable from the public internet.
+  4. When the status shows **Active — public link is live**, copy the connector URL.
+
+  *(The built-in Tailscale method ships on Android, iOS, and macOS. On Windows and Linux, use the Custom method below.)*
+
+- **Custom** — if you already run your own tunnel or reverse proxy (Cloudflare Tunnel, an nginx reverse proxy, ngrok, etc.), enter its public HTTPS base URL and Decenza appends the tokenized path, giving a connector URL of `https://your-domain/mcp/<token>`.
+
+**Adding it to your AI app.** In the Claude mobile app, go to **Settings → Connectors → Add** (top-right) and paste the connector URL. ChatGPT supports custom connectors similarly on plans that allow them. The AI app's cloud backend dials the URL, which is why a public link (not your LAN address) is required — and why it works from anywhere.
+
+**Rotating the token.** The **Rotate token** button issues a fresh token and immediately kills the old connector URL, dropping any live connection. Use it if a URL ever leaks, then paste the new URL into your AI app.
+
+> **Note:** Remote Access exposes only the MCP connector — the same [access-level](#access-levels) and [confirmation](#confirmation) gating below still applies to everything the AI does. It does not open the web interface, or anything else, to the internet.
 
 ### Access Levels
 
@@ -1263,7 +1285,7 @@ The burger menu (☰, top-right) gives access to everything else:
 | Put to Sleep | Sleep the DE1 remotely |
 | Shot History | Return to shot list |
 | Remote Control | Control the DE1 from the browser |
-| AI and Web Service Connections | Configure AI provider and Visualizer credentials |
+| AI and Web Service Connections | Configure the AI provider, Visualizer credentials, MQTT, and — from **v2.0** — the [MCP server and Remote Access](#13-mcp-server-ai-agent-control) (access level, connector URL, token rotation) |
 | Download Database | Download raw SQLite shots database |
 | Upload Screensaver Media | Add images/videos for the screensaver |
 | Layout Editor | Customize the idle screen layout |
