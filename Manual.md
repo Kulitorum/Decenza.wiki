@@ -1102,7 +1102,16 @@ Configure it in **Settings → AI → MCP Server → Remote Access**, or from th
 
 - **Custom** — if you already run your own tunnel or reverse proxy (Cloudflare Tunnel, an nginx reverse proxy, ngrok, etc.), enter its public HTTPS base URL and Decenza appends the tokenized path, giving a connector URL of `https://your-domain/mcp/<token>`.
 
-**Adding it to your AI app.** In the Claude mobile app, go to **Settings → Connectors → Add** (top-right) and paste the connector URL. ChatGPT supports custom connectors similarly on plans that allow them. The AI app's cloud backend dials the URL, which is why a public link (not your LAN address) is required — and why it works from anywhere.
+**Adding it to your AI app.** The AI app's cloud backend dials the connector URL, which is why a public link (not your LAN address) is required — and why it works from anywhere once configured.
+
+- **Claude (mobile or desktop):** go to **Settings → Connectors → Add** (top-right) and paste the connector URL. No authentication is needed — the secret token in the URL is the credential.
+- **ChatGPT (configured on the web, then usable on mobile):** custom MCP connectors require a paid plan (Plus, Pro, Business, Enterprise, or Education) and can only be *added* from the web app, not the phone app.
+  1. On **chatgpt.com**, open **Settings → Security and login** and turn on **Developer mode**.
+  2. Go to **Settings → Plugins** (or **chatgpt.com/plugins**) and click **+** to create a new developer-mode app.
+  3. Paste the connector URL as the **MCP server URL**, and set **Authentication** to **No Authentication** (the token in the URL is the credential).
+  4. Save — ChatGPT connects and lists the Decenza tools. The connector is then available from the ChatGPT mobile app too.
+
+  On Business/Enterprise workspaces an administrator may first need to allow custom connectors under **Workspace Settings → Permissions & Roles**.
 
 **Rotating the token.** The **Rotate token** button issues a fresh token and immediately kills the old connector URL, dropping any live connection. Use it if a URL ever leaks, then paste the new URL into your AI app.
 
