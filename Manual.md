@@ -1483,7 +1483,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 - **Battery Charging** — Smart Charging Mode: Off (always charge), On (55–65%), Night (90–95%) to extend battery lifespan
 - **Steam Heater** — Keep heater on when idle; Auto flush wand after N seconds; Two-tap to stop steaming
-- **Theme Mode** — Follow system theme; choose Dark and Light theme variants
+- **Theme Mode** — Follow system theme; choose Dark and Light theme variants; **Background** — pick a custom background image (your own photo or the built-in stock catalog) applied across every page in both light and dark mode, with bars and cards going translucent so it shows through
 - **Extraction View** — Shot Chart or Cup Fill visualization during espresso
 - **Temperature unit** — **Show temperatures in Fahrenheit (°F)** (default off = Celsius). Display only: temperatures are always stored in Celsius, but this changes how they're shown and entered everywhere — brew and temperature dialogs, the Shot Plan, live shot graphs, and shot history and comparison views all follow it.
 - **Water Level** — Show in ml; Water Refill Threshold (mm)
