@@ -1479,6 +1479,19 @@ Transfer all data (profiles, shots, settings, AI conversations) between two Dece
 
 **Shot history**: Settings → Data → **Import from DE1 App** — converts de1app shot files to Decenza's SQLite database, including all DYE metadata.
 
+### Recover Shots from Visualizer
+
+If shots are missing from this device's history but exist in your Visualizer.coffee account — after a device swap, a fresh install, or a gap in auto-upload — you can pull them back down by date range.
+
+1. Make sure your Visualizer account is connected: **Settings → Visualizer** (enter your username and password). The recovery section is disabled until credentials are set.
+2. In the same tab, scroll to **Recover Shots from Visualizer**.
+3. Pick a **From** and **To** date (the range defaults to the last 30 days). The range is inclusive of both days.
+4. Tap **Retrieve**. Decenza lists the shots in that range, downloads each full shot (telemetry + metadata + profile), and imports the ones you don't already have.
+
+A progress line reports how many were imported, how many were skipped (already present), and how many failed. Shots you still have locally are **skipped automatically**, so it's safe to re-run the same range — re-running only fills in what's missing and never creates duplicates. Recovered shots include their curves, frame markers, DYE metadata, and taste notes, exactly as if they'd been saved on this device.
+
+If a shot fails on a temporary network hiccup it's retried automatically; anything still counted as *failed* at the end can be picked up by simply running the recovery again. For very large libraries, choose a more recent range if you're told there are too many shots to search through.
+
 ### Obsidian Integration
 
 From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your Obsidian vault. Find it in the GitHub repository under `obsidian-plugin/`. Connect it to Decenza's REST API over your local network.
