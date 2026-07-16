@@ -911,9 +911,9 @@ Add a widget to a zone, then arrange it:
 
 Every zone has its own **options** (open the zone's options button, or long-press / double-click its label):
 
-- **Distribution** — packed / equal-width / spaced
+- **Distribution** — packed / equal-width / spaced. Offered for the bar zones only: the center zones size their buttons from a fixed cell, so there is nothing for it to change there.
 - **Alignment** — left / center / right
-- **Style** — theme-driven presets: standard / surface / accent bar
+- **Style** — theme-driven presets: standard / surface / accent bar. The status bar and the lower-mid bar take a full background; the other zones restyle their text.
 - **Populate presets** — one-tap fills: **Fill with Brew bar** (accent band with the five brew readouts) and, on the status bar, **Compact status bar**. Plus **Clear zone** and **Reset to default**.
 
 ### Available Widgets
@@ -1061,7 +1061,7 @@ The one thing the AI can't read from your shot's curves is how it actually **tas
 - **Body** — *Thin · Medium · Heavy*
 - **Overall** — the same 25/50/75/100 rating used elsewhere
 
-Tap what fits — every row is optional — and press **Ask**. The app turns your taps into the opening question ("Here's how this shot tasted… what do you think?") and sends it with the shot attached, so the AI dives straight into advice instead of first asking how it tasted. Prefer to type? Tap **Skip** and you're in the normal chat. The panel reappears whenever there's nothing to return to — a fresh, cleared, or backed-out-without-asking conversation — but once you've asked the AI or recorded a taste/rating for the shot, opening the assistant takes you straight to the chat.
+Tap what fits — every row is optional — and press **Ask**. The app turns your taps into the opening question ("Here's how this shot tasted… what do you think?") and sends it with the shot attached, so the AI dives straight into advice instead of first asking how it tasted. Prefer to type? Tap **Skip** and you're in the normal chat. The panel appears for any shot you haven't rated or described yet — including a brand-new shot while you're mid-conversation about the same beans, since each shot tastes a little different and is worth capturing. Once you've recorded a taste or rating for a shot, opening the assistant for it takes you straight to the chat.
 
 Your taps aren't only for the chat: they're saved to the shot (the rating, plus the taste and body) exactly as if you'd entered them on the review screen, so they enrich your dial-in history and — if you have Visualizer auto-upload on — upload to visualizer.coffee as the standard tasting-assessment scores (acidity, bitterness, mouthfeel). You can turn the panel off under **Settings → AI** (*"Ask how it tasted"*); with it off, the AI button opens the chat directly as before.
 
