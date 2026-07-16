@@ -609,6 +609,16 @@ The curves shown are:
 
 **Frame markers** (vertical lines) mark transitions between profile frames. Tap any legend item (v1.5.5+) to toggle that curve on/off.
 
+**Advanced curves.** The **Advanced** toggle — in the view selector on the shot review and shot detail pages — adds extra diagnostic curves to the legend, on this live chart as well as the review and detail charts. Each curve is off until you switch it on, and all of them stay hidden while Advanced is off:
+
+| Curve | Description |
+|-------|-------------|
+| Mix temp | The actual temperature of the water reaching the puck. Its gap from basket temperature reflects group head thermal stability. |
+| Mix temp goal | What the machine was *aiming* the incoming water at. Read it against Mix temp to see how well that target was held. Shots pulled before this curve was added show no line for it. |
+| Resist(P/F), Resist(P/F²) | Puck resistance. Rising = puck tightening, falling = puck opening, erratic = channeling. |
+| Conduct(F²/P) | Puck conductance — flow² / pressure. |
+| dC/dt | Rate of change of conductance. Post-shot only; spikes reveal channeling that other curves miss. |
+
 **Cup Fill** — 3D animated cup that fills as espresso pours:
 
 ![Live espresso cup fill view showing coffee filling a glass cup with current and target weight](images/espresso-live-cup.png)
