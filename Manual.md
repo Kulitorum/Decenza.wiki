@@ -193,7 +193,9 @@ Each bag card shows a product **thumbnail** (pulled automatically from the roast
 
 ![The Change Beans editor: a "Search Loffee Labs Bean Base" field at the top, editable Roaster/Coffee/Roasted/Roast level fields, an expandable Bean details section, and a Frozen bag toggle with frozen/defrosted dates](images/change-beans-editor.png)
 
-**Freezing**: set a **frozen date** when editing a bag you're freezing. A frozen bag's card reads **Frozen** and shows a **Thaw** button — tap it and pick the date to record when you took the beans back out. After thawing, the card shows days-since-defrost as **"Def 3d"** (etc.). Both dates ride onto every shot as permanent thermal history.
+**Freezing**: set a **frozen date** when editing a bag you're freezing. A frozen bag's card reads **Frozen** and shows a **Thaw** button — tap it and pick the date to record when you took the beans back out (the picker defaults to today, the usual answer). After thawing, the card shows the thaw date and its age, e.g. **"Thawed 12 Jun (3d)"**. Both dates ride onto every shot as permanent thermal history.
+
+**Non-frozen storage**: for a bag you *don't* freeze, the Change Beans editor shows (while the Frozen toggle is off) a **Storage** dropdown — *Counter*, *Airtight container*, *Vacuum-sealed*, or *Fridge* — and non-frozen bag cards show a **Mark Opened** button (the counterpart of **Thaw**). Tap it and pick the date the bag was opened; the picker defaults to today. The card then reads **"Opened 8 Jul (3d)"**. Recording when a bag was opened, and how it's stored, lets the AI advisor reason about freshness properly — and it works both ways: a *recently* opened or thawed bag is often still gassy/under-rested (it may choke the puck and want a slightly coarser grind for the first few days), not simply "fresher." Storage type and opened date ride onto every shot alongside the freeze dates.
 
 **Change Beans from a brew**: the Brew Settings dialog has a **Change Beans** button to switch the active bag or add a new one on the spot.
 
@@ -1114,6 +1116,12 @@ Configure it in **Settings → AI → MCP Server → Remote Access**, or from th
   On Business/Enterprise workspaces an administrator may first need to allow custom connectors under **Workspace Settings → Permissions & Roles**.
 
 **Rotating the token.** The **Rotate token** button issues a fresh token and immediately kills the old connector URL, dropping any live connection. Use it if a URL ever leaks, then paste the new URL into your AI app.
+
+**Signing out of Tailscale (fixing a login loop).** In Tailscale mode a **Sign out of Tailscale** button appears under the Remote Access settings. It clears this device's stored Tailscale identity. Use it if the sign-in link keeps failing — for example if you see *"Device with nodekey … already exists; please log out explicitly"* or *"403 — User is not authorized to view this auth request."* Those errors mean the device is still bound to a Tailscale account (or a deleted tailnet) that no longer matches the one you're signing in with. To recover:
+
+1. In your web browser, sign in to the [Tailscale admin console](https://login.tailscale.com/admin) with the account you want the tablet on (use a private/incognito window if the browser is stuck on the wrong account), and under **Machines** delete the old `decenza-<device>` entry if it's there.
+2. In Decenza, tap **Sign out of Tailscale** and confirm. This wipes the stored identity and shows a fresh sign-in link.
+3. Open that fresh link and authorize with the intended account, then enable **Funnel** for the device as in the setup steps above.
 
 > **Note:** Remote Access exposes only the MCP connector — the same [access-level](#access-levels) and [confirmation](#confirmation) gating below still applies to everything the AI does. It does not open the web interface, or anything else, to the internet.
 
