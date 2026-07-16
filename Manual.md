@@ -614,7 +614,7 @@ The curves shown are:
 | Curve | Description |
 |-------|-------------|
 | Mix temp | The actual temperature of the water reaching the puck. Its gap from basket temperature reflects group head thermal stability. |
-| Mix temp goal | What the machine was *aiming* the incoming water at. Read it against Mix temp to see how well that target was held. Shots pulled before this curve was added show no line for it. |
+| Mix temp goal | What the machine was *aiming* the incoming water at. Read it against Mix temp to see how well that target was held. Only recorded from v2.0 on — older shots show no line. |
 | Resist(P/F), Resist(P/F²) | Puck resistance. Rising = puck tightening, falling = puck opening, erratic = channeling. |
 | Conduct(F²/P) | Puck conductance — flow² / pressure. |
 | dC/dt | Rate of change of conductance. Post-shot only; spikes reveal channeling that other curves miss. |
