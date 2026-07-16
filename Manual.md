@@ -1053,6 +1053,20 @@ From **v1.2.9**, conversation history persists across app restarts for multi-ses
 
 If a request fails (for example, the AI service is briefly overloaded), your typed message is **kept** and a **Retry** button appears in the error box — tap it to re-send the same question without retyping.
 
+### Taste intake (tap, don't type)
+
+The one thing the AI can't read from your shot's curves is how it actually **tasted** — and that's the single biggest clue for what to change next. So when you open the assistant for a shot you haven't discussed or rated yet, a quick **tap-only** panel appears instead of the keyboard:
+
+- **Taste** — *Sour · Balanced · Bitter* (sour usually means under-extracted → go finer/hotter/longer; bitter means the opposite)
+- **Body** — *Thin · Medium · Heavy*
+- **Overall** — the same 25/50/75/100 rating used elsewhere
+
+Tap what fits — every row is optional — and press **Ask**. The app turns your taps into the opening question ("Here's how this shot tasted… what do you think?") and sends it with the shot attached, so the AI dives straight into advice instead of first asking how it tasted. Prefer to type? Tap **Skip** and you're in the normal chat. The panel reappears whenever there's nothing to return to — a fresh, cleared, or backed-out-without-asking conversation — but once you've asked the AI or recorded a taste/rating for the shot, opening the assistant takes you straight to the chat.
+
+Your taps aren't only for the chat: they're saved to the shot (the rating, plus the taste and body) exactly as if you'd entered them on the review screen, so they enrich your dial-in history and — if you have Visualizer auto-upload on — upload to visualizer.coffee as the standard tasting-assessment scores (acidity, bitterness, mouthfeel). You can turn the panel off under **Settings → AI** (*"Ask how it tasted"*); with it off, the AI button opens the chat directly as before.
+
+The same **Taste** and **Body** choices also appear on the **post-shot review** screen next to the rating, so you can record them there whether or not you use the assistant.
+
 ---
 
 ## 13. MCP Server (AI Agent Control)
