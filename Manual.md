@@ -440,6 +440,15 @@ The wizard walks **drink-type-first** through five steps — **Drink type → Be
 
 With no recipes yet, the Recipes page instead shows two starter tiles — **Start from a good shot** (opens Shot History) and **Build from scratch** (opens the wizard).
 
+### Finding and Organizing Recipes
+
+Once you've built up more recipe cards than fit on one screen, a **search and sort bar** appears above the grid:
+
+- **Search** — start typing to filter the cards. The search matches a recipe's **name**, its **coffee** (roaster or coffee name), and its **profile**, so "ethiopia", a roaster's name, or a profile title all narrow the list. Tap the **✕** to clear it and show everything again. Searching is per-visit — it always starts empty when you open the page.
+- **Sort** — tap the sort button to order the cards by **Date used** (the default — most recently used first), **Date created**, **Coffee**, **Profile**, or **Name**. The arrow button next to it flips between ascending and descending. Your choice is remembered for next time.
+
+Both the search filter and the sort order apply to the archived recipes too (tap **Show archived** to reveal them). If a search matches nothing, the page says so rather than showing an empty grid.
+
 ### Looking Up Beans and Tea (search first, URL as backup)
 
 When you add a new coffee or tea from the wizard's Beans step (or from the Bag Inventory), Decenza tries hard to fill in the details for you so you don't have to type them. There are two paths, and the second is the backup for when the first comes up empty:
