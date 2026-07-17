@@ -242,10 +242,7 @@ The info dialog lists the package name, **Grinder**, **Burrs**, **Last grind** (
 
 ### Brew-by-Ratio Dialog
 
-Double-tap the weight readout to open this dialog:
-- Set **dose** (or tap "Get from scale" with an empty portafilter)
-- Set **ratio** (e.g., 1:2)
-- **Yield** calculates automatically, or override it manually
+Double-tap the weight readout (or tap the Ratio quick-select widget) to open the ratio chooser. Picking a ratio (e.g., 1:2) **arms a ratio for the next brew**: the stop-at-weight target is calculated from the dose you actually weighed, and it keeps following the dose — weigh 17.5 g instead of 18 g and a 1:2 target moves from 36 g to 35 g automatically. (Previously the pick was converted to a fixed weight on the spot and stopped following the dose.) Picking a ratio never changes a recipe or a bean by itself — see [Yield: a fixed weight or a ratio](#yield-a-fixed-weight-or-a-ratio).
 
 ---
 
@@ -410,7 +407,9 @@ In 2.0 the idle screen leads with **Recipes**. On a fresh install the center row
 Tapping a recipe — from an idle pill, the Recipes page, the web interface, or an AI agent — loads the **entire drink** in one step. Activation sets, in order: the **profile → the linked bag** (its beans and roast date apply; a recipe with no beans clears the bag selection) **→ equipment package → the recipe's own grind → dose → yield and temperature → the milk block → the hot-water block**. For a milk drink it also starts warming the steam heater in the background. The active recipe is marked with an **Active** badge on its card and a highlighted pill.
 
 - **Milk recipes hold the steam heater warm** while active (it takes several minutes to heat), so it's ready when you are. Switching to a milk-less recipe or deactivating releases the hold.
-- **Editing while active writes through**: changing dose, grind, milk, or the hot-water vessel updates the active recipe in place. **Yield and temperature are the exception** — dialing them in Brew Settings adjusts the *next brew only*, exactly as with a plain profile; to save the shown value into the recipe, tap that row's **Update Recipe** button (see [Brew Settings](#brew-settings-dialog)). Re-activating the recipe restores its saved values. Changing the **profile, bag, or equipment** deactivates it (re-selecting the same one does not).
+- **Editing while active writes through**: changing dose, grind, milk, or the hot-water vessel updates the active recipe in place. **Yield and temperature are the exception** — dialing them in Brew Settings adjusts the *next brew only*, exactly as with a plain profile; to save the shown value into the recipe, tap the **Update Recipe** button (see [Brew Settings](#brew-settings-dialog)). Re-activating the recipe restores its saved values.
+
+  The same line applies to **beans**: a bean still remembers your grind, RPM, and dose automatically (dial-in — things you physically did), but its **yield no longer updates itself**. Older versions silently learned the bean's yield from every Brew Settings OK *and* every saved shot; now it changes only when you press **Update Bag**. If a bean used to "remember your yield" on its own, that's the behaviour that was removed — it was also the mechanism that quietly drifted a bean's dose/yield pair into a ratio nobody chose. Changing the **profile, bag, or equipment** deactivates it (re-selecting the same one does not).
 
 ### Creating a Recipe
 
@@ -430,7 +429,7 @@ The wizard walks **drink-type-first** through five steps — **Drink type → Be
 
    ![Recipe wizard Profile step: profiles grouped under "Used with this bean", "Recommended", and "All profiles" headers with reason tags](images/recipe-wizard-profile.png)
 
-4. **Details** — equipment, dose, yield, a temperature offset, and the grind, all **prefilled and collapsed**. Equipment comes first so the RPM field knows whether your grinder supports it. A hint line tells you where the numbers came from (your last shot with this bean+profile, the profile's recommended values, or a tea's brewing instructions), and a grind hint shows the bag's latest dial plus a *direction only* ("start finer/coarser") when the chosen profile differs. **Reset to profile** reverts to the profile's own numbers.
+4. **Details** — equipment, dose, the yield (a fixed weight **or** a ratio of the dose — whichever field you edited last is kept, and the other shows the calculated value dimmed), a temperature offset, and the grind, all **prefilled and collapsed**. Equipment comes first so the RPM field knows whether your grinder supports it. A hint line tells you where the numbers came from (your last shot with this bean+profile, the profile's recommended values, or a tea's brewing instructions), and a grind hint shows the bag's latest dial plus a *direction only* ("start finer/coarser") when the chosen profile differs. **Reset to profile** reverts to the profile's own numbers.
 
    ![Recipe wizard Details step: collapsed dose, yield, and grind cards with a hint explaining where the numbers came from and a Reset to profile action](images/recipe-wizard-details.png)
 
@@ -537,18 +536,37 @@ Fields available:
 - **Roaster / Coffee** — update bean information
 - **Temp Delta** — per-shot temperature override, shown as an offset from the profile; its **Update Profile** button bakes the shown temperature into the profile itself
 - **Dose** — grams of coffee in
-- **Ratio** — brew ratio (yield auto-calculates from dose × ratio)
-- **Stop at** — stop-at-weight target (g); its **Update Profile** button saves the shown target as the profile's default
+- **Ratio** — brew ratio; edit it and the stop-at weight derives from it (dose × ratio) and follows the dose
+- **Stop at** — stop-at-weight target (g); edit it and the ratio becomes the derived display value
 - **Equipment** — the active equipment package (grinder); tap the **info** button to view its contents or **Switch** to change it
 - **Grind setting / RPM** — per-shot dial-in (RPM appears only for adjustable-RPM grinders)
 
-**Amber means "Clear resets it."** Each editable value shows in the normal text color at its baseline and turns **amber** when it differs from what the **Clear** button would restore — the profile temperature, the bag's remembered dose, the profile's ratio and target weight. (The Dose cup value is never tinted; Clear doesn't touch it.) The same amber marks the overridden item on the Shot Plan widget, so the two surfaces always agree.
+#### Yield: a fixed weight or a ratio
 
-**With a recipe active** the dialog slims down: the recipe owns the profile, beans, and equipment, so those three rows are replaced by a single **Recipe** row that quick-switches between your recipes — picking a different one activates that whole drink and re-fills the dialog's values. The dial-in fields work exactly as before, and the two row buttons read **Update Recipe** instead of Update Profile: they save the shown temperature / stop-at weight into the *recipe* (the shared profile is never touched, so sibling recipes on the same profile are unaffected). A yield or temperature tweak committed with just OK applies to the next brew only — re-activating the recipe restores its saved values.
+The **Ratio** and **Stop at** rows are two views of one choice: your yield is *either* a fixed weight (36 g, no matter the dose) *or* a ratio of the dose (1:2 — the target follows the beans you actually weighed). **Whichever row you edited last is the one that's kept**; the other shows the calculated consequence. There is no mode switch — editing a row *is* the choice.
+
+A single **Update** button sits next to whichever row is kept, and moves when you edit the other row — that's also how you convert a recipe from a fixed yield to a ratio (or back): edit the row you want, then press Update. The button's label says where it saves, following the same order the brew resolves from:
+
+- **Update Recipe** — a recipe is active and the value saves into it;
+- **Update Bag** — no recipe (or the recipe defines no yield of its own): the value saves onto the active **bean**, so it comes back whenever you select that bean — the useful home for a yield when you brew without recipes;
+- no button — no recipe and no bean; the dialed value still applies to the next brew.
+
+A profile is never a save target here anymore: profiles hold a plain target weight only (they're shared and exported, and can't hold a ratio), so **"Update Profile" for the stop-at weight moved to the Profile Editor and Simple Profile Editor**, where the profile itself is edited. (The Temp Delta row's Update Profile button is unchanged.)
+
+Two things follow from a ratio being kept rather than a weight:
+
+- **A ratio survives a profile switch.** 36 g was about *that* profile; 1:2 is 1:2 on any profile, so switching profiles keeps a dialed ratio and re-derives the target — a persistent brew-by-ratio mode with nothing to configure.
+- **A ratio recipe follows the scale.** Weigh your beans and the target updates; a fixed-weight recipe stays put (see the behaviour note under Dose Auto-Capture).
+
+**Amber means "Clear resets it."** Each editable value shows in the normal text color at its baseline and turns **amber** when it differs from what the **Clear** button would restore — the profile temperature, the bag's remembered dose, and the recipe's or bean's own yield (or the profile target when neither defines one). (The Dose cup value is never tinted; Clear doesn't touch it.) The same amber marks the overridden item on the Shot Plan widget, so the two surfaces always agree.
+
+**With a recipe active** the dialog slims down: the recipe owns the profile, beans, and equipment, so those three rows are replaced by a single **Recipe** row that quick-switches between your recipes — picking a different one activates that whole drink and re-fills the dialog's values. The dial-in fields work exactly as before; the Temp Delta button reads **Update Recipe** (it saves the temperature offset into the *recipe* — the shared profile is never touched, so sibling recipes on the same profile are unaffected), and the single yield/ratio **Update Recipe** button saves the kept row — a fixed weight or a ratio — into the recipe. A yield or temperature tweak committed with just OK applies to the next brew only — re-activating the recipe restores its saved values.
 
 ### Dose Auto-Capture
 
-You don't have to type your dose. Set your **dose cup of beans on the scale**, and when the weight settles Decenza fills in the dose automatically — and updates the stop-at-weight target (dose × ratio) to match. No buttons.
+You don't have to type your dose. Set your **dose cup of beans on the scale**, and when the weight settles Decenza fills in the dose automatically. No buttons.
+
+> **Changed behaviour**: a dose capture updates the **dose only**. If your yield is a **ratio**, the stop-at target re-derives from the new dose (1:2 on 17.5 g → 35 g); if it's a **fixed weight**, it now **stays put**. Older versions silently rewrote a fixed yield using the last-tapped ratio preset on every capture — if your target used to move after weighing beans and no longer does, this is why, and it's deliberate: weighing beans is a measurement, and a measurement never changes what you asked for. Dial a ratio if you want the target to follow the dose.
 
 To enable it, set your empty dose cup's weight once: on the **Dose cup** row in Brew Settings, place the empty cup on the scale and tap **Weigh**. (A saved cup weight of 0 means the feature is off and only the manual **"Get from scale"** button is shown.) Decenza then subtracts the cup weight from the reading, so it captures the beans even if the scale wasn't zeroed first.
 
@@ -641,8 +659,9 @@ SAW sends a stop command to the DE1 just before the target weight is reached, co
 From **v1.2.11**, **Adaptive SAW** automatically learns your scale's characteristic lag after 4–5 shots and converges to ±0.3g accuracy. View or reset the learned value in Settings → Calibration → Weight Stop Timing.
 
 **To set the target weight**:
-- Set it in the profile editor (yield/target weight field), or
-- Use the brew-by-ratio dialog (double-tap the weight readout)
+- Set it in the profile editor (yield/target weight field),
+- dial a fixed weight or a ratio in Brew Settings (see [Yield: a fixed weight or a ratio](#yield-a-fixed-weight-or-a-ratio)), or
+- use the brew-by-ratio dialog (double-tap the weight readout) to arm a ratio
 
 ### Stop-at-Volume (SAV)
 
