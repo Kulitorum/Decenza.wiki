@@ -252,6 +252,12 @@ The info dialog lists the package name, **Grinder**, **Burrs**, **Last grind** (
 
 Double-tap the weight readout (or tap the Ratio quick-select widget) to open the ratio chooser. Picking a ratio (e.g., 1:2) **arms a ratio for the next brew**: the stop-at-weight target is calculated from the dose you actually weighed, and it keeps following the dose — weigh 17.5 g instead of 18 g and a 1:2 target moves from 36 g to 35 g automatically. (Previously the pick was converted to a fixed weight on the spot and stopped following the dose.) Picking a ratio never changes a recipe or a bean by itself — see [Yield: a fixed weight or a ratio](#yield-a-fixed-weight-or-a-ratio).
 
+### Grind Quick-Select
+
+Tap the Grind quick-select widget to open a value picker centred on your current grind, and tap a value to set it. The steps between values **match how you actually dial your grinder** — Decenza learns the increment from your own shot history for the selected grinder, so if you move in quarter-steps the picker offers 8.5, 8.75, 9, 9.25 rather than whole numbers. There's nothing to configure: the step is a property of the grinder, learned automatically (and it ignores a stray mistyped setting rather than being thrown off by it). Before you've logged enough shots to establish an increment — or with no grinder selected — it steps by 1.
+
+If your grinder also has an adjustable **motor RPM** (e.g. a Turin DF-series), the widget shows both halves of the dial-in together — the pill reads `8.75 · 900`, and the picker has a Grind section and an RPM section. Pick from either: a Grind value changes only the grind, an RPM value changes only the RPM. The RPM steps are learned from your history the same way the grind steps are. Fixed-RPM grinders show the grind alone.
+
 ---
 
 ## 4. Profiles
