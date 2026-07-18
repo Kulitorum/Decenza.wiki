@@ -1675,7 +1675,7 @@ Go to **Settings → Themes**. The left panel lists all color roles; tap one to 
 - **+ Save** — save the current color as a named preset
 - **Random Theme** — generate a harmonious color palette instantly
 
-For CRT shaders, live preview, and additional theme options, use the web interface: enable the web server and visit `/themes`.
+For font sizes, CRT shaders, live preview, and additional theme options, use the web interface: enable the web server and visit `/theme`.
 
 ### Language and Accessibility
 
@@ -1707,6 +1707,34 @@ This means navigating the app feels natural with TalkBack/VoiceOver's standard s
 ### Font Scaling
 
 Each page has an individual **zoom setting** in the Layout Editor, letting you scale text independently per zone.
+
+### Font Sizes
+
+The size of each kind of text in the app — headings, titles, body text, labels, captions, the large
+readout values, and the shot timer — can be set individually. These controls live in the **web
+interface only**: enable the web server (**Settings → Web Server**), then visit `/theme` from a
+browser on the same network and use the **Font Sizes** panel.
+
+| Text role | Default | Where you see it |
+|---|---|---|
+| Heading | 32 px | Page titles |
+| Title | 24 px | Section and dialog titles |
+| Subtitle | 18 px | Sub-headings |
+| Body | 18 px | Ordinary text |
+| Label | 14 px | Field labels, table cells |
+| Caption | 12 px | Small print, hints |
+| Value | 48 px | Large readouts (pressure, flow, weight) |
+| Timer | 72 px | The shot timer |
+
+Changes apply immediately on the tablet, so you can watch the effect as you drag a slider.
+
+**Reset** next to the Font Sizes heading restores all eight to their defaults and leaves your theme
+colours untouched. The separate **Reset to Default** button at the bottom of the page is broader —
+it clears your theme colours *and* your font sizes together.
+
+If text looks cramped, clipped, or overlaps its container, oversized font sizes are the first thing
+to check: the layout adapts to larger text, but very large values in a small window leave little
+room. Resetting the font sizes is the quickest way to rule this out.
 
 ---
 
