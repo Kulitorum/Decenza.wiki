@@ -214,7 +214,7 @@ A bag can be **linked** to a canonical coffee entry in the community **Bean Base
 You can link from two places:
 
 - **A bag card** — tap **Find in Bean Base**, search by name, and pick the match.
-- **The post-shot review page** — search and link (or unlink) the bean right after a shot. Linking here rewrites *that shot's* bean snapshot. The "sticky" active-bean link only follows for your **most recent** shot, so editing an older shot never disturbs your current bean setup.
+- **A shot's review page** — when the shot's bean isn't linked yet, a **Link to Bean Base** link appears just under the bean name. Tapping it opens a search **already filled in with that shot's coffee**, so the match is usually one tap away. On an **older shot** this is a lightweight link — it enriches *only that shot's* bean snapshot: **no new bag is added to your inventory** and your active bag is left untouched. On your **most recent** shot the same link runs the full **Change Beans** flow instead, where linking the just-pulled bag is the intended "wrong bag" fix. Either way the "sticky" active-bean link only follows for your most recent shot, so editing an older shot never disturbs your current bean setup. (The **Change Beans** button is always there too, for actually switching or adding a bag.)
 
 ![Post-shot review with the Bean Base search bar open, showing results as "Roast name (Roaster)" rows with a Bean Base chip](images/beanbase-search-review.png)
 
@@ -724,7 +724,7 @@ At the top of both Shot Review and Shot Detail, **amber marks what was overridde
 
 All fields carry forward from the active bean bag and profile. The ↑ arrow next to each field pushes the value back to the bag. The **grind setting** and **RPM** are editable (RPM only for adjustable-RPM grinders). The **Equipment** card sits at the bottom of the section and is read-only — it shows the package the shot was pulled on, with a **Change Equipment** button to re-point the shot to a different package. Tap **Upload to Visualizer** to send immediately; **AI Advice** or **Discuss** to open AI analysis.
 
-This is also where you **link the shot's coffee to the Bean Base**: search the bean by name and pick the match to enrich this shot (and, for your most recent shot, your active bean) with canonical roaster/origin/process details. If it isn't found, use the URL fallback. See [Bean Base linking](#bean-base-canonical-bean-linking).
+This is also where you **link the shot's coffee to the Bean Base**. When the bean isn't linked, tap the **Link to Bean Base** link under the bean name — the search opens pre-filled with this shot's coffee, so you don't have to retype a name the shot already knows. On an **older shot** this enriches *only this shot* with canonical roaster/origin/process details — no new bag is created and your active bag is untouched; on your **most recent** shot it also updates your active bean. The **Change Beans** button remains for switching or adding a bag. If the coffee isn't found, use the URL fallback. See [Bean Base linking](#bean-base-canonical-bean-linking).
 
 You can edit any of these fields on any historical shot later by opening it from Shot History.
 
