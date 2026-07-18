@@ -1683,6 +1683,17 @@ For font sizes, CRT shaders, live preview, and additional theme options, use the
 
 **Languages**: Decenza is translated into approximately 66 languages and automatically uses your device's system language. To add, update, or switch a language: **Settings → Lang & Access → Languages**. Tap **"Browse & Customize Strings"** to edit individual translation strings.
 
+**Incomplete translations**: community translations are works in progress, so a language may not
+cover every phrase in the app — anything not yet translated falls back to English. When you switch
+to a language with gaps, Decenza tells you how complete it is and offers to translate the remainder
+using your own configured AI provider. Choose **Translate** to fill the gaps (progress is shown, and
+you can stop at any time), or **Not Now** to carry on with English fallbacks. If you have not set up
+an AI provider, the message points you to **Settings → AI**; you are only asked once per language
+per session.
+
+Translations produced this way are stored on your device. To share them with other users, use
+**Browse & Translate Strings… → Submit**.
+
 **Accessibility**: Enable screen reader support, voice announcements, and frame tick sounds from the right panel. See [Section 20](#20-accessibility) for full details.
 
 ---
