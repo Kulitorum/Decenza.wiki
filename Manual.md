@@ -429,7 +429,7 @@ Tapping a recipe — from an idle pill, the Recipes page, the web interface, or 
 
 Recipes are built and edited in one page, the **Recipe Wizard**. Open it from **Add Recipe** on the Recipes page, from **Clone** on a card, or from the **Recipe** button on a shot (see below).
 
-The wizard walks **drink-type-first** through five steps — **Drink type → Beans → Profile → Details → Summary** — and **auto-advances** as you tap (there is no Next button on the picker steps). Breadcrumb chips at the top let you jump back; the Summary is also the edit page — tap any row on it to reopen just that step.
+The wizard walks **drink-type-first** through a series of one-thing-per-screen windows — **Drink type → Beans → Profile → Equipment → Dose, yield, temp & grind → Steam and/or Hot water (only for drinks that have them) → Summary** — and **auto-advances** as you tap (there is no Next button; picking a tile moves you straight on). Breadcrumb chips at the top let you jump back to the Drink/Beans/Profile steps. The **Summary is also the edit page**, and tapping a card on it reopens *exactly that window* — so **creating a recipe and editing one use the same screens.**
 
 1. **Drink type** — Espresso, Filter, Americano, Long black, Latte/Cappuccino, or Tea. This sets sensible defaults (which blocks are on, which profiles are offered) but never locks you in — the Summary always has **Add/Remove milk** and **Add/Remove hot water** buttons.
 
@@ -443,13 +443,15 @@ The wizard walks **drink-type-first** through five steps — **Drink type → Be
 
    ![Recipe wizard Profile step: profiles grouped under "Used with this bean", "Recommended", and "All profiles" headers with reason tags](images/recipe-wizard-profile.png)
 
-4. **Details** — equipment, dose, the yield (a fixed weight **or** a ratio of the dose — whichever field you edited last is kept, and the other shows the calculated value dimmed), a temperature offset, and the grind, all **prefilled and collapsed**. Equipment comes first so the RPM field knows whether your grinder supports it. A hint line tells you where the numbers came from (your last shot with this bean+profile, the profile's recommended values, or a tea's brewing instructions), and a grind hint shows the bag's latest dial plus a *direction only* ("start finer/coarser") when the chosen profile differs. **Reset to profile** reverts to the profile's own numbers.
+4. **Equipment** — your grinder/basket packages as tiles (plus a **None** tile), with the current one highlighted; tap one to pick it and move on. Equipment comes **first** because the grind window's **RPM** field only appears for an RPM-capable grinder. *(The grind and RPM values themselves belong to the recipe and are set on the next window, not here.)*
 
-   ![Recipe wizard Details step: collapsed dose, yield, and grind cards with a hint explaining where the numbers came from and a Reset to profile action](images/recipe-wizard-details.png)
+5. **Dose, yield, temp & grind** — the recipe's own numbers, shown ready to edit: dose; the yield as a fixed weight **or** a ratio of the dose (whichever field you edited last is kept, and the other shows the calculated value dimmed); a temperature offset; and the grind (with RPM for RPM-capable grinders). A hint line tells you where the numbers came from (your last shot with this bean+profile, the profile's recommended values, or a tea's brewing instructions), and a grind hint shows the bag's latest dial plus a *direction only* ("start finer/coarser") when the chosen profile differs. **Reset to profile** reverts to the profile's own numbers. *(Tea has no grind; hot-water tea shows volume and temperature instead of a dose/yield.)*
 
-5. **Summary** — a live **Recipe card** showing exactly what you're building (see [the widget section](#the-shot-plan--recipe-card-widget) below), with the **Add/Remove milk** and **Add/Remove hot water** buttons and **Save**.
+6. **Steam / Hot water** — shown only for a drink that carries that block. **Steam** lists your pitcher presets as tiles (tap to pick and move on); **Hot water** picks the water vessel and whether it pours before or after the espresso. Either block can also be added or removed from the Summary.
 
-   ![Recipe wizard Summary: a WYSIWYG recipe card with Add/Remove milk and Add/Remove hot water buttons and a Save action](images/recipe-wizard-summary.png)
+7. **Summary** — the edit page. A live **Recipe card** (see [the widget section](#the-shot-plan--recipe-card-widget) below) sits above a set of component cards, each showing what it holds and opening **its own window** when tapped: **Equipment** (the package — grinder, basket, puck prep — but not the recipe's own grind/RPM), **Dose, yield, temp & grind**, **Bean** (its photo, roaster, and roast detail), **Profile** (its type — e.g. D-Flow — plus an **(i)** info button and the **AI knowledge-base** button), and the **Steam** / **Hot water** cards when present. Equipment sits above the numbers card, matching the walk. **Add/Remove milk**, **Add/Remove hot water**, and **Save** are here too.
+
+   ![Recipe wizard Summary: a WYSIWYG recipe card above tappable component cards, with Add/Remove milk and Add/Remove hot water buttons and a Save action](images/recipe-wizard-summary.png)
 
 With no recipes yet, the Recipes page instead shows two starter tiles — **Start from a good shot** (opens Shot History) and **Build from scratch** (opens the wizard).
 
