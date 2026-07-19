@@ -1582,6 +1582,15 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 - **Screen Zoom** — Configure zoom per screen
 - **Pocket Integration** — Allow Decenza Pocket app remote viewing/control
 - **Simulation Mode** — Use the app without a connected DE1
+- **Maintenance** — Descaling Wizard and Transport Mode. See [Maintenance](#maintenance).
+
+### Maintenance
+
+The **Maintenance** card on Settings → Machine is the home for machine-upkeep operations.
+
+**Descaling Wizard** — guides you through descaling the DE1's boiler, group head, and steam system using the machine's built-in descale routine. Prepare a 5% citric acid solution (the wizard shows the exact water and citric-acid amounts), disable the steam heater and wait for it to cool below 60 °C, remove the steam tip, then start. Follow the on-screen steps; when the cycle finishes the wizard shows detailed rinsing instructions — rinse thoroughly, as leftover citric acid must be flushed out completely. You can repeat the cycle until the solution is used up. The wizard was previously reached from the Profiles page; it now lives here.
+
+**Transport Mode** — drains all water from inside the machine so it can be safely powered off, stored, or shipped — for example before a vacation, or if the machine may be exposed to freezing temperatures. Wake the machine and let it warm up to ready temperature first (on current firmware the drain won't start while the machine is still heating), then start Transport Mode and follow the prompts, pulling the water tank forward when asked so the machine draws air instead of water. The machine pumps until it runs dry and stops on its own. When draining finishes: if the machine ran until no more water came out, it is empty and ready to power off for transport; if you stopped it early, it may still hold water — run Transport Mode again to finish draining.
 
 ### Calibration
 
