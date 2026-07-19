@@ -451,6 +451,8 @@ The wizard walks **drink-type-first** through a series of one-thing-per-screen w
 
 7. **Summary** — the edit page. A live **Recipe card** (see [the widget section](#the-shot-plan--recipe-card-widget) below) sits above a set of component cards, each showing what it holds and opening **its own window** when tapped: **Equipment** (the package — grinder, basket, puck prep — but not the recipe's own grind/RPM), **Dose, yield, temp & grind**, **Bean** (its photo, roaster, and roast detail), **Profile** (its type — e.g. D-Flow — plus an **(i)** info button and the **AI knowledge-base** button), and the **Steam** / **Hot water** cards when present. Equipment sits above the numbers card, matching the walk. **Add/Remove milk**, **Add/Remove hot water**, and **Save** are here too.
 
+   The **name** field at the top is filled in for you as you build — the bean, the drink type, and the profile, e.g. *"Yirgacheffe Latte · Cremina"*. Including the profile keeps recipes for one bean made several ways apart at a glance and easy to find (see [Finding and Organizing Recipes](#finding-and-organizing-recipes)). If you already have a recipe with that exact name, Decenza adds the distinguishing number — the ratio, yield, or dose — instead of a bare "2". Type your own name at any point and the app stops suggesting; your text is never overwritten.
+
    ![Recipe wizard Summary: a WYSIWYG recipe card above tappable component cards, with Add/Remove milk and Add/Remove hot water buttons and a Save action](images/recipe-wizard-summary.png)
 
 With no recipes yet, the Recipes page instead shows two starter tiles — **Start from a good shot** (opens Shot History) and **Build from scratch** (opens the wizard).
@@ -459,7 +461,7 @@ With no recipes yet, the Recipes page instead shows two starter tiles — **Star
 
 Once you've built up more recipe cards than fit on one screen, a **search and sort bar** appears above the grid:
 
-- **Search** — start typing to filter the cards. The search matches a recipe's **name**, its **coffee** (roaster or coffee name), and its **profile**, so "ethiopia", a roaster's name, or a profile title all narrow the list. Tap the **✕** to clear it and show everything again. Searching is per-visit — it always starts empty when you open the page.
+- **Search** — start typing to filter the cards. The search matches a recipe's **name**, its **coffee** (roaster or coffee name), and its **profile**, so "ethiopia", a roaster's name, or a profile title all narrow the list. Because the auto-suggested name already carries the profile, typing part of a profile (e.g. "crem" for *Cremina*) finds every recipe on it. Tap the **✕** to clear it and show everything again. Searching is per-visit — it always starts empty when you open the page.
 - **Sort** — tap the sort button to order the cards by **Date used** (the default — most recently used first), **Date created**, **Coffee**, **Profile**, or **Name**. The arrow button next to it flips between ascending and descending. Your choice is remembered for next time.
 
 Both the search filter and the sort order apply to the archived recipes too (tap **Show archived** to reveal them). If a search matches nothing, the page says so rather than showing an empty grid.
