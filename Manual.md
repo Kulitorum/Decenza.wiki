@@ -167,7 +167,7 @@ When you tap Profiles, a row of **pill buttons** appears showing your favorited 
 
 ![Idle screen with profile pills](images/idle-screen-pills.png)
 
-Tapping **Beans** shows your bean bags as pills for quick switching between coffees. The bottom info line shows the active profile, last shot settings, and dose/yield for the selected bean:
+Tapping **Beans** shows your bean bags as pills for quick switching between coffees — five at a time, and if you have more, **prev/next arrows** beside the row page through the rest in most-recently-used order (the arrows appear only when there's another page). The bottom info line shows the active profile, last shot settings, and dose/yield for the selected bean:
 
 ![Idle screen with bean bag pills showing three coffee bags](images/idle-beans-pills.png)
 
@@ -409,7 +409,7 @@ In 2.0 the idle screen leads with **Recipes**. On a fresh install the center row
 
 ![Recipes-first idle screen: center row of Recipes, Beans, Steam, and Hot water buttons, a Shot Plan summary below, and the Profiles button on the bottom bar](images/recipes-idle-default.png)
 
-- **Tap Recipes** to slide out a pill row of your **5 most-recently-used recipes**, each with a drink-type icon (a stale recipe's pill is dimmed but still works). Tap a pill to **activate** that whole drink.
+- **Tap Recipes** to slide out a pill row of your **most-recently-used recipes** — five at a time, each with a drink-type icon (a stale recipe's pill is dimmed but still works). Tap a pill to **activate** that whole drink. If you have more than five, **prev/next arrows** appear beside the row so you can page through the rest in most-recently-used order; the arrows show only when there's another page.
 - **Double-tap or long-press Recipes** (or tap it when you have no recipes yet) to open the full **Recipes page**.
 
 ![Recipes mode selected on the idle screen with a pill row of recent recipes, one marked active and one dimmed as "bag finished"](images/recipe-pills.png)
