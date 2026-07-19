@@ -1650,7 +1650,7 @@ To manage firmware: **Settings → About → DE1 Firmware → Manage**.
 
 ### Language
 
-- System language or manual override
+- System language or manual override, applied immediately without restarting
 - Browse and customize individual translation strings
 
 ### Accessibility
@@ -1682,6 +1682,8 @@ For CRT shaders, live preview, and additional theme options, use the web interfa
 ![Lang & Access settings showing language list, translation panel, and accessibility controls](images/settings-lang-access.png)
 
 **Languages**: Decenza is translated into approximately 66 languages and automatically uses your device's system language. To add, update, or switch a language: **Settings → Lang & Access → Languages**. Tap **"Browse & Customize Strings"** to edit individual translation strings.
+
+Switching language takes effect immediately, across the whole app — there is no need to restart. If you edit an individual string, that change appears as soon as you save it.
 
 **Accessibility**: Enable screen reader support, voice announcements, and frame tick sounds from the right panel. See [Section 20](#20-accessibility) for full details.
 
