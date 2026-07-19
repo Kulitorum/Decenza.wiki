@@ -927,8 +927,7 @@ Tap a shot → press **"Load"**. This restores the profile and all bean/grinder 
 2. Tap **"Test Connection"** to verify credentials
 3. Enable **"Auto-Upload Shots"** to send each shot automatically after completion
 4. **Minimum Duration** — skip aborted shots shorter than this (default 6s)
-5. **Default Shot Rating** — pre-fill the rating slider for new shots
-6. Or tap **Re-Upload** on any individual shot detail to upload manually
+5. Or tap **Re-Upload** on any individual shot detail to upload manually
 
 All DYE metadata (bean, grinder, enjoyment, notes) is included in the upload. If you discussed the shot with the AI assistant, the AI's recommendation is also included in the upload metadata.
 
