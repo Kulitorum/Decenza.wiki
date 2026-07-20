@@ -628,7 +628,7 @@ A **Stop** button appears on the active operation screen (shot, steam, hot water
 | **Space** | Stop / go to Idle |
 | **P** | Sleep |
 
-**Steam — single press stop & purge**: In **Settings → Machine**, enable **"Headless — Single press to stop & purge"** to combine the stop and wand-purge steps into one button press.
+**Steam — stopping and purging**: One press of Stop both stops the steam and purges the wand. If you would rather confirm the purge as a separate step, enable **"Two-tap to stop steaming"** in **Settings → Machine** — the first tap stops the steam, the second purges the wand.
 
 **Remote control**: The web interface (**Settings → History & Data → Enable Server**, then open `http://<tablet-ip>:8888` → burger menu → **Remote Control**) lets you start and stop operations from any browser. **Decenza Pocket** extends this over the internet.
 
@@ -749,6 +749,18 @@ You can edit any of these fields on any historical shot later by opening it from
 
 ![Steam settings page with pitcher presets, duration, flow, and temperature](images/steam.png)
 
+### The Live Steaming Screen
+
+Once steam is running the page switches to a live view:
+
+- **Countdown** — elapsed against target, e.g. `8.8s / 65s`, with a progress bar beneath. While the boiler is still warming up this shows current against target *temperature* instead.
+- **−5 s / +5 s** — nudge the running steam time up or down. See [Weight-Timed Steaming](#weight-timed-steaming) for how a manual nudge interacts with auto-capture.
+- **Steam Flow** — the flow slider stays live, so you can go flatter or foamier mid-pour. Low = flat, high = foamy.
+- **Preset pills** — switch pitcher preset without leaving the screen.
+- **Purge** — stops the steam and purges the wand, leaving you on the Steam page.
+- **Stop** — shown on headless machines (no GHC), where the tablet is the only control. It stops the steam, purges, and returns you to the idle screen. With **"Two-tap to stop steaming"** enabled it becomes two-stage: the first tap stops, and the button then reads **Purge** for the second.
+- **Chart toggle** (top right) — swaps the countdown for a live steam graph. Purge and Stop remain available in both views.
+
 ### Steam Presets
 
 Manage steam configurations in **Settings → Steam → Pitcher Presets**. Each preset has:
@@ -800,7 +812,7 @@ Both cue channels are **off by default** and live in a **Coaching** section on t
 
 From **v1.2.0**: enable **"Auto flush wand"** in **Settings → Machine**. The purge runs automatically after a configurable delay without requiring a GHC button press.
 
-**"Headless — Single press to stop & purge"**: Combines stop and purge into one button press. Useful for machines without a GHC and for anyone who prefers one-step cleanup.
+**"Two-tap to stop steaming"**: By default a single press of Stop both stops the steam and purges the wand. Enabling this splits it in two — the first tap stops the steam, the second purges — which is useful if you want a moment to lift the pitcher clear before the purge fires.
 
 ### Steam Heater Management
 

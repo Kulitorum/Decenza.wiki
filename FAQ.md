@@ -188,7 +188,7 @@ Useful for headless DE1 users or those with external keyboards/macro pads:
 Select the Steam preset from the main screen. The steamer runs until the configured time expires. Remove the container, wipe the wand, then press Stop on the GHC (or the screen stop button on headless machines). The DE1 then automatically purges the steam wand.
 
 ### Q: Is there a one-tap auto-purge after steaming?
-Yes. From v1.2.0, enable **"Auto flush wand"** in **Settings → Machine**. The purge runs automatically after a configurable delay without requiring a GHC button press. The "Headless Machine — Single press to stop & purge" option combines stop and purge into a single press.
+Yes. From v1.2.0, enable **"Auto flush wand"** in **Settings → Machine**. The purge runs automatically after a configurable delay without requiring a GHC button press. Stopping by hand is already one press — stop and purge happen together unless you enable **"Two-tap to stop steaming"**, which splits them.
 
 ### Q: How do I keep the steam heater off when I don't steam often?
 In **Settings → Machine**, disable **"Keep heater on when idle"**. The steam heater will only activate when you actually start a steam operation, saving energy.
@@ -251,7 +251,7 @@ A **Stop** button appears on screen during any active operation.
 - **E** — Start Espresso · **S** — Steam · **W** — Hot Water · **F** — Flush
 - **Space** — Stop / Idle · **P** — Sleep
 
-**Steam stop & purge**: In Settings → Machine, enable **"Headless — Single press to stop & purge"** so one button press stops steaming and purges the wand automatically.
+**Steam stop & purge**: One button press stops steaming and purges the wand. To split that into two taps, enable **"Two-tap to stop steaming"** in Settings → Machine.
 
 **Remote control**: The web interface (enable in Settings → History & Data) includes a **Remote Control** page accessible from any browser. **Decenza Pocket** extends remote control over the internet.
 
