@@ -185,7 +185,7 @@ There is no separate "save preset" step: the **active bag *is* your bean state**
 
 Each bag card shows a product **thumbnail** (pulled automatically from the roaster's page when available, or a beans-icon placeholder), the roaster and coffee, roast date, shot count, and freeze state, and offers:
 
-- **Edit** (pencil) — opens the **Change Beans** editor to change identity, roast level, grind/RPM, dose, notes, equipment, and the full **Bean details** section (origin, region, farm, producer, variety, elevation, process, harvest, quality score, place of purchase, tasting notes, and a product link).
+- **Edit** (pencil) — opens the **Change Beans** editor to change identity, roast level, grind/RPM (via the [grind picker](#the-grind-picker)), dose, notes, equipment, and the full **Bean details** section (origin, region, farm, producer, variety, elevation, process, harvest, quality score, place of purchase, tasting notes, and a product link).
 - **Find in Bean Base** — look the coffee up and link its canonical details (see [Bean Base linking](#bean-base-canonical-bean-linking)). Once linked, this becomes an **info** (ⓘ) button; editing a linked bag never breaks the link, and a **Revert to Bean Base data** action restores the original canonical values if you change your mind.
 - **Bag finished / Archive** — a bag with no shots deletes outright; a bag with shots is **archived** instead, so shot history is never orphaned. Either way the bag leaves the active list while its shots are kept.
 
@@ -252,11 +252,27 @@ The info dialog lists the package name, **Grinder**, **Burrs**, **Last grind** (
 
 Double-tap the weight readout (or tap the Ratio quick-select widget) to open the ratio chooser. Picking a ratio (e.g., 1:2) **arms a ratio for the next brew**: the stop-at-weight target is calculated from the dose you actually weighed, and it keeps following the dose — weigh 17.5 g instead of 18 g and a 1:2 target moves from 36 g to 35 g automatically. (Previously the pick was converted to a fixed weight on the spot and stopped following the dose.) Picking a ratio never changes a recipe or a bean by itself — see [Yield: a fixed weight or a ratio](#yield-a-fixed-weight-or-a-ratio).
 
-### Grind Quick-Select
+### The Grind Picker
 
-Tap the Grind quick-select widget to open a value picker centred on your current grind, and tap a value to set it. The steps between values **match how you actually dial your grinder** — Decenza learns the increment from your own shot history for the selected grinder, so if you move in quarter-steps the picker offers 8.5, 8.75, 9, 9.25 rather than whole numbers. There's nothing to configure: the step is a property of the grinder, learned automatically (and it ignores a stray mistyped setting rather than being thrown off by it). Before you've logged enough shots to establish an increment — or with no grinder selected — it steps by 1.
+**Grind and RPM are set the same way everywhere in Decenza.** Wherever a grind appears — the Grind quick-select widget on the idle screen, Brew Settings, the bag editor, the recipe wizard, and the post-shot review — you tap the value and the same picker opens. There are no grind text boxes to type into any more; the picker holds both ways of entering a value.
 
-If your grinder also has an adjustable **motor RPM** (e.g. a Turin DF-series), the widget shows both halves of the dial-in together — the pill reads `8.75 · 900`, and the picker has a Grind section and an RPM section. Pick from either: a Grind value changes only the grind, an RPM value changes only the RPM. The RPM steps are learned from your history the same way the grind steps are. Fixed-RPM grinders show the grind alone.
+**Spin to choose.** The picker opens on picker wheels centred on the current value. The steps between values **match how you actually dial your grinder** — Decenza learns the increment from your own shot history for that grinder, so if you move in quarter-steps the wheel offers 8.5, 8.75, 9, 9.25 rather than whole numbers. There's nothing to configure: the step is a property of the grinder, learned automatically (and it ignores a stray mistyped setting rather than being thrown off by it). Before you've logged enough shots to establish an increment — or with no grinder selected — it steps by 1. Spinning is unlimited: you can travel from an espresso grind all the way to a filter grind in one go without closing the picker.
+
+**Or type it.** Tap the **keyboard button** in the picker's header to swap the wheels for text fields, and the button again to swap back. Typing is the faster route when the value you want is a long way from where you are, or when it sits *between* the steps — Decenza keeps exactly what you type. Nothing is rounded to the nearest step, and nothing is rejected: any value your grinder can actually be set to is a value you can enter, including a setting **finer than zero** on a grinder whose zero is a mark you calibrated yourself (a Niche Zero, for instance). When you switch back to the wheels they re-centre on what you typed, so you can fine-tune from there.
+
+If a grind has never been set — a brand-new bag or a new recipe — the picker simply **opens ready to type**, since there is nothing to spin around yet. Type the first value and the wheel fills in around it.
+
+**Clearing a value.** Empty a field in the keyboard view and press Done to clear that value. This is how you record "no RPM set" or remove a grind you no longer want stored.
+
+**Nothing is applied until you press Done.** Cancel discards. The dialog deliberately ignores taps outside it and the Escape key, so a stray tap can't throw away a half-made change.
+
+**RPM.** If your grinder has an adjustable **motor RPM** (e.g. a Turin DF-series or an Option-O), the picker shows both halves of the dial-in together — the pill reads `8.75 · 900`, and the picker has a Grind wheel and an RPM wheel side by side. The RPM steps are learned from your history the same way the grind steps are. Fixed-RPM grinders show the grind alone, and the RPM half never appears for them.
+
+When a grinder is RPM-capable but you have never set an RPM, the RPM wheel parks on a neutral middle value shown **dimmed** — that greyed-out number is a starting point to spin from, not a value that has been set. Press Done without touching it and no RPM is recorded. Spin it (or type one) and it becomes a real value, shown in the normal highlighted style.
+
+**Which grinder's steps?** The picker always uses the grinder that owns the value you're editing — the grinder recorded on *that shot* when you're editing shot history, the package selected for *that recipe* in the recipe wizard, the bag's own equipment in the bag editor. So reviewing a shot pulled on a different grinder offers that grinder's steps and notation, not your current one's.
+
+**On the web interface**, the grind and RPM fields on the shot, bean, and recipe pages offer the same suggested values as a dropdown on the field, while remaining ordinary text boxes you can type anything into. The web deliberately keeps text entry rather than copying the wheels, because it's used with a keyboard.
 
 ---
 
@@ -443,7 +459,7 @@ The wizard walks **drink-type-first** through a series of one-thing-per-screen w
 
    ![Recipe wizard Profile step: profiles grouped under "Used with this bean", "Recommended", and "All profiles" headers with reason tags](images/recipe-wizard-profile.png)
 
-4. **Equipment** — your grinder/basket packages as tiles (plus a **None** tile), with the current one highlighted; tap one to pick it and move on. Equipment comes **first** because the grind window's **RPM** field only appears for an RPM-capable grinder. *(The grind and RPM values themselves belong to the recipe and are set on the next window, not here.)*
+4. **Equipment** — your grinder/basket packages as tiles (plus a **None** tile), with the current one highlighted; tap one to pick it and move on. Your active package is preselected, and if you only have **one** package the wizard fills it in and skips this window entirely — there's nothing to choose. Equipment comes **first** because the grind window's **RPM** field only appears for an RPM-capable grinder. *(The grind and RPM values themselves belong to the recipe and are set on the next window, not here.)*
 
 5. **Dose, yield, temp & grind** — the recipe's own numbers, shown ready to edit: dose; the yield as a fixed weight **or** a ratio of the dose (whichever field you edited last is kept, and the other shows the calculated value dimmed); a temperature offset; and the grind (with RPM for RPM-capable grinders). A hint line tells you where the numbers came from (your last shot with this bean+profile, the profile's recommended values, or a tea's brewing instructions), and a grind hint shows the bag's latest dial plus a *direction only* ("start finer/coarser") when the chosen profile differs. **Reset to profile** reverts to the profile's own numbers. *(Tea has no grind; hot-water tea shows volume and temperature instead of a dose/yield.)*
 
@@ -491,7 +507,7 @@ Any recipe can carry a **milk block**, a **hot-water block**, both, or neither �
 
 ### Grind: the Recipe's Own
 
-Every recipe has **its own grind** (and RPM, when the grinder supports it). When you create a recipe, the grind field starts from the linked bag's current dial — or from your last shot with that bean and profile, when one exists — as an editable default; from then on the value belongs to the recipe. Adjusting the grind while a recipe is selected keeps the recipe up to date automatically, and the bag always remembers the last grind dialed with it, so a new recipe for the same bag starts from where you left off. There is no follow/pin choice to make.
+Every recipe has **its own grind** (and RPM, when the grinder supports it). When you create a recipe, the grind field starts from the linked bag's current dial — or from your last shot with that bean and profile, when one exists — as an editable default; from then on the value belongs to the recipe. Adjusting the grind while a recipe is selected keeps the recipe up to date automatically, and the bag always remembers the last grind dialed with it, so a new recipe for the same bag starts from where you left off. There is no follow/pin choice to make. (Clearing the grind while creating a recipe re-arms that default — the bag's dial fills back in the next time you pick a bag.)
 
 ### Bag Links and Automatic Relinking
 
