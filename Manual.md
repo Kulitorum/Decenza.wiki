@@ -1605,7 +1605,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 - **Battery Charging** — Smart Charging Mode: Off (always charge), On (55–65%), Night (90–95%) to extend battery lifespan
 - **Steam Heater** — Keep heater on when idle; Auto flush wand after N seconds; Two-tap to stop steaming
-- **Theme Mode** — Follow system theme; choose Dark and Light theme variants; **Background** — pick a custom background image (your own photo or the built-in stock catalog) applied across every page in both light and dark mode, with bars and cards going translucent so it shows through
+- **Theme Mode** — Follow system theme; choose Dark and Light theme variants; **Glass chrome** — make cards and bars translucent under any theme; **Background** — pick one of twenty built-in colours and patterns, or your own image, applied across every page. See [Backgrounds](#backgrounds) below
 - **Extraction View** — Shot Chart or Cup Fill visualization during espresso
 - **Temperature unit** — **Show temperatures in Fahrenheit (°F)** (default off = Celsius). Display only: temperatures are always stored in Celsius, but this changes how they're shown and entered everywhere — brew and temperature dialogs, the Shot Plan, live shot graphs, and shot history and comparison views all follow it.
 - **Water Level** — Show in ml; Water Refill Threshold (mm)
@@ -1720,6 +1720,48 @@ Go to **Settings → Themes**. The left panel lists all color roles; tap one to 
 - **Random Theme** — generate a harmonious color palette instantly
 
 For font sizes, CRT shaders, live preview, and additional theme options, use the web interface: enable the web server and visit `/theme`.
+
+### Glass Chrome
+
+**Settings → Machine → Theme Mode → Glass chrome** makes cards, bars and dialogs translucent so
+whatever is behind them shows through. It is an option rather than a theme, so it works with any
+theme — the defaults or one of your own — and it stays on when you switch themes or between light
+and dark. It is always on when a background image is set, since solid panels sitting on a photo
+look like slabs.
+
+### Backgrounds
+
+**Settings → Machine → Theme Mode → Background** opens a chooser with two sections.
+
+**Colours** are nineteen built-in backgrounds named after coffee and the things around it, from
+darkest to lightest: **French Roast**, **Cold Brew**, **Espresso**, **Green Bean**,
+**Ristretto**, **Cast Iron**, **Walnut** and **Barista**; the lighter darks **Machine Steel**
+and **Denim Apron**; and the milk-and-cup range **Brushed Steel**, **Cortado**, **Latte**,
+**Oat Milk**, **Crema**, **Cappuccino**, **Steam**, **Flat White** and **Porcelain**. They
+exist for anyone who wants something other than the stock dark blue but finds a full-screen
+photo too busy to work in front of.
+
+**Patterns** are a separate choice — **Grain**, **Dot Grid**, **Pinstripe**, **Twill**,
+**Weave** and **Linen** — and any of them can sit on any colour, so the two rows together give
+you every combination. Each pattern tile previews itself on the colour you have selected.
+
+Every colour is available whatever theme you are on, light or dark. Text, icons and card
+colours are worked out from the background you pick, so a pale background stays readable under
+a dark theme and vice versa. One consequence worth knowing: while a background colour is
+selected it decides the text colour, so a custom text colour set in the theme editor is not
+used. Your accent and graph colours still come from your theme.
+
+**Images** are your own uploads plus any stock screensaver images already downloaded to this
+device. Stock images appear here gradually as the background download progresses; if screensaver
+image caching is turned off, none will ever appear.
+
+A background image and a colour preset are one choice: picking either clears the other. Picking
+**None** returns to your theme's own background colour. Highlighting a tile previews it live;
+nothing is saved until you tap **Apply**.
+
+Because a preset overrides the background colour your theme sets, choosing a theme — or editing
+the background colour in the theme editor — clears the preset, so the newer choice is the one you
+see.
 
 ### Language and Accessibility
 
