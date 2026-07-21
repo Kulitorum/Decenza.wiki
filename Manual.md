@@ -1726,8 +1726,8 @@ For font sizes, CRT shaders, live preview, and additional theme options, use the
 **Settings → Machine → Theme Mode → Glass chrome** makes cards, bars and dialogs translucent so
 whatever is behind them shows through. It is an option rather than a theme, so it works with any
 theme — the defaults or one of your own — and it stays on when you switch themes or between light
-and dark. It is always on when a background image is set, since solid panels sitting on a photo
-look like slabs.
+and dark. It is always on when a background image or the last-shot chart is set, since solid
+panels sitting on a picture look like slabs.
 
 ### Backgrounds
 
@@ -1758,9 +1758,20 @@ exactly as your theme sets them.
 device. Stock images appear here gradually as the background download progresses; if screensaver
 image caching is turned off, none will ever appear.
 
-A background image and a colour preset are one choice: picking either clears the other. Picking
-**None** returns to your theme's own background colour. Highlighting a tile previews it live;
-nothing is saved until you tap **Apply**.
+**Last shot** turns the chart of your most recent espresso into the wallpaper. There are two
+entries: **Last Shot** draws the basic curves, and **Last Shot (Advanced)** adds the advanced
+ones (resistance, conductance, mix temperature). Which curves appear follows the same legend
+toggles as the Shot Review page — hide a curve there and it disappears from the wallpaper too.
+The picture updates by itself the moment a shot finishes. The entry you pick decides basic vs
+advanced; the Advanced toggle on the review page itself does not repaint the app. Patterns do
+not apply over the chart, and pages that draw a graph of their own (the live shot page, shot
+review, the profile editors and a few others) show a plain background instead, so you never see
+two charts on top of each other. With no shots in history the app simply shows your theme's
+background colour until you pull one.
+
+A background image, a colour preset and the last-shot chart are one choice: picking any of them
+clears the others. Picking **None** returns to your theme's own background colour. Highlighting
+a tile previews it live; nothing is saved until you tap **Apply**.
 
 Because a preset overrides the background colour your theme sets, choosing a theme — or editing
 the background colour in the theme editor — clears the preset, so the newer choice is the one you
