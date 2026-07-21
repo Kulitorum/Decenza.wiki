@@ -979,6 +979,8 @@ Access: **Settings → Layout**, or the web interface burger menu → **Layout E
 
 ![Layout settings page showing Status Bar widget list and live preview](images/settings-layout.png)
 
+> **Can't reach Settings?** If you've packed the bottom bar so full that the Settings button is pushed off the edge of the screen, **long-press the page title** (the "Idle" text in the top status bar) to open Settings directly. From there you can remove a widget or **Reset to Default** to get the bar back in order. The long-press works only on the idle screen, and an ordinary tap does nothing — so it won't fire by accident. With TalkBack or VoiceOver running, simply activating the page title opens Settings, since a long-press isn't available there.
+
 ### Editing Layouts
 
 Add a widget to a zone, then arrange it:
