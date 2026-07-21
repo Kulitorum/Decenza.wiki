@@ -1749,7 +1749,10 @@ Every colour is available whatever theme you are on, light or dark. Text, icons 
 colours are worked out from the background you pick, so a pale background stays readable under
 a dark theme and vice versa. One consequence worth knowing: while a background colour is
 selected it decides the text colour, so a custom text colour set in the theme editor is not
-used. Your accent and graph colours still come from your theme.
+used. Your accent and graph colours still come from your theme, but the ones that have to be read
+as text — the accent, and the warning, error and success colours — are deepened as far as they
+need to be to stay legible on a pale background, keeping their hue. On a dark one they are left
+exactly as your theme sets them.
 
 **Images** are your own uploads plus any stock screensaver images already downloaded to this
 device. Stock images appear here gradually as the background download progresses; if screensaver
