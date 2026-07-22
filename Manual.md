@@ -331,6 +331,7 @@ A pin icon appears next to the profile's title on the row, and a status strip po
 - Only profiles in the **Selected** list are eligible. If you hide, de-select, or delete the pinned profile, auto-load is cleared and a toast (`Auto-load profile is no longer available`) confirms.
 - Decenza only loads the auto-load profile when it differs from the currently active profile, so triggering it a second time when it's already active is a no-op.
 - Auto-load and the idle revert-minutes setting round-trip through settings backup and restore.
+- A profile and a recipe auto-load are mutually exclusive — see [Auto-Load Recipe](#auto-load-recipe) in the Recipes section. Pinning a recipe silently clears a pinned profile, and vice versa.
 
 ### Auto-Favorites
 
@@ -485,6 +486,24 @@ Once you've built up more recipe cards than fit on one screen, a **search and so
 - **Sort** — tap the sort button to order the cards by **Date used** (the default — most recently used first), **Date created**, **Coffee**, **Profile**, or **Name**. The arrow button next to it flips between ascending and descending. Your choice is remembered for next time.
 
 Both the search filter and the sort order apply to the archived recipes too (tap **Show archived** to reveal them). If a search matches nothing, the page says so rather than showing an empty grid.
+
+### Auto-Load Recipe
+
+Pin a single recipe as the one Decenza always **comes home to** — the same idea as [Auto-Load Profile](#auto-load-profile), but for a whole recipe (profile, bag, equipment, dose/yield/temp, grind, and steam) instead of just a profile.
+
+**To set the auto-load recipe:** on the Recipes page, tap the **pin icon** on a recipe's card — it sits just to the left of the **Edit** button. The pin tints to show it's the current auto-load target, and a compact **Auto-load** row appears on that card with a revert-minutes stepper. A toast confirms the change.
+
+**When auto-load fires:** the same three triggers as Auto-Load Profile — on app start, when the DE1 wakes from sleep, and after N idle minutes on the Idle screen. The revert-minutes timeout is shared between the two features, so adjusting it from either surface (a recipe card or the profile strip) updates the other.
+
+**Only one auto-load at a time:** a profile and a recipe auto-load are mutually exclusive. Pinning a recipe clears any previously pinned profile, and pinning a profile clears any previously pinned recipe — whichever you set most recently wins. The switch is silent (a toast names what changed); there's no confirmation step.
+
+**To disable:** tap the pin again on the card that's currently pinned.
+
+**Notes:**
+
+- Only non-archived recipes can be pinned. Archiving or deleting the pinned recipe clears auto-load immediately.
+- Decenza only re-activates the auto-load recipe when it differs from the currently active recipe.
+- Unlike Auto-Load Profile, the pinned recipe itself does not round-trip through settings backup — it's a device-specific reference, the same as the active recipe/bag. The shared revert-minutes timeout does round-trip.
 
 ### Looking Up Beans and Tea (search first, URL as backup)
 
