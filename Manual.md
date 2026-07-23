@@ -567,8 +567,8 @@ Two surfaces share one rendering engine: the **Recipe card** (on the Recipes pag
 
 You configure the widget per instance in the [Layout Editor](#10-layout-editor):
 
-- **Ordered items (chip editor)** — reorder and toggle which facts appear: dose/yield, profile, temperature, roaster, coffee, grind, roast date (roast date is off by default). A chip's presence shows the item; its position orders it.
-- **Sentence** — render a readable line, e.g. *"Brew 36.0 g of Espresso, using &lt;profile&gt; at 92 °C,"* with the rest trailing. When there's no profile, it reads as the recipe itself: *"Brew 40.0 g of Espresso at 92 °C from 18.0 g of &lt;Roaster&gt; &lt;Bean&gt;."*
+- **Ordered items (chip editor)** — reorder and toggle which facts appear: dose/yield, profile, temperature, roaster, coffee, grind, roast date, recipe (roast date and recipe are off by default). A chip's presence shows the item; its position orders it. The **Recipe** chip shows the active recipe's (drink) name, and shows nothing when no recipe is active.
+- **Sentence** — render a readable line, e.g. *"Brew 36.0 g of Espresso, using &lt;profile&gt; at 92 °C,"* with the rest trailing. If you swap the **Profile** chip out for **Recipe**, the recipe name takes the profile's place in that same slot: *"Brew 36.0 g of Espresso, using &lt;recipe&gt; at 92 °C."* (Show both chips and the profile keeps the slot while the recipe name trails.) When there's no profile and no active recipe, the line reads as the recipe itself from the beans: *"Brew 40.0 g of Espresso at 92 °C from 18.0 g of &lt;Roaster&gt; &lt;Bean&gt;."*
 - **Stacked details** — push the trailing details onto their own line below the sentence.
 - **Final yield only** — show just the effective target yield instead of the "profile-default → target" arrow.
 
