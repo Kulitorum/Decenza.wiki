@@ -262,7 +262,7 @@ Double-tap the weight readout (or tap the Ratio quick-select widget) to open the
 
 **Or type it.** Tap the **keyboard button** in the picker's header to swap the wheels for text fields, and the button again to swap back. Typing is the faster route when the value you want is a long way from where you are, or when it sits *between* the steps — Decenza keeps exactly what you type. Nothing is rounded to the nearest step, and nothing is rejected: any value your grinder can actually be set to is a value you can enter, including a setting **finer than zero** on a grinder whose zero is a mark you calibrated yourself (a Niche Zero, for instance). When you switch back to the wheels they re-centre on what you typed, so you can fine-tune from there.
 
-If a grind has never been set — a brand-new bag or a new recipe — the picker simply **opens ready to type**, since there is nothing to spin around yet. Type the first value and the wheel fills in around it.
+If a grind has never been set — a brand-new bag or a new recipe — the picker centres the wheel on your **typical setting for that grinder** (the middle of what you've dialled before) so you can spin straight from there over the full range, rather than being limited to just the handful of settings you've used. If you've never used that grinder at all, there's nothing to spin around yet, so the picker simply **opens ready to type** — type the first value and the wheel fills in around it.
 
 **Clearing a value.** Empty a field in the keyboard view and press Done to clear that value. This is how you record "no RPM set" or remove a grind you no longer want stored.
 
