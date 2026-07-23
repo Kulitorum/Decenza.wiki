@@ -416,7 +416,7 @@ A **recipe** is the whole drink saved as a single one-tap object. Where a *profi
 - **grind** — the recipe's own dial (and RPM, for RPM-capable grinders),
 - an optional **milk / steam** block,
 - an optional **hot-water** block (what turns a shot into an Americano or long black, or brews a hot-water tea),
-- a **drink type** (espresso, filter, americano, long black, latte/cappuccino, or tea).
+- a **drink type** (espresso, filter, americano, long black, latte/cappuccino, latte + water, or tea).
 
 Think of it as an *optionality ladder*: a profile alone always brews; beans and equipment are optional things you can track; a recipe is the top rung that says "this exact drink, made this exact way, from this exact bag." Nothing ever *requires* a recipe — you can still brew with just a profile — and a recipe can be as thin as you like (a bean-less, equipment-less recipe is valid). Every recipe needs a profile, with one exception: a **hot-water tea** recipe has no profile at all — the "brew" is you starting Hot Water.
 
@@ -450,7 +450,7 @@ Recipes are built and edited in one page, the **Recipe Wizard**. Open it from **
 
 The wizard walks **drink-type-first** through a series of one-thing-per-screen windows — **Drink type → Beans → Profile → Equipment → Dose, yield, temp & grind → Steam and/or Hot water (only for drinks that have them) → Summary** — and **auto-advances** as you tap (there is no Next button; picking a tile moves you straight on). Breadcrumb chips at the top let you jump back to the Drink/Beans/Profile steps. The **Summary is also the edit page**, and tapping a card on it reopens *exactly that window* — so **creating a recipe and editing one use the same screens.**
 
-1. **Drink type** — Espresso, Filter, Americano, Long black, Latte/Cappuccino, or Tea. This sets sensible defaults (which blocks are on, which profiles are offered) but never locks you in — the Summary always has **Add/Remove milk** and **Add/Remove hot water** buttons.
+1. **Drink type** — Espresso, Filter, Americano, Long black, Latte/Cappuccino, **Latte + Water**, or Tea. This sets sensible defaults (which blocks are on, which profiles are offered) but never locks you in — the Summary always has **Add/Remove milk** and **Add/Remove hot water** buttons. *Latte + Water* is a milk drink with an added shot of hot water (its tile shows both the steam and water icons); the water goes in **before** the espresso and is pre-set for you — there's no before/after choice to make.
 
    ![Recipe wizard Drink type step: a grid of drink-type tiles with icons, and breadcrumb chips across the top](images/recipe-wizard-drinktype.png)
 
@@ -527,6 +527,7 @@ Any recipe can carry a **milk block**, a **hot-water block**, both, or neither �
 
 - **Milk** stores a milk weight and a snapshot of the chosen steam-pitcher preset; cards show it as a weight (e.g. "200 g milk"). See [Steam](#7-steam).
 - **Hot water** makes an **Americano** (water *after* the shot, the default) or a **long black** (water *before*). The amount, temperature, and flow come from the selected **water vessel** — there's no separate per-recipe water amount. See [Hot Water and Flush](#8-hot-water-and-flush).
+- **Both together** make a **Latte + Water** — a milk drink with an added shot of hot water. Pick it straight from the Drink type step (or add milk and water to any recipe on the Summary). For this drink type the water is fixed to pour *before* the espresso, so there's no before/after choice.
 
 ### Grind: the Recipe's Own
 
