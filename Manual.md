@@ -797,9 +797,8 @@ Once steam is running the page switches to a live view:
 - **−5 s / +5 s** — nudge the running steam time up or down. See [Weight-Timed Steaming](#weight-timed-steaming) for how a manual nudge interacts with auto-capture.
 - **Steam Flow** — the flow slider stays live, so you can go flatter or foamier mid-pour. Low = flat, high = foamy.
 - **Preset pills** — switch pitcher preset without leaving the screen.
-- **Purge** — stops the steam and purges the wand, leaving you on the Steam page.
-- **Stop** — shown on headless machines (no GHC), where the tablet is the only control. It stops the steam, purges, and returns you to the idle screen. With **"Two-tap to stop steaming"** enabled it becomes two-stage: the first tap stops, and the button then reads **Purge** for the second.
-- **Chart toggle** (top right) — swaps the countdown for a live steam graph. Purge and Stop remain available in both views.
+- **Stop** — shown on headless machines (no GHC), where the tablet is the only control. It stops the steam, purges, and returns you to the idle screen. With **"Two-tap to stop steaming"** enabled it becomes two-stage: the first tap stops, and the button then reads **Purge** for the second. On a machine with a GHC there is no on-screen stop button — press Stop on the GHC, which stops the steam and automatically purges the wand.
+- **Chart toggle** (top right) — swaps the countdown for a live steam graph. The Stop button (on headless machines) remains available in both views.
 
 ### Steam Presets
 
