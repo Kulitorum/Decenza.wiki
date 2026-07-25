@@ -670,7 +670,7 @@ A **Stop** button appears on the active operation screen (shot, steam, hot water
 
 **Steam — stopping and purging**: One press of Stop both stops the steam and purges the wand. If you would rather confirm the purge as a separate step, enable **"Two-tap to stop steaming"** in **Settings → Machine** — the first tap stops the steam, the second purges the wand.
 
-**Remote control**: The web interface (**Settings → History & Data → Enable Server**, then open `http://<tablet-ip>:8888` → burger menu → **Remote Control**) lets you start and stop operations from any browser. **Decenza Pocket** extends this over the internet.
+**Remote control**: Mirror the tablet onto your computer and drive it with a mouse and keyboard — enable the web server, open `http://<tablet-ip>:8888` → burger menu → **Remote Control**, and follow the setup guide there ([details](#remote-control-screen-mirroring); the tablet needs a one-time debugging setup first). **Decenza Pocket** extends control over the internet.
 
 ### Extraction Views
 
@@ -1423,7 +1423,10 @@ The burger menu (☰, top-right) gives access to everything else:
 |-----------|---------|
 | Put to Sleep | Sleep the DE1 remotely |
 | Shot History | Return to shot list |
-| Remote Control | Control the DE1 from the browser |
+| Recipes | Browse and edit drink recipes |
+| Beans | Browse and edit bean bags |
+| Equipment | Grinders, baskets, and other gear |
+| Remote Control | Setup guide for mirroring the tablet screen to your computer — see [below](#remote-control-screen-mirroring) |
 | AI and Web Service Connections | Configure the AI provider, Visualizer credentials, MQTT, and — from **v2.0** — the [MCP server and Remote Access](#13-mcp-server-ai-agent-control) (access level, connector URL, token rotation) |
 | Download Database | Download raw SQLite shots database |
 | Upload Screensaver Media | Add images/videos for the screensaver |
@@ -1435,6 +1438,26 @@ The burger menu (☰, top-right) gives access to everything else:
 | Debugging Tools | View/download debug logs |
 | Community Widget Library | Browse, download, and share layout widgets |
 | Update App | Upload a new APK directly from the browser |
+
+### Remote Control (screen mirroring)
+
+The **Remote Control** menu item is a setup guide, not a control panel. It walks you through [scrcpy](https://github.com/Genymobile/scrcpy) — a free, open-source tool that mirrors the tablet's screen into a window on your computer, where you can drive Decenza with your mouse and keyboard. Everything the tablet can do, you can do from that window.
+
+The page fills in your tablet's IP address automatically and gives you copy-buttons for each command.
+
+**The tablet needs a one-time setup first.** Android refuses debugging connections over WiFi until you enable them and authorise your computer — without this, `adb connect` fails with *"connection refused"* / error 10061:
+
+1. **Developer options** — **Settings → About tablet**, tap **Build number** seven times.
+2. **Debugging** — **Settings → System → Developer options**, turn on **USB debugging** (and **Wireless debugging** on Android 11+).
+3. **Authorise the computer** — either:
+   - **With a cable:** plug the tablet in, unlock the screen, tick **Always allow from this computer** on the *"Allow USB debugging?"* prompt and tap **Allow**, then run `adb tcpip 5555` and unplug. Works on any Android version.
+   - **Wirelessly (Android 11+):** tap the words **Wireless debugging** (not the toggle) → **Pair device with pairing code**, then run `adb pair <ip>:<port>` with the port shown on the tablet and type the six-digit code.
+
+Then `adb connect <tablet-ip>:5555` and `scrcpy`.
+
+> **After a tablet reboot** `adb tcpip 5555` is forgotten — repeat the cable step. Wireless pairing survives a reboot, but the port changes, so check the **Wireless debugging** screen for the current one. Note that the pairing port and the connect port are two different numbers.
+
+Useful scrcpy options: `--stay-awake`, `--turn-screen-off` (saves the tablet's battery), `--max-size 1024` (smoother over WiFi), `--window-title "DE1"`.
 
 ### Security (HTTPS + TOTP)
 

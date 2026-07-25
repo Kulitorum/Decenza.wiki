@@ -253,7 +253,7 @@ A **Stop** button appears on screen during any active operation.
 
 **Steam stop & purge**: One button press stops steaming and purges the wand. To split that into two taps, enable **"Two-tap to stop steaming"** in Settings → Machine.
 
-**Remote control**: The web interface (enable in Settings → History & Data) includes a **Remote Control** page accessible from any browser. **Decenza Pocket** extends remote control over the internet.
+**Remote control**: The web interface includes a **Remote Control** page that walks you through mirroring the tablet's screen onto your computer, so you can drive Decenza with a mouse and keyboard. The tablet needs a one-time Android debugging setup first — the page explains it, and so does [the manual](Manual#remote-control-screen-mirroring). **Decenza Pocket** extends remote control over the internet.
 
 → [Manual: Headless Machines](Manual#headless-machines-no-ghc)
 
