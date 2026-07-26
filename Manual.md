@@ -401,7 +401,19 @@ Decenza ships with the same built-in profiles as the de1app (Classic, Adaptive, 
 
 ### Recommended Dose
 
-In the profile editor (top section), enable **"Recommended dose"** and enter a value. When this profile is selected, the dose is automatically set.
+In the profile editor (top section), enable **"Recommended dose"** and enter a value. When this profile is selected, the dose is set from it — **unless something more specific already has a say.**
+
+Three things can carry a dose, and they take precedence in this order:
+
+1. **The active recipe** — a recipe is a whole drink you chose deliberately, so its dose wins.
+2. **The active bean** — each bag remembers the dose you last dialed for it.
+3. **The profile's recommended dose** — used when neither of the above supplies one.
+
+So loading a profile while a recipe or a dosed bean is active **leaves your dose alone**. This is deliberate: the dose belongs to the coffee and the drink, not to the way the shot is pulled. Before this, a profile switch overwrote both — and because a dose edit writes through, it quietly rewrote what that bean or recipe *remembered*, not just the number on screen.
+
+A source holding no dose is skipped rather than counted as zero, so a grind-only recipe, or a bean you have never dialed, still lets the profile's recommendation through.
+
+To change the dose, edit it in **Brew Settings** — it writes back to whichever of the recipe or bean is active. Loading a different profile is not a way to change the dose.
 
 ---
 

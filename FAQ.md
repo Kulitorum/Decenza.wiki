@@ -117,7 +117,10 @@ Auto-Favorites automatically tracks your unique **bean + profile combinations** 
 If new versions of built-in profiles were released with an app update, **Update All** re-imports them. You can also long-press an individual profile to force-reimport just that one.
 
 ### Q: Can I set a recommended dose for a profile?
-Yes. In the profile editor (top section), enable **"Recommended dose"** and enter a value. When this profile is selected, the dose is automatically set.
+Yes. In the profile editor (top section), enable **"Recommended dose"** and enter a value. When this profile is selected, the dose is set from it — unless an active recipe or an active bean already carries one. The order is **recipe → bean → profile**, and a source with no dose is skipped rather than counting as zero. See *[Manual: Recommended Dose](Manual#recommended-dose)*.
+
+### Q: I loaded a profile with a recommended dose and my dose didn't change. Why?
+Because a recipe or a bean was active, and both outrank the profile — the dose belongs to the coffee and the drink, not to the way the shot is pulled. Change it in **Brew Settings**, which writes back to whichever of the two is active. (In older versions a profile switch *did* overwrite it, and because a dose edit writes through, it also rewrote what that bean or recipe remembered.)
 
 ---
 
