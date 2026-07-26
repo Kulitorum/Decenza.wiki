@@ -1645,7 +1645,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 ![Machine settings part 1: Battery Charging, Steam Heater, Theme Mode, Extraction View, Water Level](images/settings-machine-1.png)
 
-![Machine settings part 2: Shot Map, Shot Review Timer, Screen Zoom, Refill Kit, Pocket Integration, Simulation Mode](images/settings-machine-2.png)
+![Machine settings part 2: Shot Map, Shot Review Timer, Screen Zoom, Refill Kit, Pocket Integration, Simulation Mode (desktop only)](images/settings-machine-2.png)
 
 - **Battery Charging** — Smart Charging Mode: Off (always charge), On (55–65%), Night (90–95%) to extend battery lifespan
 - **Steam Heater** — Keep heater on when idle; Auto flush wand after N seconds; Two-tap to stop steaming
@@ -1657,7 +1657,7 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 - **Shot Review Timer** — Return to idle after N minutes of reviewing a shot
 - **Screen Zoom** — Configure zoom per screen
 - **Pocket Integration** — Allow Decenza Pocket app remote viewing/control
-- **Simulation Mode** — Use the app without a connected DE1
+- **Simulation Mode** — Use the app without a connected DE1. Desktop only (Windows, macOS, Linux): the simulator is not included in the Android and iOS releases, so this setting does not appear on a tablet or phone
 - **Maintenance** — Descaling Wizard and Transport Mode. See [Maintenance](#maintenance).
 
 ### Maintenance
