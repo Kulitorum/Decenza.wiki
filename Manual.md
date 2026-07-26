@@ -2014,7 +2014,7 @@ Decenza supports 13+ Bluetooth scales, including:
 - Eureka Precisa
 - Bookoo
 - Atom Heart Éclair
-- Difluid
+- Difluid Microbalance and Microbalance Ti
 - Hiroia
 - Solo Barista
 - Timemore
