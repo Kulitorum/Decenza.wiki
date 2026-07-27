@@ -774,6 +774,18 @@ At the top of both Shot Review and Shot Detail, **amber marks what was overridde
 - **Notes** — free-form tasting notes
 - **Measurements** — Dose, Out (yield), TDS%, EY% (auto-calculates from TDS + dose/yield). If you've paired a DiFluid refractometer (**R1** or **R2**), a **Read TDS** button measures and fills in TDS directly; it reads **"R1 Off"** / **"R2 Off"** when the device is asleep.
 
+  A reading usually takes a few seconds, but can take considerably longer if you've just loaded the sample. That's expected: a refractometer has to compensate for the sample's temperature, so the R2 keeps re-measuring and won't report a figure until the prism has settled. Let it finish — the value it lands on is the reliable one.
+
+### Auto Test (DiFluid R2)
+
+With **Auto Test** switched on, the R2 starts measuring by itself as soon as it detects a sample on the prism — you don't press anything on the device or in Decenza. The reading arrives in the shot review the same way a button-press reading does.
+
+Turn it on under **Settings → Connections**, on the row for your paired refractometer. The button reads **Auto Test: On** or **Auto Test: Off**, and you can change it whenever you like — Decenza remembers your choice and applies it to the refractometer the next time it connects, so the R2 doesn't need to be switched on and nearby at the time.
+
+Because Auto Test fires the instant the sample lands, it always catches the prism mid-temperature-change, so these readings take longer than a manual one on an already-warm prism — around 15–20 seconds. In exchange you can't take a reading too early by mistake.
+
+Auto Test is a setting stored on the refractometer itself, so it stays on until you turn it off, even if you use the R2 with something else. It's off by default.
+
 **Part 3 — Bean, equipment, and dial-in metadata:**
 
 ![Shot Review metadata: read-only Beans line with Change Beans, then Grind setting, Beverage type, Barista, Preset, and Shot date, with the read-only Equipment card and Change Equipment at the bottom (an RPM field sits next to Grind setting for adjustable-RPM grinders)](images/shot-review-metadata.png)
