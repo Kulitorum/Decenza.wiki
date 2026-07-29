@@ -108,9 +108,33 @@ Decenza supports a wide range of Bluetooth scales (see [Appendix C](#appendix-c-
 3. If the scale is not found, tap the red **"Scale not found"** indicator in the top bar
 4. Or go to **Settings → Connections → Scan Devices**
 
-From v1.2.1, Decenza automatically reconnects to a scale if it disconnects mid-session.
+From v1.2.1, Decenza automatically reconnects to a scale if it disconnects mid-session. Retries start
+quickly (5 s, then 30 s, then once a minute) and slow to once every 5 minutes if the scale stays away
+for about ten minutes — it is almost certainly switched off at that point, and the constant scanning
+costs battery. Anything that suggests you are back at the machine restarts the fast retries
+immediately: waking the DE1, dismissing the screensaver, switching back to the app, or tapping
+**Scan Devices**.
 
 > **Note**: If no scale is connected, Decenza uses a virtual "flow scale" derived from the DE1's flow sensor — useful for stop-at-volume but less accurate for stop-at-weight.
+
+### The Connection Logs
+
+Both panels on **Settings → Connections** — Machine, and Scales/Refractometer — carry a
+live log of what that device is doing. They are the first place to look when something
+will not connect.
+
+Each shows the **current session only**, and only the lines worth reading: lifecycle
+events, discovery outcomes, connects and disconnects, transport fallbacks, and
+problems. The frame-by-frame protocol detail is still recorded — it is in the log file
+you can share, just not on screen.
+
+- The scale panel covers **scales and refractometers** together, since both are paired
+  from that panel.
+- **Clear** empties the view you are looking at. It does not delete anything from the
+  log file, does not affect the other panel, and new lines keep arriving.
+- **Share Log** sends the **full system log**, not just the panel you are looking at.
+  That is deliberate: when a scale fails to connect, what was happening on the machine
+  and the network at that moment is usually part of the answer.
 
 ### Scale Status in the Top Bar
 
