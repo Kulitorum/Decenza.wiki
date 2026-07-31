@@ -1181,7 +1181,7 @@ From v1.4.1, non-video screensavers (including the flip clock) are also availabl
    - **OpenRouter** — Access multiple models via one API key
    - **Ollama** — Local/offline AI at no API cost
 
-   A shot analysis costs a few cents or less on the cloud providers, depending on which model you pick — the cheaper models within each provider cost a fraction of that. Settings → AI shows a running estimate.
+   A shot analysis costs somewhere between well under a cent and about six cents, depending entirely on which provider and model you pick — Gemini's default is the cheapest, Claude's the most expensive, with OpenAI in between. On Claude, follow-up questions within an hour of the first one cost much less, because the bulk of the prompt is served from cache. Settings → AI shows a running estimate for the model you have selected.
 
    (Earlier versions of this page singled Claude out as the recommended choice for shot analysis. That was based on testing from several model generations ago and no longer holds.)
 3. Enter your **API key** (obtained from the provider's developer console)
@@ -1192,7 +1192,7 @@ Some providers offer more than one model. When they do, a **Model** dropdown app
 
 | Provider | Default | Other options |
 |----------|---------|---------------|
-| **Anthropic (Claude)** | Sonnet 4.6 | **Sonnet 5** — the most capable |
+| **Anthropic (Claude)** | Sonnet 5 | **Sonnet 4.6** — the previous generation |
 | **OpenAI (ChatGPT)** | GPT-5.6 Terra | **GPT-5.6 Luna** — much cheaper, and did as well in testing<br>**GPT-5.4** and **GPT-5.4 mini** — the previous generation |
 | **Google Gemini** | 2.5 Flash — more available (fewer "high demand" errors) | **3.5 Flash** — the most capable |
 
