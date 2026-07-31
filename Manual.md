@@ -1174,12 +1174,16 @@ From v1.4.1, non-video screensavers (including the flip clock) are also availabl
 ![AI Settings showing provider selector, API key field, and estimated cost](images/settings-ai.png)
 
 1. Go to **Settings → AI**
-2. Choose a provider:
-   - **Anthropic (Claude)** — Recommended; strong espresso reasoning (~$0.01/shot)
-   - **OpenAI (ChatGPT)** — Widely used alternative
-   - **Google Gemini** — Budget option
+2. Choose a provider. **Claude, OpenAI and Gemini all give good dial-in advice** — pick whichever you already have an API key for:
+   - **Anthropic (Claude)**
+   - **OpenAI (ChatGPT)**
+   - **Google Gemini** — usually the cheapest of the three
    - **OpenRouter** — Access multiple models via one API key
    - **Ollama** — Local/offline AI at no API cost
+
+   A shot analysis costs a few cents or less on the cloud providers, depending on which model you pick — the cheaper models within each provider cost a fraction of that. Settings → AI shows a running estimate.
+
+   (Earlier versions of this page singled Claude out as the recommended choice for shot analysis. That was based on testing from several model generations ago and no longer holds.)
 3. Enter your **API key** (obtained from the provider's developer console)
 4. Tap **"Test Connection"** to verify
 5. Tap **"Continue Chat"** to open the AI conversation panel
