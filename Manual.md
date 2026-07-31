@@ -1184,13 +1184,17 @@ From v1.4.1, non-video screensavers (including the flip clock) are also availabl
 4. Tap **"Test Connection"** to verify
 5. Tap **"Continue Chat"** to open the AI conversation panel
 
-Some providers offer more than one model. When they do, a **Model** dropdown appears under the provider with a short hint, and the provider card's subtitle updates to the selected model. The **first option in each list is the recommended default**; the second is a more capable (or, for Gemini, more capacious) opt-in:
+Some providers offer more than one model. When they do, a **Model** dropdown appears under the provider with a short hint, and the provider card's subtitle updates to the selected model. The **first option in each list is the recommended default**:
 
-| Provider | Default | Opt-in alternative |
-|----------|---------|--------------------|
+| Provider | Default | Other options |
+|----------|---------|---------------|
 | **Anthropic (Claude)** | Sonnet 4.6 | **Sonnet 5** — the most capable |
-| **OpenAI (ChatGPT)** | GPT-5.4 mini — cheaper, faster | **GPT-5.4** — more capable |
+| **OpenAI (ChatGPT)** | GPT-5.6 Terra | **GPT-5.6 Luna** — much cheaper, and did as well in testing<br>**GPT-5.4** and **GPT-5.4 mini** — the previous generation |
 | **Google Gemini** | 2.5 Flash — more available (fewer "high demand" errors) | **3.5 Flash** — the most capable |
+
+On OpenAI, GPT-5.6 Terra is both cheaper and newer than GPT-5.4, so there is little reason to pick the older pair; they stay on the list because they are a known quantity. In side-by-side testing the two 5.6 models flagged a failed shot in the recent history that both 5.4 models missed.
+
+If you have never picked a model you get the default, and it moves when the recommendation changes. **If you have explicitly chosen one, your choice is kept** — a new default never overrides it.
 
 **OpenRouter** takes a free-text model ID and **Ollama** takes an endpoint + model name. The chosen model also syncs with the [web settings page](#14-web-server-remote-access) and is readable/writable by AI agents via the [MCP server](#13-mcp-server-ai-agent-control) (`aiModel`, `aiModelDisplay`, `aiAvailableModels`).
 
