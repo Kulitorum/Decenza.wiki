@@ -14,7 +14,7 @@ Download the latest release for your platform from the [GitHub Releases page](ht
 2. **Fully close the DE1 app (de1app)** if it was running — only one app can hold the Bluetooth connection at a time. *(This is the #1 cause of "no device found.")*
 3. Open Decenza. It scans automatically; the top status bar shows the machine and scale once connected.
 
-Trouble connecting? See [Troubleshooting](Manual#21-troubleshooting).
+Trouble connecting? See [Troubleshooting](Manual#22-troubleshooting).
 
 ## 3. Wake the machine
 
@@ -60,9 +60,9 @@ The post-shot review appears automatically:
 
 ## 6. Where to go next
 
-- **[Recipes](Manual#5-recipes)** — editing, cloning, tea, Americanos, and the whole-drink model in depth.
-- **[Profiles](Manual#4-profiles)** — the editors that control *how* a shot pulls (D-Flow, Pressure, Flow, Advanced).
-- **[Shot History](Manual#9-shot-history)** — search, compare, and Visualizer upload.
-- **[Layout Editor](Manual#10-layout-editor)** — rearrange the idle screen, or restore the classic Profiles-led layout.
+- **[Recipes](Manual#4-recipes)** — editing, cloning, tea, Americanos, and the whole-drink model in depth.
+- **[Profiles](Manual#6-profiles)** — the editors that control *how* a shot pulls (D-Flow, Pressure, Flow, Advanced).
+- **[Shot History](Manual#10-shot-history)** — search, compare, and Visualizer upload.
+- **[Layout Editor](Manual#11-layout-editor)** — rearrange the idle screen, or restore the classic Profiles-led layout.
 
 Welcome to Decenza. ☕

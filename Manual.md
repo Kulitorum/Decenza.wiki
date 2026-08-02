@@ -9,28 +9,29 @@
 1. [Getting Started](#1-getting-started)
 2. [Connecting Your Machine and Scale](#2-connecting-your-machine-and-scale)
 3. [The Idle Screen](#3-the-idle-screen)
-4. [Profiles](#4-profiles)
-5. [Recipes](#5-recipes)
-6. [Espresso](#6-espresso)
-7. [Steam](#7-steam)
-8. [Hot Water and Flush](#8-hot-water-and-flush)
-9. [Shot History](#9-shot-history)
-10. [Layout Editor](#10-layout-editor)
-11. [Screensavers](#11-screensavers)
-12. [AI Assistant](#12-ai-assistant)
-13. [MCP Server (AI Agent Control)](#13-mcp-server-ai-agent-control)
-14. [Web Server (Remote Access)](#14-web-server-remote-access)
-15. [Automation (MQTT, Auto-Wake, Decenza Pocket)](#15-automation)
-16. [Home Screen Widget](#16-home-screen-widget)
-17. [Data Management](#17-data-management)
-18. [Settings Reference](#18-settings-reference)
-19. [Themes and Language](#19-themes-and-language)
-20. [Accessibility](#20-accessibility)
-21. [Troubleshooting](#21-troubleshooting)
+4. [Recipes](#4-recipes)
+5. [Beans, Equipment and Grind](#5-beans-equipment-and-grind)
+6. [Profiles](#6-profiles)
+7. [Espresso](#7-espresso)
+8. [Steam](#8-steam)
+9. [Hot Water and Flush](#9-hot-water-and-flush)
+10. [Shot History](#10-shot-history)
+11. [Layout Editor](#11-layout-editor)
+12. [Screensavers](#12-screensavers)
+13. [AI Assistant](#13-ai-assistant)
+14. [MCP Server (AI Agent Control)](#14-mcp-server-ai-agent-control)
+15. [Web Server (Remote Access)](#15-web-server-remote-access)
+16. [Automation](#16-automation)
+17. [Home Screen Widget](#17-home-screen-widget)
+18. [Data Management](#18-data-management)
+19. [Settings Reference](#19-settings-reference)
+20. [Themes and Language](#20-themes-and-language)
+21. [Accessibility](#21-accessibility)
+22. [Troubleshooting](#22-troubleshooting)
 - [Appendix A: Keyboard Shortcuts](#appendix-a-keyboard-shortcuts)
 - [Appendix B: Glossary](#appendix-b-glossary)
 - [Appendix C: Supported Scales](#appendix-c-supported-scales)
-- [Appendix D: File Locations](#appendix-d-file-locations-advanced)
+- [Appendix D: File Locations (Advanced)](#appendix-d-file-locations-advanced)
 
 ---
 
@@ -38,37 +39,9 @@
 
 ### Installation
 
-Decenza is available for multiple platforms. Follow the guide for your device.
+Download from [GitHub Releases](https://github.com/Kulitorum/Decenza/releases) (Android, macOS, Windows, Linux — free) or the [App Store](https://apps.apple.com/us/app/decenza/id6757874586) (iOS, $10, to offset Apple Developer fees).
 
-#### Android (Tablets & Phones)
-
-1. Download the APK from the [GitHub Releases page](https://github.com/Kulitorum/Decenza/releases)
-2. On your device, enable "Install unknown apps" for your browser in Android Settings → Apps → (your browser) → Install unknown apps
-3. Open the APK file to install
-4. Grant the following permissions when prompted:
-   - **Bluetooth** — to connect to the DE1 machine and scale
-   - **Location** — required on Android for Bluetooth scanning (OS restriction)
-   - **Files** — for importing profiles and managing backups
-5. Exclude Decenza from battery optimization: Android Settings → Battery → Battery Optimization → Decenza → "Don't optimize"
-
-> **If the APK won't install**: If Android reports the package as invalid or refuses to update, it may be treating the new version as a "downgrade" from a previous install. Uninstall the old version first, then install fresh from the latest APK.
-
-#### iOS
-
-1. Open the App Store and search for **"Decenza"**
-2. Tap **Get** and authenticate with Face ID or Apple ID (**$10** — iOS is the only paid platform, to offset Apple Developer fees)
-3. Grant Bluetooth permissions when prompted
-4. Tap **Open** to launch
-
-> iOS releases are usually a few days behind other platforms due to Apple's review process.
-
-#### macOS / Windows / Linux
-
-1. Download the installer from [GitHub Releases](https://github.com/Kulitorum/Decenza/releases)
-2. **macOS**: Open the `.dmg` file and drag Decenza to Applications
-3. **Windows**: Run the `.exe` installer
-4. **Linux**: Use the AppImage (make executable: `chmod +x Decenza*.AppImage`, then run)
-5. Launch Decenza from your applications menu
+**[[Installation]] has the per-platform steps** — Android permissions and battery optimization, macOS Gatekeeper, Windows SmartScreen, and the Linux `setcap` step Bluetooth needs.
 
 ### First Launch
 
@@ -76,7 +49,7 @@ On first launch, Decenza opens to the idle screen and starts scanning for your D
 
 ### Automatic Updates
 
-Decenza checks GitHub Releases for new versions and shows a prompt when an update is available. You can also update via the web interface (see [Web Server](#14-web-server-remote-access)). iOS updates go through the App Store and typically arrive 2–3 days after other platforms.
+Decenza checks GitHub Releases for new versions and shows a prompt when an update is available. You can also update via the web interface (see [Web Server](#15-web-server-remote-access)). iOS updates go through the App Store and typically arrive 2–3 days after other platforms.
 
 To opt into **beta releases**, go to **Settings → About** and enable **"Include beta versions"**. Beta builds contain the latest features and fixes but may have rough edges — they are intended for users who want to stay on the cutting edge and are comfortable with the occasional issue. For a stable daily driver, leave this off and stick to full releases.
 
@@ -108,33 +81,23 @@ Decenza supports a wide range of Bluetooth scales (see [Appendix C](#appendix-c-
 3. If the scale is not found, tap the red **"Scale not found"** indicator in the top bar
 4. Or go to **Settings → Connections → Scan Devices**
 
-From v1.2.1, Decenza automatically reconnects to a scale if it disconnects mid-session. Retries start
-quickly (5 s, then 30 s, then once a minute) and slow to once every 5 minutes if the scale stays away
-for about ten minutes — it is almost certainly switched off at that point, and the constant scanning
-costs battery. Anything that suggests you are back at the machine restarts the fast retries
-immediately: waking the DE1, dismissing the screensaver, switching back to the app, or tapping
-**Scan Devices**.
+Decenza reconnects automatically if the scale drops mid-session. Retries start fast (5 s, 30 s, then
+once a minute) and slow to every 5 minutes after about ten minutes away, to save battery. Waking the
+DE1, dismissing the screensaver, switching back to the app, or tapping **Scan Devices** restarts the
+fast retries.
 
 > **Note**: If no scale is connected, Decenza uses a virtual "flow scale" derived from the DE1's flow sensor — useful for stop-at-volume but less accurate for stop-at-weight.
 
 ### The Connection Logs
 
-Both panels on **Settings → Connections** — Machine, and Scales/Refractometer — carry a
-live log of what that device is doing. They are the first place to look when something
-will not connect.
+Both panels on **Settings → Connections** carry a live log of what that device is doing — the first
+place to look when something won't connect. Each shows the **current session only**, and only the
+lines worth reading: lifecycle events, discovery outcomes, connects and disconnects, transport
+fallbacks, and problems. Frame-by-frame protocol detail is still recorded in the shareable log file.
 
-Each shows the **current session only**, and only the lines worth reading: lifecycle
-events, discovery outcomes, connects and disconnects, transport fallbacks, and
-problems. The frame-by-frame protocol detail is still recorded — it is in the log file
-you can share, just not on screen.
-
-- The scale panel covers **scales and refractometers** together, since both are paired
-  from that panel.
-- **Clear** empties the view you are looking at. It does not delete anything from the
-  log file, does not affect the other panel, and new lines keep arriving.
-- **Share Log** sends the **full system log**, not just the panel you are looking at.
-  That is deliberate: when a scale fails to connect, what was happening on the machine
-  and the network at that moment is usually part of the answer.
+**Clear** empties the on-screen view only. **Share Log** sends the **full system log**, not just the
+panel you're looking at — when a scale fails to connect, what the machine and network were doing at
+that moment is usually part of the answer.
 
 ### Scale Status in the Top Bar
 
@@ -144,24 +107,20 @@ you can share, just not on screen.
 | "Scale not found" (red) | Tap to re-scan |
 | "Simulated scale" | No physical scale; using flow data |
 
-### Troubleshooting Connection Issues
-
-| Symptom | Solution |
-|---------|----------|
-| App says "no device found" | Close the de1app completely (it holds the BLE connection) |
-| Scale shows as "Simulated" | Close the de1app; then tap "Scale not found" to scan |
-| Connects then immediately disconnects | Disable battery optimization for Decenza; move tablet closer to machine |
-| Repeated reconnect loops | Power-cycle the DE1 |
+> **Won't connect?** Almost always the de1app still running in the background — close it completely.
+> The full checklist is in the **[[FAQ#connecting-to-the-de1-and-scales|FAQ]]**.
 
 ---
 
 ## 3. The Idle Screen
 
-The idle screen is your home base in Decenza.
+The idle screen is your home base in Decenza. It leads with **Recipes** — the center row is **Recipes · Beans · Steam · Hot water**, with the Shot Plan summary beneath it and Profiles and Flush on the bottom bar.
 
-> **New in 2.0:** a fresh install leads with **Recipes** (see [§5 Recipes](#5-recipes)) — the center row is **Recipes · Beans · Steam · Hot water**, with Profiles and Flush in the bottom bar. The screenshots and tap tables below show the classic **Profiles-led** arrangement; both work the same way, and you can switch or rearrange either in the [Layout Editor](#10-layout-editor). New here? Start with the **[Quick Start](Quick-Start)**.
+![Recipes-first idle screen: center row of Recipes, Beans, Steam, and Hot water buttons, a Shot Plan summary below, and the Profiles button on the bottom bar](images/recipes-idle-default.png)
 
-![Idle screen](images/idle-screen.png)
+**Tap Recipes, tap a recipe, brew.** That is the whole normal loop, because a recipe carries the profile, the beans, the grinder, and your dose, yield and temperature together — see [§4 Recipes](#4-recipes). Everything else on this screen exists for the times you want to step outside that: switch beans mid-bag, pull a one-off on a different profile, or steam and dispense on their own.
+
+> New here? Start with the **[Quick Start](Quick-Start)**. Prefer the classic Profiles-led arrangement, or want the buttons somewhere else? Rearrange any of it in the [Layout Editor](#11-layout-editor).
 
 ### Tap Interactions
 
@@ -177,27 +136,214 @@ Decenza uses a consistent tap vocabulary throughout the app. Learning these gest
 
 | Element | Single tap | Double-tap / Long-press |
 |---------|-----------|------------------------|
-| Profiles button | Show favorited profile pills | Open full profile list |
+| Recipes button | Show recent recipe pills | Open the full Recipes page |
+| A recipe pill | Activate that whole drink | — |
 | Steam / Beans / Hot Water | Show preset pills | Open full settings for that function |
+| Profiles button (bottom bar) | Show favorited profile pills | Open full profile list |
 | A profile or preset pill | Load it onto the machine | Preview its graph |
+| Shot Plan line | Open Brew Settings | — |
 | Temperature readout | — | Set a per-shot temperature override |
 | Weight readout | Tare the scale | Open brew-by-ratio dialog |
 
-> **Note:** Flush is accessible from the **bottom bar** (not a main tile), along with History, Favorites, and Settings.
+> **Note:** the **bottom bar** carries Sleep, Flush, History, Equipment, Profiles and Settings — none of them are main tiles.
 
-### Profile Pills
+### Recipe Pills
 
-When you tap Profiles, a row of **pill buttons** appears showing your favorited profiles. Tap a pill to upload that profile to the DE1. **Long-press** a pill to see a graph preview popup.
+Tapping **Recipes** slides out **pill buttons** for your most-recently-used recipes, each with a drink-type icon. Tap one to **activate** that whole drink. A page is however many pills **fit the space available** — two rows for the center buttons — and when you have more than that, **prev/next arrows** appear beside them to page through the rest in most-recently-used order. A recipe whose bag is finished shows dimmed but still works.
 
-![Idle screen with profile pills](images/idle-screen-pills.png)
+![Recipes selected on the idle screen, showing recipe pills — the active one highlighted — each led by a drink-type icon and named for its bean and profile, with a next-page arrow at the right](images/recipe-pills.png)
 
-Tapping **Beans** shows your bean bags as pills for quick switching between coffees — five at a time, and if you have more, **prev/next arrows** beside the row page through the rest in most-recently-used order (the arrows appear only when there's another page). The bottom info line shows the active profile, last shot settings, and dose/yield for the selected bean:
+**Double-tap or long-press Recipes** — or tap it when you have no recipes yet — to open the full **Recipes page**.
 
-![Idle screen with bean bag pills showing three coffee bags](images/idle-beans-pills.png)
+### The Other Pill Rows
 
-Tapping **Hot Water** or **Steam** shows similar pill rows for those presets:
+The same single-tap-for-pills pattern works for everything else on the screen.
 
-![Idle screen with Hot Water preset pills](images/idle-hot-water-pills.png)
+**Beans** shows your bean bags for quick switching between coffees, paged the same way, with prev/next arrows once there are more than fit. The bottom info line shows the active profile, last shot settings, and dose/yield for the selected bean. Switching beans while a recipe is active deactivates the recipe, since the drink is no longer the one you saved.
+
+![Beans selected on the idle screen: bag pills filling two rows with the active bag highlighted and a next-page arrow at the right, and the Shot Plan line beneath](images/idle-beans-pills.png)
+
+**Profiles** (bottom bar) shows your favorited profiles. Tap a pill to upload that profile to the DE1; **long-press** for a graph preview. A row anchored to the bottom bar fills the empty space above it, so it fits more pills at once than the center rows do. This is the one-off path — pulling a shot on a profile without saving the whole drink.
+
+![Profiles tapped from the bottom bar, sliding out favorited profile pills above it with the active profile highlighted](images/idle-screen-pills.png)
+
+**Hot Water** and **Steam** show their vessel and pitcher presets the same way, for dispensing or steaming on their own rather than as part of a drink.
+
+![Hot Water selected on the idle screen, showing vessel preset pills — Cup and Mug — with the active one highlighted](images/idle-hot-water-pills.png)
+
+### Status Bar (Top)
+
+- **Temperature** — group head temperature; double-tap to set a per-shot override
+- **Weight readout** — current scale weight; single-tap to tare, double-tap to open brew-by-ratio dialog
+- **Connection indicator** — machine online/offline
+- **Water level** — tank level (where supported)
+
+### Brew-by-Ratio Dialog
+
+Double-tap the weight readout (or tap the Ratio quick-select widget) to open the ratio chooser. Picking a ratio (e.g., 1:2) **arms a ratio for the next brew**: the stop-at-weight target is calculated from the dose you actually weighed and keeps following it — weigh 17.5 g instead of 18 g and a 1:2 target moves from 36 g to 35 g automatically. Picking a ratio never changes a recipe or a bean by itself — see [Yield: a fixed weight or a ratio](#yield-a-fixed-weight-or-a-ratio).
+
+## 4. Recipes
+
+**Recipes are how Decenza is meant to be used.** A recipe is the whole drink saved as a single one-tap object: tap it and the machine is set up completely — right profile, right beans, right grind, right dose and yield — with nothing left to remember. Where a *profile* only describes how the shot is pulled and a *bag* only describes what coffee you have, a recipe ties them together with everything else the machine needs into one named beverage:
+
+- the **profile** (how the shot is pulled),
+- a **specific bag** from your inventory (not just "a bean" — the exact bag, so two bags of the same coffee at different ages stay distinct),
+- the **equipment package** (grinder + basket),
+- **dose, yield, and brew temperature**,
+- **grind** — the recipe's own dial (and RPM, for RPM-capable grinders),
+- an optional **milk / steam** block,
+- an optional **hot-water** block (what turns a shot into an Americano or long black, or brews a hot-water tea),
+- a **drink type** (espresso, filter, americano, long black, latte/cappuccino, latte + water, or tea).
+
+The app stays flexible underneath: nothing ever *requires* a recipe, you can still brew from a bare profile, and a recipe can be as thin as you like (bean-less and equipment-less is valid). But the recipe path is the one that pays off — it is where dial-in, drink type, milk and hot water all come back automatically instead of being re-entered each morning. Every recipe needs a profile, with one exception: a **hot-water tea** recipe has none at all, since the "brew" is you starting Hot Water.
+
+> **Not to be confused with the Recipe *Editor*.** The profile Recipe Editor (the simplified D-Flow 3-phase profile editor) is a *profile* tool — see [Profiles](#6-profiles). This chapter is about whole-drink Recipes.
+
+**Where recipes live:** the **Recipes** button leads the idle screen — tap for a pill row of recent recipes, double-tap for the full Recipes page (see [§3](#recipe-pills)). Recipes are also reachable from the [web interface](#15-web-server-remote-access) and to [AI agents](#14-mcp-server-ai-agent-control).
+
+**Upgrading from an earlier version?** You get a one-time **"Try the recipes-first layout?"** dialog. **Upgrade layout** is non-destructive: it puts Recipes front and center, moves Profiles to the bottom bar (unchanged in behaviour) and drops the Auto-Favorites button (still available in the [Layout Editor](#11-layout-editor)), keeping every other customization. **Keep my layout** dismisses it for good. With shot history but no recipes yet, the same dialog offers to build a **starter recipe from your last shot**.
+
+### Activating a Recipe
+
+Tapping a recipe — from an idle pill, the Recipes page, the web interface, or an AI agent — loads the **entire drink** in one step. Activation sets, in order: the **profile → the linked bag** (its beans and roast date apply; a recipe with no beans clears the bag selection) **→ equipment package → the recipe's own grind → dose → yield and temperature → the milk block → the hot-water block**. For a milk drink it also starts warming the steam heater in the background. The active recipe is marked with an **Active** badge on its card and a highlighted pill.
+
+- **Milk recipes hold the steam heater warm** while active (it takes several minutes to heat), so it's ready when you are. Switching to a milk-less recipe or deactivating releases the hold.
+- **Editing while active writes through**: changing dose, grind, milk, or the hot-water vessel updates the active recipe in place. **Yield and temperature are the exception** — dialing them in Brew Settings adjusts the *next brew only*, exactly as with a plain profile; to save the shown value into the recipe, tap the **Update Recipe** button (see [Brew Settings](#brew-settings-dialog)). Re-activating the recipe restores its saved values.
+- The same line applies to **beans**: a bag remembers your grind, RPM, and dose automatically — things you physically dialed — but its **yield changes only when you press Update Bag**.
+- Changing the **profile, bag, or equipment** deactivates the recipe (re-selecting the same one does not).
+
+### Creating a Recipe
+
+Recipes are built and edited in one page, the **Recipe Wizard**. Open it from **Add Recipe** on the Recipes page, from **Clone** on a card, or from the **Recipe** button on a shot (see below).
+
+The wizard walks **drink-type-first** through a series of one-thing-per-screen windows — **Drink type → Beans → Profile → Equipment → Dose, yield, temp & grind → Steam and/or Hot water (only for drinks that have them) → Summary** — and **auto-advances** as you tap (there is no Next button; picking a tile moves you straight on). Breadcrumb chips at the top let you jump back to the Drink/Beans/Profile steps. The **Summary is also the edit page**, and tapping a card on it reopens *exactly that window* — so **creating a recipe and editing one use the same screens.**
+
+1. **Drink type** — Espresso, Filter, Americano, Long black, Latte/Cappuccino, **Latte + Water**, or Tea. This sets sensible defaults (which blocks are on, which profiles are offered) but never locks you in — the Summary always has **Add/Remove milk** and **Add/Remove hot water** buttons. *Latte + Water* is a milk drink with an added shot of hot water (its tile shows both the steam and water icons); the water goes in **before** the espresso and is pre-set for you — there's no before/after choice to make.
+
+   ![Recipe wizard Drink type step: a grid of drink-type tiles with icons, and breadcrumb chips across the top](images/recipe-wizard-drinktype.png)
+
+2. **Beans** — a tile grid, one tile per open bag (photo, roaster, coffee, roast date + age). Two open bags of the same coffee appear as **separate tiles**, so picking one links *exactly that bag*. Ghost tiles at the end offer **Add a new coffee…** (or **Add a new tea…**) and **No bean**.
+
+   ![Recipe wizard Beans step: a grid of bag tiles with photos, roaster, and roast age, plus "Add a new coffee…" and "No bean" tiles at the end](images/recipe-wizard-beans.png)
+
+3. **Profile** — filtered to profiles that suit the drink type and grouped under **Used with this bean → Recommended → All profiles**, with a short reason on the recommended ones.
+
+   ![Recipe wizard Profile step: profiles grouped under "Used with this bean", "Recommended", and "All profiles" headers with reason tags](images/recipe-wizard-profile.png)
+
+4. **Equipment** — your grinder/basket packages as tiles (plus **None**), the active one preselected. With only one package the wizard fills it in and skips this window. Equipment comes before the numbers because the grind window's **RPM** field only appears for an RPM-capable grinder. *(The grind and RPM values themselves belong to the recipe and are set next, not here.)*
+
+5. **Dose, yield, temp & grind** — the recipe's own numbers, ready to edit: dose; the yield as a fixed weight **or** a ratio of the dose (whichever you edited last is kept, the other shown dimmed); a temperature offset; and the grind. A hint line says where the numbers came from — your last shot with this bean+profile, the profile's recommendations, or a tea's brewing instructions — and the grind hint shows the bag's latest dial plus a *direction only* ("start finer/coarser") when the chosen profile differs. **Reset to profile** reverts. *(Tea has no grind; hot-water tea shows volume and temperature instead.)*
+
+6. **Steam / Hot water** — shown only for drinks carrying that block. Your pitcher presets and water vessels appear as tiles; tap one to pick it and move on. Two tiles above the vessels set whether the water pours **after** the espresso (Americano) or **before** it (long black) — prefilled from the drink type, and switching it is the only thing that separates those two drinks. A drink with **both** milk and water always pours the water first, so it offers no order choice.
+
+7. **Summary** — the edit page. A live **Recipe card** (see [the widget section](#the-shot-plan--recipe-card-widget) below) sits above component cards for **Equipment**, **Dose, yield, temp & grind**, **Bean**, **Profile** (with an **(i)** info button and the **AI knowledge-base** button), and **Steam** / **Hot water** when present — each opening its own window when tapped. **Add/Remove milk**, **Add/Remove hot water**, and **Save** are here too.
+
+   The **name** field is filled in as you build, from the bean, drink type, and profile — *"Yirgacheffe Latte · Cremina"*. Including the profile keeps recipes for one bean made several ways easy to tell apart and to find. On a collision Decenza appends the distinguishing number (ratio, yield, or dose) rather than a bare "2". Type your own name at any point and the app stops suggesting.
+
+   **Each active recipe needs its own name.** A name another non-archived recipe already uses disables **Save** until you change it — duplicates are impossible to tell apart in the cards, pills, and Shot Plan. Capitalisation and surrounding spaces are ignored.
+
+   ![Recipe wizard Summary: a WYSIWYG recipe card above tappable component cards, with Add/Remove milk and Add/Remove hot water buttons and a Save action](images/recipe-wizard-summary.png)
+
+With no recipes yet, the Recipes page instead shows two starter tiles — **Start from a good shot** (opens Shot History) and **Build from scratch** (opens the wizard).
+
+### Finding and Organizing Recipes
+
+Once you've built up more recipe cards than fit on one screen, a **search and sort bar** appears above the grid:
+
+- **Search** — filters on a recipe's **name**, **coffee** (roaster or coffee name), and **profile**. Several words can each match a **different field**: "Yirg Df" keeps recipes whose coffee is a *Yirgacheffe* **and** whose profile is *D-Flow*, the same idea as Shot History search. Punctuation is ignored, so "df" finds *D-Flow*. Tap **✕** to clear; searching always starts empty when you open the page.
+- **Sort** — tap the sort button to order the cards by **Date used** (the default — most recently used first), **Date created**, **Coffee**, **Profile**, or **Name**. The arrow button next to it flips between ascending and descending. Your choice is remembered for next time.
+
+Both the search filter and the sort order apply to the archived recipes too (tap **Show archived** to reveal them). If a search matches nothing, the page says so rather than showing an empty grid.
+
+### Auto-Load: Coming Home to One Drink
+
+Pin one recipe as the one Decenza always **comes home to**. Useful when you have a daily default but occasionally stray to something experimental — auto-load brings the default back without you walking through the picker.
+
+**To set it**, tap the **pin icon** on a recipe's card (just left of **Edit**). The pin tints, a compact **Auto-load** row appears on that card with a revert-minutes stepper, and a toast confirms. Tap the pin again to disable.
+
+**It fires on three triggers:**
+
+- **App start** — so the first thing you see is always what you pinned, never whatever was active when you last closed the app.
+- **When the DE1 wakes from sleep** — if the machine slept on a one-off, your default is restored.
+- **After N idle minutes on the Idle screen** — for when you walked away mid-experiment. Touch, navigation, and machine activity all reset the timer, which only runs on the Idle screen between operations. Range 0–60; **0 ("Never") disables this trigger only**, leaving the other two.
+
+**You can pin a profile instead of a recipe** — on the profile list, tap **⋮** on its row → **Set Auto-Load**. It behaves identically but restores only the profile, not the beans, equipment, grind and dial-in that come with a recipe. The two are **mutually exclusive**: whichever you pinned most recently wins, and the switch is silent apart from a toast. The revert-minutes timeout is shared, so changing it on either surface changes both.
+
+**Notes:**
+
+- Only non-archived recipes, and only profiles in the **Selected** list, are eligible. If the pinned item is archived, hidden or deleted, auto-load clears itself and a toast confirms.
+- Auto-load only fires when the target differs from what's already active.
+- A pinned **profile** and the shared timeout round-trip through settings backup. A pinned **recipe** does not — like the active recipe and bag, it's a device-specific reference.
+
+### Coffee vs. Tea Recipes
+
+Tea recipes use **tea bags** (bags created with **Add Tea**). They never store a grind, their equipment package can be grinder-less (basket only), and the Profile step includes a **"Just hot water — no profile"** row that produces a profile-less hot-water tea — the brew is simply starting Hot Water. Details prefill from the tea bag's brewing data (steeping temperature and leaf dose).
+
+### Milk and Hot Water (Americano, Long Black)
+
+Any recipe can carry a **milk block**, a **hot-water block**, both, or neither — use the Add/Remove buttons on the Summary.
+
+- **Milk** stores a milk weight and a snapshot of the chosen steam-pitcher preset; cards show it as a weight (e.g. "200 g milk"). See [Steam](#8-steam).
+- **Hot water** makes an **Americano** (water *after* the shot, the default) or a **long black** (water *before*). The amount, temperature, and flow come from the selected **water vessel** — there's no separate per-recipe water amount. See [Hot Water and Flush](#9-hot-water-and-flush).
+- **Both together** make a **Latte + Water** — a milk drink with an added shot of hot water. Pick it straight from the Drink type step (or add milk and water to any recipe on the Summary). For this drink type the water is fixed to pour *before* the espresso, so there's no before/after choice.
+
+### Grind: the Recipe's Own
+
+Every recipe has **its own grind** (and RPM, when the grinder supports it). When you create a recipe, the grind field starts from the linked bag's current dial — or from your last shot with that bean and profile, when one exists — as an editable default; from then on the value belongs to the recipe. Adjusting the grind while a recipe is selected keeps the recipe up to date automatically, and the bag always remembers the last grind dialed with it, so a new recipe for the same bag starts from where you left off. There is no follow/pin choice to make. (Clearing the grind while creating a recipe re-arms that default — the bag's dial fills back in the next time you pick a bag.)
+
+### Bag Links and Automatic Relinking
+
+Because a recipe links a **specific bag**, Decenza keeps the link healthy for you — silently, with no dialogs:
+
+- **When you finish a bag**, its recipes roll onto the newest open bag of the same coffee.
+- **When you restock**, matching recipes wake up and re-home to the new bag.
+- A guard protects deliberate two-bag comparisons (it won't collapse two recipes onto one bag).
+- Every automatic move shows a brief **toast** ("recipe(s) moved to &lt;bag&gt;").
+
+A recipe whose bag is no longer in inventory is **stale**: it still lists and activates fully (with its own grind), but its card reads **"Bag finished — tap to choose beans"** and its idle pill dims. Tap the stale affordance to open a bag picker scoped to just that recipe (a tea recipe only sees tea bags) and re-point the link.
+
+![A stale recipe card showing "Bag finished — tap to choose beans" in a warning color](images/recipe-card-stale.png)
+
+### Editing, Cloning, and Archiving
+
+The Recipes page shows your recipes as cards.
+
+![The Recipes page: a grid of recipe cards, one with an Active badge, each with edit / clone / archive actions and a "Show archived" toggle](images/recipes-page.png)
+
+- **Edit** (pencil) — reopens the wizard on the Summary.
+- **Clone** — opens the wizard as **"Copy of &lt;name&gt;"** with the name ready to rename — handy for building a family of variants.
+- **Delete vs. Archive** — a recipe with **no shots** shows a trash icon and deletes outright; a recipe with **any shots** shows **Archive** instead, so its history provenance is never broken. A **Show archived (N)** toggle reveals archived cards, each with a **Restore** button. (Archiving an active recipe deactivates it first.)
+
+### Promote a Good Shot to a Recipe
+
+When a shot comes out great, turn it into a reusable recipe. A **Recipe** button appears next to **Load** on Shot History rows, in the Shot Detail header, and on Auto-Favorites rows. It opens the wizard on the Summary, prefilled from that shot — profile, the shot's own bag, dose/yield/temperature, grind, and any milk/hot-water snapshots — so a good shot round-trips into a one-tap drink.
+
+The button is hidden on shots that were **already made with a recipe** — those don't need creating, they need [editing](#editing-cloning-and-archiving). Tap the recipe's name on the row to find its other shots.
+
+![A Shot History row showing the new "Recipe" button next to the Load button](images/shot-recipe-button.png)
+
+### The Shot Plan / Recipe Card Widget
+
+The **Recipe card** (on the Recipes page and the wizard's Summary) and the **Shot Plan** widget (the *"Brew 36.0 → 40.0 g…"* line on the idle screen) share one renderer. Shot Plan summarizes the drink you're about to brew, swaps to a steam plan in steam context, and **opens Brew Settings when tapped**.
+
+Configure it per instance in the [Layout Editor](#11-layout-editor):
+
+- **Ordered items (chip editor)** — which facts appear and in what order: dose/yield, profile, temperature, roaster, coffee, grind, roast date, recipe (the last two off by default). The **Recipe** chip shows the active recipe's name, and nothing when no recipe is active.
+- **Sentence** — render a readable line: *"Brew 36.0 g of Espresso, using &lt;profile&gt; at 92 °C,"* with the rest trailing. Swap the **Profile** chip for **Recipe** and the recipe name takes that slot instead. With no profile and no recipe, the line reads from the beans: *"Brew 40.0 g of Espresso at 92 °C from 18.0 g of &lt;Roaster&gt; &lt;Bean&gt;."*
+- **Stacked details** — push the trailing details onto their own line.
+- **Final yield only** — show the effective target instead of the "profile-default → target" arrow.
+
+A **deliberate override** tints only that item amber — the temperature, or the yield's *"36.0 → 40.0 g"* arrow — matching Brew Settings, and clearing the same way. A cleaning/descale profile replaces the plan with a **"no coffee in the portafilter!"** warning.
+
+### Recipes on the Web and via AI
+
+Recipes are available from the [web interface](#15-web-server-remote-access) (list, create, edit, activate) and to AI agents through the [MCP server](#14-mcp-server-ai-agent-control) (`recipe_list`, `recipe_get`, `recipe_create`, `recipe_create_from_shot`, `recipe_clone`, `recipe_update`, `recipe_archive`, and `recipe_activate` — which loads the whole drink exactly like tapping a pill).
+
+---
+
+## 5. Beans, Equipment and Grind
+
+A recipe points at a **bag** of coffee and an **equipment package**, and carries its own **grind**. This chapter covers those three — what they hold, how Decenza fills them in for you, and the picker that sets every grind in the app.
 
 ### Bean Bags
 
@@ -210,46 +356,43 @@ There is no separate "save preset" step: the **active bag *is* your bean state**
 Each bag card shows a product **thumbnail** (pulled automatically from the roaster's page when available, or a beans-icon placeholder), the roaster and coffee, roast date, shot count, and freeze state, and offers:
 
 - **Edit** (pencil) — opens the **Change Beans** editor to change identity, roast level, grind/RPM (via the [grind picker](#the-grind-picker)), dose, notes, equipment, and the full **Bean details** section (origin, region, farm, producer, variety, elevation, process, harvest, quality score, place of purchase, tasting notes, and a product link).
-- **Find in Bean Base** — look the coffee up and link its canonical details (see [Bean Base linking](#bean-base-canonical-bean-linking)). Once linked, this becomes an **info** (ⓘ) button; editing a linked bag never breaks the link, and a **Revert to Bean Base data** action restores the original canonical values if you change your mind.
+- **Find in Bean Base** — look the coffee up and pull in its canonical details (see [below](#filling-in-a-coffees-details)). Once linked, this becomes an **info** (ⓘ) button.
 - **Bag finished / Archive** — a bag with no shots deletes outright; a bag with shots is **archived** instead, so shot history is never orphaned. Either way the bag leaves the active list while its shots are kept.
-
-**Filling in details automatically.** In the Change Beans editor you don't have to type everything. **Search the coffee or tea by name** to pull its details from the community Bean Base, or — when it isn't found — paste the product page's URL and tap **Get info from page** to extract them (a two-stage extraction that falls back to your AI provider for script-rendered shop pages, and can grab the product photo). This is covered in full under [Looking Up Beans and Tea](#looking-up-beans-and-tea-search-first-url-as-backup).
 
 ![The Change Beans editor: a "Search Loffee Labs Bean Base" field at the top, editable Roaster/Coffee/Roasted/Roast level fields, an expandable Bean details section, and a Frozen bag toggle with frozen/defrosted dates](images/change-beans-editor.png)
 
-**Freezing**: set a **frozen date** when editing a bag you're freezing. A frozen bag's card reads **Frozen** and shows a **Thaw** button — tap it and pick the date you took beans back out (the picker defaults to today, the usual answer). After thawing, the card shows the thaw date and its age, e.g. **"Thawed 12 Jun (3d)"**. Both dates ride onto every shot as permanent thermal history.
+**Freeze, thaw, and storage.** Set a **frozen date** when editing a bag you're freezing; its card then reads **Frozen** and offers **Thaw**. Tap **Thaw** and pick the date you took beans back out, and the card shows **"Thawed 12 Jun (3d)"**. Once beans are actually out, a **Mark Opened** button appears — the date the current portion started being used, shown as **"Opened 8 Jul (3d)"**. Both pickers default to today.
 
-The thaw date tracks the **current portion**, not the bag — so if you freeze in portions and pull one out at a time, the bag stays **Frozen** and **Thaw** stays available: tap it again each time you pull a new portion, and it overwrites the thaw date with that day's. Earlier portions aren't lost — every shot keeps the dates that were true when it was pulled.
+Both dates track the **current portion**, not the bag, so freezing in portions works: the bag stays **Frozen**, and you tap **Thaw** again for each new portion. Earlier shots keep the dates that were true when they were pulled.
 
-**Out-of-freezer storage**: the Change Beans editor has an **Out of freezer** dropdown — *Counter*, *Airtight container*, *Vacuum-sealed*, or *Fridge* — recording how the beans are kept when they're **not** in the freezer. It's always available, whatever the Frozen toggle says, because it's as much a *plan* as a description: set it on a bag you're freezing and it records where the beans go once you thaw them. Freezing never clears it.
+The **Out of freezer** dropdown — *Counter*, *Airtight container*, *Vacuum-sealed*, or *Fridge* — records how the beans are kept when they're not frozen. It's always available, since it's as much a plan as a description.
 
-**Mark Opened**: once beans are actually out of the freezer — a never-frozen bag, or a frozen bag whose current portion you've thawed — the card shows a **Mark Opened** button, the counterpart of **Thaw**. Tap it and pick the date the current portion started being used; the picker defaults to today. The card then reads **"Opened 8 Jul (3d)"**. Before you've pulled the first portion, a frozen bag shows only **Thaw** — nothing is out yet to have been opened.
-
-If you freeze in portions and pull them out one at a time, a thawed bag keeps **both** buttons, and they record different things: **Thaw** for the *next* portion coming out (the bag stays frozen — thawing one portion doesn't empty the freezer), **Mark Opened** for the current portion leaving its airtight container. Both are things you'll do repeatedly, which is why each picker defaults to today rather than to whatever you entered last time.
-
-Recording when a bag was opened, and how it's stored, lets the AI advisor reason about freshness properly — and it works both ways: a *recently* opened or thawed bag is often still gassy/under-rested (it may choke the puck and want a slightly coarser grind for the first few days), not simply "fresher." Storage type and opened date ride onto every shot alongside the freeze dates.
+All of this rides onto every shot, and lets the AI advisor reason about freshness in both directions: a *recently* thawed or opened bag is often still gassy and under-rested — it may choke the puck and want a slightly coarser grind for a few days — not simply "fresher."
 
 **Change Beans from a brew**: the Brew Settings dialog has a **Change Beans** button to switch the active bag or add a new one on the spot.
 
-### Bean Base (Canonical Bean Linking)
+### Filling In a Coffee's Details
 
-A bag can be **linked** to a canonical coffee entry in the community **Bean Base** (Loffee Labs / Visualizer). Linking enriches your shot history, Visualizer uploads, and the AI advisor with the coffee's roaster, origin, region, process, variety, and tasting notes — without you typing them. Search is keyless; you don't need an API key.
+You shouldn't have to type origin, process and tasting notes by hand. Two paths, and the second is the backup for when the first comes up empty:
 
-You can link from two places:
-
-- **A bag card** — tap **Find in Bean Base**, search by name, and pick the match.
-- **A shot's review page** — when the shot's bean isn't linked yet, a **Link to Bean Base** link appears just under the bean name. Tapping it opens a search **already filled in with that shot's coffee**, so the match is usually one tap away. On an **older shot** this is a lightweight link — it enriches *only that shot's* bean snapshot: **no new bag is added to your inventory** and your active bag is left untouched. On your **most recent** shot the same link runs the full **Change Beans** flow instead, where linking the just-pulled bag is the intended "wrong bag" fix. Either way the "sticky" active-bean link only follows for your most recent shot, so editing an older shot never disturbs your current bean setup. (The **Change Beans** button is always there too, for actually switching or adding a bag.)
+**1. Search by name.** In the bag editor, search the coffee or tea against the community **Bean Base** (Loffee Labs / Visualizer) and pick the match — roaster, origin, region, process, variety and tasting notes fill in. Near-duplicate entries are common, so results read as **"Roast name (Roaster)"**. No API key needed. For tea, the search also pulls **brewing numbers** (steeping temperature, leaf-per-100 ml, steep time) that seed the recipe.
 
 ![Post-shot review with the Bean Base search bar open, showing results as "Roast name (Roaster)" rows with a Bean Base chip](images/beanbase-search-review.png)
 
-Because near-duplicate entries are common, results are shown as **"Roast name (Roaster)"** so you can tell them apart. A few things to know:
+**2. Paste the product URL.** If the coffee isn't in the database — new roaster, small producer, a tea vendor — paste the product page's URL and tap **Get info from page**. Decenza reads the page text, and for script-rendered shop pages falls back to your configured AI provider to fetch it (*"Page is script-rendered — asking the AI to fetch it…"*), photo included. Only empty fields are filled. *(Needs an AI provider — see [§13](#13-ai-assistant).)*
 
-- **The link is a badge, not a lock.** Linked bags stay fully editable — nothing greys out. Type over any field, or **Unlink**, whenever you like; editing never breaks the link, and **Revert to Bean Base data** restores the original canonical values.
-- **Snapshots, not references.** Every shot stores the full bean details at link time, so your history never changes if the community entry is later edited or removed.
+![Bag editor with a product URL entered and the "Get info from page" button, showing the second-stage "Page is script-rendered — asking the AI to fetch it…" status](images/bag-url-extract.png)
+
+Either path writes into the **bag**, so the details carry into every recipe, every shot, and your Visualizer uploads.
+
+**A Bean Base match also *links* the bag** to that canonical entry, which is what enriches your history and gives the AI advisor something to reason about. Two things worth knowing:
+
+- **The link is a badge, not a lock.** Linked bags stay fully editable — nothing greys out. Type over any field, **Unlink**, or **Revert to Bean Base data** to restore the canonical values. Editing never breaks the link.
+- **Snapshots, not references.** Each shot stores the bean details as they were at link time, so your history never changes if the community entry is later edited or removed.
 
 ![A linked bean's Bean Base details: product photo, Origin, Process, Roast level, and a "View at roaster" link](images/beanbase-linked.png)
 
-When a search comes up empty, fall back to the URL path described under [Looking Up Beans and Tea](#looking-up-beans-and-tea-search-first-url-as-backup).
+You can also link **from a shot's review page**, where an unlinked shot shows a **Link to Bean Base** link pre-filled with that shot's coffee. On an older shot this enriches *only that shot* — no new bag, active bag untouched. On your most recent shot it runs the full Change Beans flow, which is the intended "wrong bag" fix.
 
 ### Equipment Packages
 
@@ -265,46 +408,35 @@ The active package is attached to each shot. You can switch packages from the eq
 
 The info dialog lists the package name, **Grinder**, **Burrs**, **Last grind** (with RPM for adjustable grinders), **Basket**, **Basket details**, and **Puck prep** (summarized, e.g. "WDT · Shaker"); empty rows are hidden.
 
-**Each package in your inventory needs its own name.** Naming a package is optional — leave it blank and Decenza shows the grinder instead — but if you do type a name that another package is already using, **Save** is disabled and a short "That name is already in use" note appears under the field until you change it. Two packages sharing a name are impossible to tell apart when switching. The check ignores capitalisation and surrounding spaces, so "Espresso Setup" and "espresso setup " count as the same name. **Removed packages don't count**, so removing one frees its name, and re-saving a package under its own name always works. The rule applies wherever a package is created or renamed, including from the web interface or by an AI assistant. Note this is separate from the older rule that stops you creating two packages with identical *gear* — that one compares the grinder, basket and puck prep rather than the name.
-
-### Status Bar (Top)
-
-- **Temperature** — group head temperature; double-tap to set a per-shot override
-- **Weight readout** — current scale weight; single-tap to tare, double-tap to open brew-by-ratio dialog
-- **Connection indicator** — machine online/offline
-- **Water level** — tank level (where supported)
-
-### Brew-by-Ratio Dialog
-
-Double-tap the weight readout (or tap the Ratio quick-select widget) to open the ratio chooser. Picking a ratio (e.g., 1:2) **arms a ratio for the next brew**: the stop-at-weight target is calculated from the dose you actually weighed, and it keeps following the dose — weigh 17.5 g instead of 18 g and a 1:2 target moves from 36 g to 35 g automatically. (Previously the pick was converted to a fixed weight on the spot and stopped following the dose.) Picking a ratio never changes a recipe or a bean by itself — see [Yield: a fixed weight or a ratio](#yield-a-fixed-weight-or-a-ratio).
+**Each package needs its own name.** Naming is optional — leave it blank and Decenza shows the grinder instead — but a name another *active* package already uses disables **Save** until you change it, since two identically-named packages are impossible to tell apart when switching. Capitalisation and surrounding spaces are ignored. A separate rule also stops you creating two packages with identical *gear* (same grinder, basket and puck prep).
 
 ### The Grind Picker
 
-**Grind and RPM are set the same way everywhere in Decenza.** Wherever a grind appears — the Grind quick-select widget on the idle screen, Brew Settings, the bag editor, the recipe wizard, and the post-shot review — you tap the value and the same picker opens. There are no grind text boxes to type into any more; the picker holds both ways of entering a value.
+**Grind and RPM are set the same way everywhere in Decenza.** Wherever a grind appears — the Grind quick-select widget, Brew Settings, the bag editor, the recipe wizard, the post-shot review — you tap the value and the same picker opens.
 
-**Spin to choose.** The picker opens on picker wheels centred on the current value. The steps between values **match how you actually dial your grinder** — Decenza learns the increment from your own shot history for that grinder, so if you move in quarter-steps the wheel offers 8.5, 8.75, 9, 9.25 rather than whole numbers. There's nothing to configure: the step is a property of the grinder, learned automatically (and it ignores a stray mistyped setting rather than being thrown off by it). Before you've logged enough shots to establish an increment — or with no grinder selected — it steps by 1. Spinning is unlimited: you can travel from an espresso grind all the way to a filter grind in one go without closing the picker.
+**Spin to choose.** The wheel opens centred on the current value, and its steps **match how you actually dial your grinder**: Decenza learns the increment from your shot history, so quarter-step users get 8.5, 8.75, 9, 9.25 rather than whole numbers. Nothing to configure. With no history yet (or no grinder selected) it steps by 1. Spinning is unlimited — espresso to filter in one go.
 
-**Or type it.** Tap the **keyboard button** in the picker's header to swap the wheels for text fields, and the button again to swap back. Typing is the faster route when the value you want is a long way from where you are, or when it sits *between* the steps — Decenza keeps exactly what you type. Nothing is rounded to the nearest step, and nothing is rejected: any value your grinder can actually be set to is a value you can enter, including a setting **finer than zero** on a grinder whose zero is a mark you calibrated yourself (a Niche Zero, for instance). When you switch back to the wheels they re-centre on what you typed, so you can fine-tune from there.
+![The Grind Setting picker: a wheel of quarter-step values — 8.5, 8.75, 9, 9.25, 9.5 — centred on the current setting, with a keyboard button in the header and Cancel / Done at the bottom](images/grind-picker.png)
 
-If a grind has never been set — a brand-new bag or a new recipe — the picker centres the wheel on your **typical setting for that grinder** (the middle of what you've dialled before) so you can spin straight from there over the full range, rather than being limited to just the handful of settings you've used. If you've never used that grinder at all, there's nothing to spin around yet, so the picker simply **opens ready to type** — type the first value and the wheel fills in around it.
+**Or type it.** The **keyboard button** in the header swaps the wheels for text fields and back. Decenza keeps exactly what you type — nothing is rounded to a step and nothing is rejected, including a setting **finer than zero** on a grinder whose zero you calibrated yourself (a Niche Zero, say). Emptying a field and pressing Done **clears** that value, which is how you record "no RPM set".
 
-**Clearing a value.** Empty a field in the keyboard view and press Done to clear that value. This is how you record "no RPM set" or remove a grind you no longer want stored.
+For a grind that has never been set, the wheel centres on your **typical setting for that grinder** so you can spin over the full range. Never used that grinder at all? The picker **opens ready to type**, and the wheel fills in around your first value.
 
-**Nothing is applied until you press Done.** Cancel discards. The dialog deliberately ignores taps outside it and the Escape key, so a stray tap can't throw away a half-made change.
+**RPM.** Adjustable-RPM grinders (Turin DF-series, Option-O) show both halves together — the pill reads `8.75 · 900` and the picker has Grind and RPM wheels side by side, both step-learned. When you've never set an RPM the wheel parks **dimmed** on a neutral value: that's a starting point, not a setting. Press Done without touching it and no RPM is recorded. Fixed-RPM grinders never show the RPM half.
 
-**RPM.** If your grinder has an adjustable **motor RPM** (e.g. a Turin DF-series or an Option-O), the picker shows both halves of the dial-in together — the pill reads `8.75 · 900`, and the picker has a Grind wheel and an RPM wheel side by side. The RPM steps are learned from your history the same way the grind steps are. Fixed-RPM grinders show the grind alone, and the RPM half never appears for them.
+**Nothing applies until you press Done**; Cancel discards. The dialog ignores outside taps and Escape, so a stray tap can't throw away a half-made change.
 
-When a grinder is RPM-capable but you have never set an RPM, the RPM wheel parks on a neutral middle value shown **dimmed** — that greyed-out number is a starting point to spin from, not a value that has been set. Press Done without touching it and no RPM is recorded. Spin it (or type one) and it becomes a real value, shown in the normal highlighted style.
+The picker always uses **the grinder that owns the value you're editing** — the one recorded on *that shot*, or selected for *that recipe*. Reviewing a shot pulled on another grinder offers that grinder's steps.
 
-**Which grinder's steps?** The picker always uses the grinder that owns the value you're editing — the grinder recorded on *that shot* when you're editing shot history, the package selected for *that recipe* in the recipe wizard, the bag's own equipment in the bag editor. So reviewing a shot pulled on a different grinder offers that grinder's steps and notation, not your current one's.
-
-**On the web interface**, the grind and RPM fields on the shot, bean, and recipe pages offer the same suggested values as a dropdown on the field, while remaining ordinary text boxes you can type anything into. The web deliberately keeps text entry rather than copying the wheels, because it's used with a keyboard.
+**On the web interface** the same suggested values appear as a dropdown on ordinary text fields — it's used with a keyboard, so it keeps text entry rather than copying the wheels.
 
 ---
 
-## 4. Profiles
+## 6. Profiles
 
-Profiles control how the DE1 pulls espresso shots.
+A profile controls **how** the DE1 pulls a shot — pressure, flow, and temperature over time. It's the engine inside a [recipe](#4-recipes), and most of the time you pick one once, when building the recipe, and never think about it again.
+
+This chapter is for the times you do: choosing between profile types, editing one, importing more, or pulling a one-off on a profile without saving a whole drink.
 
 ### Profile Types
 
@@ -330,32 +462,9 @@ Profiles you use regularly should be added to **favorites**. Favorites appear as
 
 ### Auto-Load Profile
 
-Pin a single profile as the one Decenza always **comes home to**. Useful if you keep one profile as your daily default but occasionally swap to an experimental one for a single shot — auto-load brings the default back without you walking through the profile picker.
+You can pin a profile as the one Decenza always comes home to: tap **⋮** on its row in the profile list → **Set Auto-Load**. A pin appears on the row and a status strip gives you the revert-minutes input and a clear (**×**) button.
 
-**To set the auto-load profile:**
-
-1. Open the profile selector (double-tap the Profiles button, or pick **Profiles** from the menu).
-2. Find your default profile in the Selected list. Tap the **⋮ (overflow)** button on its row.
-3. Choose **Set Auto-Load**.
-
-A pin icon appears next to the profile's title on the row, and a status strip pops in above the view filter showing the pinned profile name, a revert-minutes input, and a clear (×) button. The toast `Auto-load set to <name>` confirms.
-
-**When auto-load fires:**
-
-- **On app start.** Decenza loads the pinned profile once during startup, so the first profile you see after opening the app is always the one you pinned — never whatever was active when you last closed it.
-- **When the DE1 wakes from sleep.** If the machine went to sleep on a one-off profile, the auto-load profile is restored automatically the next time the DE1 comes out of sleep.
-- **After N idle minutes on the Idle screen.** If you've walked away from the machine and left it on a non-default profile, Decenza reverts to your pinned profile after the configured timeout. Touch input, navigating to another screen, and any machine activity all reset the timer; the count only runs while the Idle screen is showing and the machine is between operations.
-
-**Adjusting the idle timeout:** use the minutes spinner in the strip. Range is 0..60. Setting it to **0** ("Never") disables the inactivity trigger only — the startup and wake-from-sleep triggers still fire.
-
-**To disable auto-load** entirely, tap the **×** button on the strip, or open the overflow menu on the pinned row and choose **Disable Auto-Load**.
-
-**Notes:**
-
-- Only profiles in the **Selected** list are eligible. If you hide, de-select, or delete the pinned profile, auto-load is cleared and a toast (`Auto-load profile is no longer available`) confirms.
-- Decenza only loads the auto-load profile when it differs from the currently active profile, so triggering it a second time when it's already active is a no-op.
-- Auto-load and the idle revert-minutes setting round-trip through settings backup and restore.
-- A profile and a recipe auto-load are mutually exclusive — see [Auto-Load Recipe](#auto-load-recipe) in the Recipes section. Pinning a recipe silently clears a pinned profile, and vice versa.
+It works exactly like pinning a recipe, and the two are mutually exclusive — full detail under [Auto-Load](#auto-load-coming-home-to-one-drink) in the Recipes chapter.
 
 ### Auto-Favorites
 
@@ -402,6 +511,8 @@ To change a profile's name without making a copy, open the profile selector (dou
 
 Rename works for every editable profile type (D-Flow, A-Flow, Pressure, Flow, and Advanced). **Built-in profiles are read-only** and don't offer Rename — use **Copy** / **Save As** to create an editable copy instead. ("Save As" always *copies* the profile; Rename keeps the single profile and just relabels it.)
 
+### The Profile Editors
+
 The **D-Flow Editor** is a simplified 3-phase visual editor (Filling → Infusing → Pouring) with per-phase temperature, pressure, and transition controls:
 
 ![D-Flow Editor showing 3-phase graph with Filling, Infusing, Pouring and parameter panel](images/profile-dflow-editor.png)
@@ -427,199 +538,19 @@ Decenza ships with the same built-in profiles as the de1app (Classic, Adaptive, 
 
 In the profile editor (top section), enable **"Recommended dose"** and enter a value. When this profile is selected, the dose is set from it — **unless something more specific already has a say.**
 
-Three things can carry a dose, and they take precedence in this order:
+Three things can carry a dose, in this order of precedence:
 
-1. **The active recipe** — a recipe is a whole drink you chose deliberately, so its dose wins.
+1. **The active recipe** — a whole drink you chose deliberately, so its dose wins.
 2. **The active bean** — each bag remembers the dose you last dialed for it.
 3. **The profile's recommended dose** — used when neither of the above supplies one.
 
-So loading a profile while a recipe or a dosed bean is active **leaves your dose alone**. This is deliberate: the dose belongs to the coffee and the drink, not to the way the shot is pulled. Before this, a profile switch overwrote both — and because a dose edit writes through, it quietly rewrote what that bean or recipe *remembered*, not just the number on screen.
+So loading a profile while a recipe or a dosed bean is active **leaves your dose alone**: the dose belongs to the coffee and the drink, not to the way the shot is pulled. A source holding no dose is skipped rather than counted as zero, so a grind-only recipe, or a bean you've never dialed, still lets the profile's recommendation through.
 
-A source holding no dose is skipped rather than counted as zero, so a grind-only recipe, or a bean you have never dialed, still lets the profile's recommendation through.
-
-To change the dose, edit it in **Brew Settings** — it writes back to whichever of the recipe or bean is active. Loading a different profile is not a way to change the dose.
+To change the dose, edit it in **Brew Settings** — it writes back to whichever of the recipe or bean is active.
 
 ---
 
-## 5. Recipes
-
-A **recipe** is the whole drink saved as a single one-tap object. Where a *profile* only describes how the shot is pulled and a *bag* only describes what coffee you have, a recipe ties them together with everything else the machine needs into one named beverage:
-
-- the **profile** (how the shot is pulled),
-- a **specific bag** from your inventory (not just "a bean" — the exact bag, so two bags of the same coffee at different ages stay distinct),
-- the **equipment package** (grinder + basket),
-- **dose, yield, and brew temperature**,
-- **grind** — the recipe's own dial (and RPM, for RPM-capable grinders),
-- an optional **milk / steam** block,
-- an optional **hot-water** block (what turns a shot into an Americano or long black, or brews a hot-water tea),
-- a **drink type** (espresso, filter, americano, long black, latte/cappuccino, latte + water, or tea).
-
-Think of it as an *optionality ladder*: a profile alone always brews; beans and equipment are optional things you can track; a recipe is the top rung that says "this exact drink, made this exact way, from this exact bag." Nothing ever *requires* a recipe — you can still brew with just a profile — and a recipe can be as thin as you like (a bean-less, equipment-less recipe is valid). Every recipe needs a profile, with one exception: a **hot-water tea** recipe has no profile at all — the "brew" is you starting Hot Water.
-
-> **Not to be confused with the Recipe *Editor*.** The profile Recipe Editor (the simplified D-Flow 3-phase profile editor) is a *profile* tool — see [Profiles](#4-profiles). This section is about whole-drink Recipes, which are new in 2.0.
-
-### The Recipes-First Idle Screen (new in 2.0)
-
-In 2.0 the idle screen leads with **Recipes**. On a fresh install the center row is **Recipes · Beans · Steam · Hot water**, with the Shot Plan widget directly beneath it and the Profiles button moved to the bottom bar.
-
-![Recipes-first idle screen: center row of Recipes, Beans, Steam, and Hot water buttons, a Shot Plan summary below, and the Profiles button on the bottom bar](images/recipes-idle-default.png)
-
-- **Tap Recipes** to slide out a pill row of your **most-recently-used recipes** — five at a time, each with a drink-type icon (a stale recipe's pill is dimmed but still works). Tap a pill to **activate** that whole drink. If you have more than five, **prev/next arrows** appear beside the row so you can page through the rest in most-recently-used order; the arrows show only when there's another page.
-- **Double-tap or long-press Recipes** (or tap it when you have no recipes yet) to open the full **Recipes page**.
-
-![Recipes mode selected on the idle screen with a pill row of recent recipes, one marked active and one dimmed as "bag finished"](images/recipe-pills.png)
-
-**One-time upgrade offer (existing users).** If you're upgrading from an earlier version, Decenza shows a one-time **"Try the recipes-first layout?"** dialog. Accepting (**Upgrade layout**) is non-destructive — it puts Recipes front and center, moves Profiles to the bottom bar (it works exactly as before), and removes the Auto-Favorites button (still reachable from the [Layout Editor](#10-layout-editor)) — while keeping every other customization you've made. Choosing **Keep my layout** dismisses it for good. If you have no recipes yet but do have shot history, the same dialog offers to build a **starter recipe from your last shot** (choose **Espresso** or **Milk drink**).
-
-### Activating a Recipe
-
-Tapping a recipe — from an idle pill, the Recipes page, the web interface, or an AI agent — loads the **entire drink** in one step. Activation sets, in order: the **profile → the linked bag** (its beans and roast date apply; a recipe with no beans clears the bag selection) **→ equipment package → the recipe's own grind → dose → yield and temperature → the milk block → the hot-water block**. For a milk drink it also starts warming the steam heater in the background. The active recipe is marked with an **Active** badge on its card and a highlighted pill.
-
-- **Milk recipes hold the steam heater warm** while active (it takes several minutes to heat), so it's ready when you are. Switching to a milk-less recipe or deactivating releases the hold.
-- **Editing while active writes through**: changing dose, grind, milk, or the hot-water vessel updates the active recipe in place. **Yield and temperature are the exception** — dialing them in Brew Settings adjusts the *next brew only*, exactly as with a plain profile; to save the shown value into the recipe, tap the **Update Recipe** button (see [Brew Settings](#brew-settings-dialog)). Re-activating the recipe restores its saved values.
-
-  The same line applies to **beans**: a bean still remembers your grind, RPM, and dose automatically (dial-in — things you physically did), but its **yield no longer updates itself**. Older versions silently learned the bean's yield from every Brew Settings OK *and* every saved shot; now it changes only when you press **Update Bag**. If a bean used to "remember your yield" on its own, that's the behaviour that was removed — it was also the mechanism that quietly drifted a bean's dose/yield pair into a ratio nobody chose. Changing the **profile, bag, or equipment** deactivates it (re-selecting the same one does not).
-
-### Creating a Recipe
-
-Recipes are built and edited in one page, the **Recipe Wizard**. Open it from **Add Recipe** on the Recipes page, from **Clone** on a card, or from the **Recipe** button on a shot (see below).
-
-The wizard walks **drink-type-first** through a series of one-thing-per-screen windows — **Drink type → Beans → Profile → Equipment → Dose, yield, temp & grind → Steam and/or Hot water (only for drinks that have them) → Summary** — and **auto-advances** as you tap (there is no Next button; picking a tile moves you straight on). Breadcrumb chips at the top let you jump back to the Drink/Beans/Profile steps. The **Summary is also the edit page**, and tapping a card on it reopens *exactly that window* — so **creating a recipe and editing one use the same screens.**
-
-1. **Drink type** — Espresso, Filter, Americano, Long black, Latte/Cappuccino, **Latte + Water**, or Tea. This sets sensible defaults (which blocks are on, which profiles are offered) but never locks you in — the Summary always has **Add/Remove milk** and **Add/Remove hot water** buttons. *Latte + Water* is a milk drink with an added shot of hot water (its tile shows both the steam and water icons); the water goes in **before** the espresso and is pre-set for you — there's no before/after choice to make.
-
-   ![Recipe wizard Drink type step: a grid of drink-type tiles with icons, and breadcrumb chips across the top](images/recipe-wizard-drinktype.png)
-
-2. **Beans** — a tile grid, one tile per open bag (photo, roaster, coffee, roast date + age). Two open bags of the same coffee appear as **separate tiles**, so picking one links *exactly that bag*. Ghost tiles at the end offer **Add a new coffee…** (or **Add a new tea…**) and **No bean**.
-
-   ![Recipe wizard Beans step: a grid of bag tiles with photos, roaster, and roast age, plus "Add a new coffee…" and "No bean" tiles at the end](images/recipe-wizard-beans.png)
-
-3. **Profile** — filtered to profiles that suit the drink type and grouped under **Used with this bean → Recommended → All profiles**, with a short reason on the recommended ones.
-
-   ![Recipe wizard Profile step: profiles grouped under "Used with this bean", "Recommended", and "All profiles" headers with reason tags](images/recipe-wizard-profile.png)
-
-4. **Equipment** — your grinder/basket packages as tiles (plus a **None** tile), with the current one highlighted; tap one to pick it and move on. Your active package is preselected, and if you only have **one** package the wizard fills it in and skips this window entirely — there's nothing to choose. Equipment comes **first** because the grind window's **RPM** field only appears for an RPM-capable grinder. *(The grind and RPM values themselves belong to the recipe and are set on the next window, not here.)*
-
-5. **Dose, yield, temp & grind** — the recipe's own numbers, shown ready to edit: dose; the yield as a fixed weight **or** a ratio of the dose (whichever field you edited last is kept, and the other shows the calculated value dimmed); a temperature offset; and the grind (with RPM for RPM-capable grinders). A hint line tells you where the numbers came from (your last shot with this bean+profile, the profile's recommended values, or a tea's brewing instructions), and a grind hint shows the bag's latest dial plus a *direction only* ("start finer/coarser") when the chosen profile differs. **Reset to profile** reverts to the profile's own numbers. *(Tea has no grind; hot-water tea shows volume and temperature instead of a dose/yield.)*
-
-6. **Steam / Hot water** — shown only for a drink that carries that block. **Steam** lists your pitcher presets as tiles (tap to pick and move on); **Hot water** works the same way — your water vessels are tiles, and tapping one picks it and moves on. Above them, two tiles set whether the water pours **after** the espresso (Americano) or **before** it (long black); that choice is prefilled from the drink type, so most of the time the vessel is your only tap — and switching it switches the drink between **Americano** and **long black**, since that is the only thing that separates them. A drink carrying **both milk and hot water** always pours the water first, so it offers no order choice at all. Either block can also be added or removed from the Summary.
-
-7. **Summary** — the edit page. A live **Recipe card** (see [the widget section](#the-shot-plan--recipe-card-widget) below) sits above a set of component cards, each showing what it holds and opening **its own window** when tapped: **Equipment** (the package — grinder, basket, puck prep — but not the recipe's own grind/RPM), **Dose, yield, temp & grind**, **Bean** (its photo, roaster, and roast detail), **Profile** (its type — e.g. D-Flow — plus an **(i)** info button and the **AI knowledge-base** button), and the **Steam** / **Hot water** cards when present. Equipment sits above the numbers card, matching the walk. **Add/Remove milk**, **Add/Remove hot water**, and **Save** are here too.
-
-   The **name** field at the top is filled in for you as you build — the bean, the drink type, and the profile, e.g. *"Yirgacheffe Latte · Cremina"*. Including the profile keeps recipes for one bean made several ways apart at a glance and easy to find (see [Finding and Organizing Recipes](#finding-and-organizing-recipes)). If you already have a recipe with that exact name, Decenza adds the distinguishing number — the ratio, yield, or dose — instead of a bare "2". Type your own name at any point and the app stops suggesting; your text is never overwritten.
-
-   **Each active recipe needs its own name.** If you type a name another recipe is already using, **Save** is disabled and a short "That name is already in use" note appears under the field until you change it — two recipes with the same name are impossible to tell apart in the recipe cards, the quick-switch pills, and the Shot Plan. The check ignores capitalisation and surrounding spaces, so "Morning Capp" and "morning capp " count as the same name. **Archived recipes don't count**, so archiving one frees its name for something new, and re-saving a recipe under its own name always works. The same rule applies when you rename or clone a recipe, and it applies equally to recipes created from the web interface or by an AI assistant.
-
-   ![Recipe wizard Summary: a WYSIWYG recipe card above tappable component cards, with Add/Remove milk and Add/Remove hot water buttons and a Save action](images/recipe-wizard-summary.png)
-
-With no recipes yet, the Recipes page instead shows two starter tiles — **Start from a good shot** (opens Shot History) and **Build from scratch** (opens the wizard).
-
-### Finding and Organizing Recipes
-
-Once you've built up more recipe cards than fit on one screen, a **search and sort bar** appears above the grid:
-
-- **Search** — start typing to filter the cards. The search matches a recipe's **name**, its **coffee** (roaster or coffee name), and its **profile**, so "ethiopia", a roaster's name, or a profile title all narrow the list. You can type **several words**, and each can match a **different field** — "Yirg Df" keeps the recipes whose coffee is a *Yirgacheffe* **and** whose profile is *D-Flow*, the same multi-word idea as Shot History search. Punctuation is ignored, so the short "df" still finds *D-Flow*. Because the auto-suggested name already carries the profile, typing part of a profile (e.g. "crem" for *Cremina*) finds every recipe on it. Tap the **✕** to clear it and show everything again. Searching is per-visit — it always starts empty when you open the page.
-- **Sort** — tap the sort button to order the cards by **Date used** (the default — most recently used first), **Date created**, **Coffee**, **Profile**, or **Name**. The arrow button next to it flips between ascending and descending. Your choice is remembered for next time.
-
-Both the search filter and the sort order apply to the archived recipes too (tap **Show archived** to reveal them). If a search matches nothing, the page says so rather than showing an empty grid.
-
-### Auto-Load Recipe
-
-Pin a single recipe as the one Decenza always **comes home to** — the same idea as [Auto-Load Profile](#auto-load-profile), but for a whole recipe (profile, bag, equipment, dose/yield/temp, grind, and steam) instead of just a profile.
-
-**To set the auto-load recipe:** on the Recipes page, tap the **pin icon** on a recipe's card — it sits just to the left of the **Edit** button. The pin tints to show it's the current auto-load target, and a compact **Auto-load** row appears on that card with a revert-minutes stepper. A toast confirms the change.
-
-**When auto-load fires:** the same three triggers as Auto-Load Profile — on app start, when the DE1 wakes from sleep, and after N idle minutes on the Idle screen. The revert-minutes timeout is shared between the two features, so adjusting it from either surface (a recipe card or the profile strip) updates the other.
-
-**Only one auto-load at a time:** a profile and a recipe auto-load are mutually exclusive. Pinning a recipe clears any previously pinned profile, and pinning a profile clears any previously pinned recipe — whichever you set most recently wins. The switch is silent (a toast names what changed); there's no confirmation step.
-
-**To disable:** tap the pin again on the card that's currently pinned.
-
-**Notes:**
-
-- Only non-archived recipes can be pinned. Archiving or deleting the pinned recipe clears auto-load immediately.
-- Decenza only re-activates the auto-load recipe when it differs from the currently active recipe.
-- Unlike Auto-Load Profile, the pinned recipe itself does not round-trip through settings backup — it's a device-specific reference, the same as the active recipe/bag. The shared revert-minutes timeout does round-trip.
-
-### Looking Up Beans and Tea (search first, URL as backup)
-
-When you add a new coffee or tea from the wizard's Beans step (or from the Bag Inventory), Decenza tries hard to fill in the details for you so you don't have to type them. There are two paths, and the second is the backup for when the first comes up empty:
-
-1. **Search by name first (the primary path).** In the bag editor, search the coffee or tea by name against the community **Bean Base** (Loffee Labs / Visualizer). Results show as **"Roast name (Roaster)"** so you can tell near-duplicate entries apart; tap the right one to pull in roaster, origin, region, process, variety, and tasting notes. For tea, the search also pulls **brewing numbers** (steeping temperature, leaf-per-100 ml, steep time) that then seed the recipe's Details step.
-
-2. **Paste a URL when search finds nothing (the backup).** If the coffee or tea isn't in the database — new roaster, small producer, a tea vendor — paste the product page's **URL** into the bag and tap **Get info from page**. Decenza extracts the details in **two stages**: first it reads the page text directly; if the page is script-rendered (many modern shop pages are), it automatically falls back to asking your configured AI provider to fetch the page itself (you'll see *"Page is script-rendered — asking the AI to fetch it…"*), and it can even recover the product photo. Only empty fields are filled, so anything you've already typed is left alone. *(Requires an AI provider configured in [AI Assistant](#12-ai-assistant).)*
-
-![Bag editor with a product URL entered and the "Get info from page" button, showing the second-stage "Page is script-rendered — asking the AI to fetch it…" status](images/bag-url-extract.png)
-
-Both paths write into the **bag**, so the details carry into the recipe, onto every shot, and into your Visualizer uploads. See [Bean Bags](#bean-bags) and [Bean Base linking](#bean-base-canonical-bean-linking) for the full bag workflow.
-
-### Coffee vs. Tea Recipes
-
-Tea recipes use **tea bags** (bags created with **Add Tea**). They never store a grind, their equipment package can be grinder-less (basket only), and the Profile step includes a **"Just hot water — no profile"** row that produces a profile-less hot-water tea — the brew is simply starting Hot Water. Details prefill from the tea bag's brewing data (steeping temperature and leaf dose).
-
-### Milk and Hot Water (Americano, Long Black)
-
-Any recipe can carry a **milk block**, a **hot-water block**, both, or neither — use the Add/Remove buttons on the Summary.
-
-- **Milk** stores a milk weight and a snapshot of the chosen steam-pitcher preset; cards show it as a weight (e.g. "200 g milk"). See [Steam](#7-steam).
-- **Hot water** makes an **Americano** (water *after* the shot, the default) or a **long black** (water *before*). The amount, temperature, and flow come from the selected **water vessel** — there's no separate per-recipe water amount. See [Hot Water and Flush](#8-hot-water-and-flush).
-- **Both together** make a **Latte + Water** — a milk drink with an added shot of hot water. Pick it straight from the Drink type step (or add milk and water to any recipe on the Summary). For this drink type the water is fixed to pour *before* the espresso, so there's no before/after choice.
-
-### Grind: the Recipe's Own
-
-Every recipe has **its own grind** (and RPM, when the grinder supports it). When you create a recipe, the grind field starts from the linked bag's current dial — or from your last shot with that bean and profile, when one exists — as an editable default; from then on the value belongs to the recipe. Adjusting the grind while a recipe is selected keeps the recipe up to date automatically, and the bag always remembers the last grind dialed with it, so a new recipe for the same bag starts from where you left off. There is no follow/pin choice to make. (Clearing the grind while creating a recipe re-arms that default — the bag's dial fills back in the next time you pick a bag.)
-
-### Bag Links and Automatic Relinking
-
-Because a recipe links a **specific bag**, Decenza keeps the link healthy for you — silently, with no dialogs:
-
-- **When you finish a bag**, its recipes roll onto the newest open bag of the same coffee.
-- **When you restock**, matching recipes wake up and re-home to the new bag.
-- A guard protects deliberate two-bag comparisons (it won't collapse two recipes onto one bag).
-- Every automatic move shows a brief **toast** ("recipe(s) moved to &lt;bag&gt;").
-
-A recipe whose bag is no longer in inventory is **stale**: it still lists and activates fully (with its own grind), but its card reads **"Bag finished — tap to choose beans"** and its idle pill dims. Tap the stale affordance to open a bag picker scoped to just that recipe (a tea recipe only sees tea bags) and re-point the link.
-
-![A stale recipe card showing "Bag finished — tap to choose beans" in a warning color](images/recipe-card-stale.png)
-
-### Editing, Cloning, and Archiving
-
-The Recipes page shows your recipes as cards.
-
-![The Recipes page: a grid of recipe cards, one with an Active badge, each with edit / clone / archive actions and a "Show archived" toggle](images/recipes-page.png)
-
-- **Edit** (pencil) — reopens the wizard on the Summary.
-- **Clone** — opens the wizard as **"Copy of &lt;name&gt;"** with the name ready to rename — handy for building a family of variants.
-- **Delete vs. Archive** — a recipe with **no shots** shows a trash icon and deletes outright; a recipe with **any shots** shows **Archive** instead, so its history provenance is never broken. A **Show archived (N)** toggle reveals archived cards, each with a **Restore** button. (Archiving an active recipe deactivates it first.)
-
-### Promote a Good Shot to a Recipe
-
-When a shot comes out great, turn it into a reusable recipe. A **Recipe** button appears next to **Load** on Shot History rows, in the Shot Detail header, and on Auto-Favorites rows. It opens the wizard on the Summary, prefilled from that shot — profile, the shot's own bag, dose/yield/temperature, grind, and any milk/hot-water snapshots — so a good shot round-trips into a one-tap drink.
-
-The button is hidden on shots that were **already made with a recipe** — those don't need creating, they need [editing](#editing-cloning-and-archiving). Tap the recipe's name on the row to find its other shots.
-
-![A Shot History row showing the new "Recipe" button next to the Load button](images/shot-recipe-button.png)
-
-### The Shot Plan / Recipe Card Widget
-
-Two surfaces share one rendering engine: the **Recipe card** (on the Recipes page and as the wizard's live Summary) and the **Shot Plan** widget (on the idle screen, e.g. the *"Brew 36.0 → 40.0 g…"* line beneath the mode buttons). The Shot Plan widget summarizes the drink you're about to brew, swaps to a steam plan in steam context, and **opens Brew Settings when tapped**.
-
-You configure the widget per instance in the [Layout Editor](#10-layout-editor):
-
-- **Ordered items (chip editor)** — reorder and toggle which facts appear: dose/yield, profile, temperature, roaster, coffee, grind, roast date, recipe (roast date and recipe are off by default). A chip's presence shows the item; its position orders it. The **Recipe** chip shows the active recipe's (drink) name, and shows nothing when no recipe is active.
-- **Sentence** — render a readable line, e.g. *"Brew 36.0 g of Espresso, using &lt;profile&gt; at 92 °C,"* with the rest trailing. If you swap the **Profile** chip out for **Recipe**, the recipe name takes the profile's place in that same slot: *"Brew 36.0 g of Espresso, using &lt;recipe&gt; at 92 °C."* (Show both chips and the profile keeps the slot while the recipe name trails.) When there's no profile and no active recipe, the line reads as the recipe itself from the beans: *"Brew 40.0 g of Espresso at 92 °C from 18.0 g of &lt;Roaster&gt; &lt;Bean&gt;."*
-- **Stacked details** — push the trailing details onto their own line below the sentence.
-- **Final yield only** — show just the effective target yield instead of the "profile-default → target" arrow.
-
-When a **deliberate override** is active, only that item tints amber — the temperature, and/or the yield's *"36.0 → 40.0 g"* arrow — while the rest of the line keeps its normal color. It's the same amber the Brew Settings values use, and it clears the same way (switch profiles or recipes, or tap Clear in Brew Settings). A cleaning/descale profile replaces the plan with a **"no coffee in the portafilter!"** warning. Grind shows RPM only when RPM was actually recorded and the grinder supports it.
-
-### Recipes on the Web and via AI
-
-Recipes are available from the [web interface](#14-web-server-remote-access) (list, create, edit, activate) and to AI agents through the [MCP server](#13-mcp-server-ai-agent-control) (`recipe_list`, `recipe_get`, `recipe_create`, `recipe_create_from_shot`, `recipe_clone`, `recipe_update`, `recipe_archive`, and `recipe_activate` — which loads the whole drink exactly like tapping a pill).
-
----
-
-## 6. Espresso
+## 7. Espresso
 
 ### Brew Settings Dialog
 
@@ -647,26 +578,26 @@ A single **Update** button sits next to whichever row is kept, and moves when yo
 - **Update Bag** — no recipe (or the recipe defines no yield of its own): the value saves onto the active **bean**, so it comes back whenever you select that bean — the useful home for a yield when you brew without recipes;
 - no button — no recipe and no bean; the dialed value still applies to the next brew.
 
-A profile is never a save target here anymore: profiles hold a plain target weight only (they're shared and exported, and can't hold a ratio), so **"Update Profile" for the stop-at weight moved to the Profile Editor and Simple Profile Editor**, where the profile itself is edited. (The Temp Delta row's Update Profile button is unchanged.)
+A profile is never a save target here: profiles are shared and exported, so they hold a plain target weight only. **Update Profile for the stop-at weight lives in the Profile Editor** instead. (The Temp Delta row's Update Profile button is unaffected.)
 
-Two things follow from a ratio being kept rather than a weight:
+Two things follow from keeping a ratio rather than a weight:
 
-- **A ratio survives a profile switch.** 36 g was about *that* profile; 1:2 is 1:2 on any profile, so switching profiles keeps a dialed ratio and re-derives the target — a persistent brew-by-ratio mode with nothing to configure.
-- **A ratio recipe follows the scale.** Weigh your beans and the target updates; a fixed-weight recipe stays put (see the behaviour note under Dose Auto-Capture).
+- **A ratio survives a profile switch.** 36 g was about *that* profile; 1:2 is 1:2 on any profile — a persistent brew-by-ratio mode with nothing to configure.
+- **A ratio follows the scale.** Weigh your beans and the target updates; a fixed weight stays put.
 
 **Amber means "Clear resets it."** Each editable value shows in the normal text color at its baseline and turns **amber** when it differs from what the **Clear** button would restore — the profile temperature, the bag's remembered dose, and the recipe's or bean's own yield (or the profile target when neither defines one). (The Dose cup value is never tinted; Clear doesn't touch it.) The same amber marks the overridden item on the Shot Plan widget, so the two surfaces always agree.
 
-**With a recipe active** the dialog slims down: the recipe owns the profile, beans, and equipment, so those three rows are replaced by a single **Recipe** row that quick-switches between your recipes — picking a different one activates that whole drink and re-fills the dialog's values. The dial-in fields work exactly as before; the Temp Delta button reads **Update Recipe** (it saves the temperature offset into the *recipe* — the shared profile is never touched, so sibling recipes on the same profile are unaffected), and the single yield/ratio **Update Recipe** button saves the kept row — a fixed weight or a ratio — into the recipe. A yield or temperature tweak committed with just OK applies to the next brew only — re-activating the recipe restores its saved values.
+**With a recipe active** the dialog slims down: the recipe owns the profile, beans, and equipment, so those three rows become a single **Recipe** row that quick-switches between recipes. The dial-in fields work as before, and both **Update Recipe** buttons save into the *recipe* — the shared profile is never touched, so sibling recipes on the same profile are unaffected. A yield or temperature tweak committed with just OK applies to the next brew only.
 
 ### Dose Auto-Capture
 
 You don't have to type your dose. Set your **dose cup of beans on the scale**, and when the weight settles Decenza fills in the dose automatically. No buttons.
 
-> **Changed behaviour**: a dose capture updates the **dose only**. If your yield is a **ratio**, the stop-at target re-derives from the new dose (1:2 on 17.5 g → 35 g); if it's a **fixed weight**, it now **stays put**. Older versions silently rewrote a fixed yield using the last-tapped ratio preset on every capture — if your target used to move after weighing beans and no longer does, this is why, and it's deliberate: weighing beans is a measurement, and a measurement never changes what you asked for. Dial a ratio if you want the target to follow the dose.
+To enable it, set your empty dose cup's weight once: on the **Dose cup** row in Brew Settings, place the empty cup on the scale and tap **Weigh**. (A saved cup weight of 0 means the feature is off and only the manual **"Get from scale"** button is shown.) Decenza subtracts the cup weight from the reading, so it captures the beans even if the scale wasn't zeroed first.
 
-To enable it, set your empty dose cup's weight once: on the **Dose cup** row in Brew Settings, place the empty cup on the scale and tap **Weigh**. (A saved cup weight of 0 means the feature is off and only the manual **"Get from scale"** button is shown.) Decenza then subtracts the cup weight from the reading, so it captures the beans even if the scale wasn't zeroed first.
+A capture updates the **dose only**. A **ratio** yield re-derives its target from the new dose (1:2 on 17.5 g → 35 g); a **fixed weight** stays put — weighing beans is a measurement, and a measurement doesn't change what you asked for. Dial a ratio if you want the target to follow the dose.
 
-A short **capture "ding"** can confirm the reading — it's **off by default**; toggle it with the bell icon on the Dose cup row.
+A short **capture "ding"** can confirm the reading — **off by default**; toggle it with the bell icon on the Dose cup row.
 
 ### Temperature Override
 
@@ -674,10 +605,11 @@ You can also set a temperature override without opening the Brew Settings dialog
 
 ### Starting a Shot
 
-1. Tap the **Profiles button** on the idle screen and tap a profile pill to select a profile
-2. On machines with a GHC (Group Head Controller): press the Espresso button on the machine
-3. On headless machines (no GHC): use the on-screen button, or keyboard shortcut **E**
-4. The screen switches to the extraction view
+1. **Tap Recipes and tap a recipe pill.** That loads the whole drink — profile, beans, equipment, grind, dose, yield and temperature — in one tap. *(Pulling a one-off instead? Tap **Profiles** on the bottom bar and pick a profile pill; dial anything else in Brew Settings.)*
+2. Grind and dose your portafilter, and lock it in.
+3. On machines with a **GHC** (Group Head Controller): press the Espresso button on the machine.
+4. On **headless** machines: use the on-screen button, or keyboard shortcut **E**.
+5. The screen switches to the extraction view, and Decenza stops at your target weight automatically.
 
 ### Headless Machines (no GHC)
 
@@ -695,20 +627,11 @@ A **Stop** button appears on the active operation screen (shot, steam, hot water
 
 **Mini GHC layout widget**: The Layout Editor (Settings → Layout) includes a **"Mini GHC"** widget — five compact buttons (Espresso, Steam, Hot Water, Flush, Stop) you can place anywhere on the idle screen for instant one-tap access. The widget is active only on headless machines; it is dimmed and non-functional when a physical GHC is detected.
 
-**Keyboard shortcuts** (useful with an external keyboard or macro pad):
+**Keyboard shortcuts** are useful with an external keyboard or macro pad — see [Appendix A](#appendix-a-keyboard-shortcuts).
 
-| Key | Action |
-|-----|--------|
-| **E** | Start Espresso |
-| **S** | Start Steam |
-| **W** | Start Hot Water |
-| **F** | Start Flush |
-| **Space** | Stop / go to Idle |
-| **P** | Sleep |
+**Steam — stopping and purging**: One press of Stop both stops the steam and purges the wand. To confirm the purge as a separate step, enable **"Two-tap to stop steaming"** in **Settings → Machine**.
 
-**Steam — stopping and purging**: One press of Stop both stops the steam and purges the wand. If you would rather confirm the purge as a separate step, enable **"Two-tap to stop steaming"** in **Settings → Machine** — the first tap stops the steam, the second purges the wand.
-
-**Remote control**: Mirror the tablet onto your computer and drive it with a mouse and keyboard — enable the web server, open `http://<tablet-ip>:8888` → burger menu → **Remote Control**, and follow the setup guide there ([details](#remote-control-screen-mirroring); the tablet needs a one-time debugging setup first). **Decenza Pocket** extends control over the internet.
+**Remote control**: Mirror the tablet onto your computer and drive it with a mouse and keyboard — see [Remote Control](#remote-control-screen-mirroring). **Decenza Pocket** extends control over the internet.
 
 ### Extraction Views
 
@@ -730,7 +653,7 @@ The curves shown are:
 | Weight | Brown | Cup weight from scale (g) |
 | Target weight | Dashed | SAW stop target |
 
-**Frame markers** (vertical lines) mark transitions between profile frames. Tap any legend item (v1.5.5+) to toggle that curve on/off.
+**Frame markers** (vertical lines) mark transitions between profile frames. Tap any legend item to toggle that curve on/off.
 
 **Advanced curves.** The **Advanced** toggle — in the view selector on the shot review and shot detail pages — adds extra diagnostic curves to the legend, on this live chart as well as the review and detail charts. Each curve is off until you switch it on, and all of them stay hidden while Advanced is off:
 
@@ -752,7 +675,7 @@ The current phase label (e.g. "rise and hold") appears top-left. Tap the chart i
 
 SAW sends a stop command to the DE1 just before the target weight is reached, compensating for drip that continues after the pump stops.
 
-From **v1.2.11**, **Adaptive SAW** automatically learns your scale's characteristic lag after 4–5 shots and converges to ±0.3g accuracy. View or reset the learned value in Settings → Calibration → Weight Stop Timing.
+**Adaptive SAW** automatically learns your scale's characteristic lag after 4–5 shots and converges to ±0.3g accuracy. View or reset the learned value in Settings → Calibration → Weight Stop Timing.
 
 **To set the target weight**:
 - Set it in the profile editor (yield/target weight field),
@@ -765,19 +688,15 @@ SAV uses the DE1's internal flow measurement. Set the target volume in the profi
 
 ### Auto Flow Calibration
 
-The DE1's flow sensor accuracy varies across flow rate ranges and differs between individual machines. An uncalibrated sensor produces inaccurate yield readouts on screen and makes Stop-at-Weight less precise, because SAW relies on flow data to predict drip after the pump stops.
+The DE1's flow sensor accuracy varies by flow rate and between machines. An uncalibrated sensor gives inaccurate yield readouts and makes Stop-at-Weight less precise, since SAW uses flow data to predict drip after the pump stops. Where other DE1 apps offer a manual calibration tool, **Decenza calibrates automatically, per profile, with no manual steps.**
 
-Other DE1 apps solve this with a manual calibration tool: pull a shot into a container on a scale, compare the sensor reading to the scale reading, and adjust a slider. **Decenza calibrates automatically, per profile, with no manual steps.**
+After each shot with a Bluetooth scale connected, Decenza finds a steady-state window in the shot data and compares what the scale measured against what the profile targeted, correcting for water density at brew temperature. It accumulates results across **5 shots** and applies the median — outlier-resistant, and it avoids changing the machine's behaviour between back-to-back shots you're trying to compare.
 
-After each shot where a Bluetooth scale was connected, Decenza scans the shot data for a *steady-state window* — a continuous stretch where pressure is stable, the scale and flow sensor are both measuring meaningful values, and the scale data is sufficiently recent. It then compares what the scale measured against what the profile targeted (for flow-controlled profiles) or what the sensor reported (for pressure-controlled profiles), correcting for the density of water at brew temperature (0.963 g/ml at ~93°C).
+Calibration is **per profile**, because the error varies at different flow rates. A global median across your espresso profiles also seeds any newly-created profile, so it starts close to correct rather than converging from zero.
 
-Rather than updating the calibration factor after every shot — which would cause the machine to pull the next shot slightly differently, making comparison unreliable — Decenza accumulates results across **5 shots**, then applies the median as a blended update. The median is naturally resistant to outlier shots (channeling, partial pucks, scale bumps).
+A brief toast appears on each update ("Flow cal updated for Filter 3: 1.00 → 1.08"), and the active factor shows on the Profile Info page with an "auto" label. An unusually high factor (possible on v1337+ firmware) shows in amber as a prompt to check scale accuracy.
 
-**Per-profile calibration.** Because the sensor error varies at different flow rates, Decenza maintains a separate calibration factor per profile rather than one global value. It also tracks a global median across all espresso profiles, so a newly-created profile starts close to correct immediately without needing 5 shots to converge from zero.
-
-A brief toast appears whenever a calibration updates: "Flow cal updated for Filter 3: 1.00 → 1.08". The active factor for the loaded profile is shown on the Profile Info page with an "auto" label. If a factor lands in an unusually high range (possible on v1337+ firmware), it's shown in amber as a prompt to verify scale accuracy.
-
-**Auto flow calibration is on by default.** It requires no setup beyond pairing a Bluetooth scale. To view per-profile factors, clear a specific profile's calibration, or disable the feature entirely, go to **Settings → Calibration → Flow Calibration**.
+**It's on by default** and needs no setup beyond a paired scale. To view factors, clear one, or disable the feature, go to **Settings → Calibration → Flow Calibration**.
 
 ### Post-Shot Review
 
@@ -804,13 +723,11 @@ At the top of both Shot Review and Shot Detail, **amber marks what was overridde
 
 ### Auto Test (DiFluid R2)
 
-With **Auto Test** switched on, the R2 starts measuring by itself as soon as it detects a sample on the prism — you don't press anything on the device or in Decenza. The reading arrives in the shot review the same way a button-press reading does.
+With **Auto Test** on, the R2 starts measuring by itself as soon as it detects a sample on the prism — nothing to press. The reading arrives in the shot review just like a button-press one.
 
-Turn it on under **Settings → Connections**, on the row for your paired refractometer. The button reads **Auto Test: On** or **Auto Test: Off**, and you can change it whenever you like — Decenza remembers your choice and applies it to the refractometer the next time it connects, so the R2 doesn't need to be switched on and nearby at the time.
+Turn it on under **Settings → Connections**, on the row for your paired refractometer. Decenza remembers your choice and applies it the next time the R2 connects, so the device doesn't need to be awake and nearby when you set it.
 
-Because Auto Test fires the instant the sample lands, it always catches the prism mid-temperature-change, so these readings take longer than a manual one on an already-warm prism — around 15–20 seconds. In exchange you can't take a reading too early by mistake.
-
-Auto Test is a setting stored on the refractometer itself, so it stays on until you turn it off, even if you use the R2 with something else. It's off by default.
+Auto Test readings take longer — around 15–20 seconds — because they always catch the prism mid-temperature-change. In exchange you can't take a reading too early by mistake. The setting lives on the refractometer itself, so it stays on until you turn it off, even if you use the R2 elsewhere. It's off by default.
 
 **Part 3 — Bean, equipment, and dial-in metadata:**
 
@@ -818,13 +735,13 @@ Auto Test is a setting stored on the refractometer itself, so it stays on until 
 
 All fields carry forward from the active bean bag and profile. The ↑ arrow next to each field pushes the value back to the bag. The **grind setting** and **RPM** are editable (RPM only for adjustable-RPM grinders). The **Equipment** card sits at the bottom of the section and is read-only — it shows the package the shot was pulled on, with a **Change Equipment** button to re-point the shot to a different package. Tap **Upload to Visualizer** to send immediately; **AI Advice** or **Discuss** to open AI analysis.
 
-This is also where you **link the shot's coffee to the Bean Base**. When the bean isn't linked, tap the **Link to Bean Base** link under the bean name — the search opens pre-filled with this shot's coffee, so you don't have to retype a name the shot already knows. On an **older shot** this enriches *only this shot* with canonical roaster/origin/process details — no new bag is created and your active bag is untouched; on your **most recent** shot it also updates your active bean. The **Change Beans** button remains for switching or adding a bag. If the coffee isn't found, use the URL fallback. See [Bean Base linking](#bean-base-canonical-bean-linking).
+If the shot's bean isn't linked yet, a **Link to Bean Base** link sits under the bean name and opens a search pre-filled with this shot's coffee — see [Filling In a Coffee's Details](#filling-in-a-coffees-details).
 
 You can edit any of these fields on any historical shot later by opening it from Shot History.
 
 ---
 
-## 7. Steam
+## 8. Steam
 
 ### Steaming Workflow
 
@@ -842,6 +759,8 @@ You can edit any of these fields on any historical shot later by opening it from
 ### The Live Steaming Screen
 
 Once steam is running the page switches to a live view:
+
+![The live steaming screen: pitcher preset pills across the top, a large countdown of elapsed against target time with −5s and +5s buttons and a progress bar, the Steam Flow slider labelled "Low = flat, High = foamy", and a Stop button](images/steam-live.png)
 
 - **Countdown** — elapsed against target, e.g. `8.8s / 65s`, with a progress bar beneath. While the boiler is still warming up this shows current against target *temperature* instead.
 - **−5 s / +5 s** — nudge the running steam time up or down. See [Weight-Timed Steaming](#weight-timed-steaming) for how a manual nudge interacts with auto-capture.
@@ -873,13 +792,13 @@ Enable it in **Settings → Steam**. The steam editor then exposes a few extra r
 
 When you set a pitcher of milk on the scale, Decenza auto-captures the net milk weight (a settled-weight detector, with an optional capture sound) and applies the scaled time at steam start. A manual **±5 s** adjustment is respected and survives auto-capture until you lift the pitcher off the scale, change pitchers, or end the session.
 
-Turning the toggle **off** falls back to the preset's fixed duration; your calibration is kept, so flipping it back on resumes instantly. The last measured milk weight is also available as a **Milk Weight** layout widget (see [Layout Editor](#10-layout-editor)).
+Turning the toggle **off** falls back to the preset's fixed duration; your calibration is kept, so flipping it back on resumes instantly. The last measured milk weight is also available as a **Milk Weight** layout widget (see [Layout Editor](#11-layout-editor)).
 
 > Concept credited to DSx2 / Damian-AU.
 
 ### Live Steam Coaching
 
-Decenza can coach you through steaming **as it happens** — short, calm cues timed to the pour. This is a local, real-time helper, separate from the (post-shot) AI advisor. Because the DE1 can't measure milk temperature, the cues are paced against the target steam time, and there are four of them, each firing at most once per steam:
+Decenza can coach you through steaming **as it happens** — short cues timed to the pour. This is a local, real-time helper, unrelated to the post-shot AI advisor. The DE1 can't measure milk temperature, so cues are paced against the target steam time. There are four, each firing at most once per steam:
 
 | Cue | When | Meaning |
 |-----|------|---------|
@@ -888,7 +807,7 @@ Decenza can coach you through steaming **as it happens** — short, calm cues ti
 | **Almost** | near the end | Almost there — get ready |
 | **Done** | at steam stop | Steam done (fired from the machine, not a guess) |
 
-**Coaching only runs when the steam time was derived from your milk weight** — that is, when [weight-timed steaming](#weight-timed-steaming) captured the pitcher on the scale. A fixed preset duration tells the app nothing about how much milk is in the pitcher, so pacing off it could confidently steer you wrong. Without a milk-derived time you'll see a single info pill: **"No coaching — milk weight not captured."**
+**Coaching only runs when the steam time came from your milk weight** — i.e. when [weight-timed steaming](#weight-timed-steaming) captured the pitcher on the scale. A fixed preset duration says nothing about how much milk is in the pitcher, so pacing off it could steer you wrong. Without a milk-derived time you get one info pill: **"No coaching — milk weight not captured."**
 
 Both cue channels are **off by default** and live in a **Coaching** section on the Steam page:
 
@@ -899,7 +818,7 @@ Both cue channels are **off by default** and live in a **Coaching** section on t
 
 ### Auto-Flush After Steaming
 
-From **v1.2.0**: enable **"Auto flush wand"** in **Settings → Machine**. The purge runs automatically after a configurable delay without requiring a GHC button press.
+Enable **"Auto flush wand"** in **Settings → Machine**. The purge runs automatically after a configurable delay without requiring a GHC button press.
 
 **"Two-tap to stop steaming"**: By default a single press of Stop both stops the steam and purges the wand. Enabling this splits it in two — the first tap stops the steam, the second purges — which is useful if you want a moment to lift the pitcher clear before the purge fires.
 
@@ -914,23 +833,19 @@ From **v1.2.0**: enable **"Auto flush wand"** in **Settings → Machine**. The p
 
 ### Steam Health
 
-Scale builds up in the DE1's steam circuit gradually — typically over weeks or months — and the machine gives no warning until performance noticeably degrades. **Decenza tracks your machine's steam performance over time and warns you early**, before the milk texture or steaming speed changes in ways you'd notice.
+Scale builds up in the DE1's steam circuit over weeks or months, and the machine gives no warning until performance noticeably degrades. **Decenza tracks steam performance over time and warns you early**, before milk texture or steaming speed change in ways you'd notice.
 
-After 5 steam sessions, Decenza establishes a personal pressure baseline calibrated to your machine's specific hardware, your steam flow setting, and your water quality. Every subsequent session is compared against that baseline:
+After 5 steam sessions it establishes a personal pressure baseline for your hardware, flow setting, and water quality. Every session after that is compared against it:
 
-- **Pressure trending upward** — Rising pressure at the same flow rate indicates restriction in the steam circuit. The two most common causes are limescale from water mineral deposits and milk residue from inadequate wand purging. Decenza shows a warning bar and, once the drift is significant, a cleaning notification.
-- **Sudden pressure drop** — After a descale or steam-wand clean, Decenza detects the step change and automatically resets the baseline. A two-session confirmation prevents a single outlier from triggering a false reset.
-- **Temperature spike** — A sustained temperature excursion above 180°C during steaming triggers a separate warning independent of pressure tracking.
+- **Pressure trending upward** — restriction in the steam circuit, usually limescale or milk residue from inadequate purging. You get a warning bar and, once the drift is significant, a cleaning notification.
+- **Sudden pressure drop** — a descale or wand clean; the baseline resets automatically, with a two-session confirmation so one outlier can't trigger a false reset.
+- **Temperature spike** — a sustained excursion above 180°C during steaming warns separately.
 
-Pressure readings are **normalized across different steam flow settings**, so switching between a light cortado steam and a full pitcher steam doesn't cause false alerts. The warning bars in **Settings → Calibration → Steam Health** show exactly how far your current readings have drifted from your personal baseline.
-
-Tap **Reset** in the Steam Health panel after descaling or deep-cleaning the steam wand to clear history and start a fresh baseline on your clean machine.
-
-No other DE1 app tracks steam health longitudinally. The DE1 machine itself only reports hardware-level faults — Steam Health catches the slow drift of a machine that's scaling up, while there's still time to act.
+Readings are **normalized across steam flow settings**, so switching between a cortado steam and a full pitcher doesn't cause false alerts. The bars in **Settings → Calibration → Steam Health** show how far you've drifted from baseline; tap **Reset** there after descaling or deep-cleaning the wand.
 
 ---
 
-## 8. Hot Water and Flush
+## 9. Hot Water and Flush
 
 ### Hot Water
 
@@ -953,21 +868,21 @@ Tap **Flush** in the **bottom bar** to flush the group head. You can configure p
 
 ---
 
-## 9. Shot History
+## 10. Shot History
 
 ### Browsing Shot History
 
 Tap the **History button** on the idle screen, or browse via the web interface at `http://<tablet-ip>:8888`.
 
-![Shot history list showing search bar, Keywords button, and shot entries with Load/E/> buttons](images/shot-history.png)
+![Shot history list: search bar with Keywords / Save / Saved / Date controls, and shot rows each led by a drink-type icon and the recipe name, with the profile and bean beneath, then dose to yield, time and grind with RPM, plus Load / E / > buttons](images/shot-history.png)
 
-Each row shows date/time, profile name, bean, and then a line of numbers — dose → yield, **Time**, and **Grind** (with RPM when recorded) — plus upload status (☁ = uploaded to Visualizer). Tap **Load** to restore all settings from that shot. Tap **E** to edit the shot's metadata. Tap **>** to open the full shot detail.
+Each row shows date/time, profile name, bean, and then a line of numbers — dose → yield, **Time**, and **Grind** (with RPM when recorded) — plus upload status (☁ = uploaded to Visualizer) and your rating. Tap **Load** to restore all settings from that shot. Tap **E** to edit the shot's metadata. Tap **>** to open the full shot detail.
 
-**Shots made with a recipe show the recipe.** When a drink was pulled with a recipe active, the row leads with the drink-type icon and the **recipe's name** in place of the profile, and the profile moves down beside the bean — so nothing is lost, and the name you gave the drink is what you see first. An **archived** recipe's name is dimmed; its shots stay in history as normal.
+**Quality dots.** Small coloured dots after the upload icon flag what the automatic detectors found, so you can spot a bad shot without opening it: **red** for a truncated pour, channeling, or a skipped first frame, and **amber** for a grind issue. A clean shot shows none. The same detections are searchable as `channeling:yes`, `grind:yes` and `skipframe:yes` (below).
 
-**Tap the recipe name** on a row to show every shot made with that recipe. This matches on the recipe itself rather than its name, so renaming a recipe never splits its history, and two recipes that happen to share a name stay separate. A banner shows the active filter — tap **Clear** to return to the full list.
+**Shots made with a recipe show the recipe.** The row leads with the drink-type icon and the **recipe's name** in place of the profile, which moves down beside the bean — nothing is lost, and the name you gave the drink is what you see first. An **archived** recipe's name is dimmed; its shots stay in history as normal. The **Recipe** button (which creates a recipe *from* a shot) is hidden on these rows.
 
-Because a shot made with a recipe already has one, the **Recipe** button (which creates a recipe *from* a shot) is hidden on those rows.
+**Tap the recipe name** to show every shot made with it. This matches on the recipe itself rather than its name, so renaming never splits a recipe's history and two recipes sharing a name stay separate. A banner shows the filter — tap **Clear** to return to the full list.
 
 Check multiple shots (tap the checkbox on the left) to enable **Compare** mode.
 
@@ -991,14 +906,7 @@ Type in the search bar to filter by bean name, profile, roaster, grinder, recipe
 
 **Quality flag keywords:** `channeling:yes`, `temp:yes`, `grind:yes`, `skipframe:yes`
 
-**Recipe keyword:** `recipe:` narrows to the **recipe name only**, unlike plain typing — which also looks at beans, profile, grinder and notes and so pulls up more than you might expect.
-
-| Form | Example | Matches |
-|------|---------|---------|
-| Single word | `recipe:dad` | every recipe whose name contains "dad" — both *Dad Monday* and *Dad Tuesday* |
-| Quoted | `recipe:"dad tuesday"` | only *Dad Tuesday* — use this when names share a first word |
-
-Quotes are only needed when the text has spaces. Either form matches **part** of a name, so `recipe:"hometown blend latte"` finds *Hometown Blend Latte · D-Flow / Q* without typing the whole thing. To pin down one exact recipe with no guesswork, tap its name on a row instead.
+**Recipe keyword:** `recipe:` narrows to the **recipe name only**, unlike plain typing, which also searches beans, profile, grinder and notes. Both forms match *part* of a name — `recipe:dad` finds both *Dad Monday* and *Dad Tuesday*; quote it (`recipe:"dad tuesday"`) when the text has spaces. To pin down one exact recipe, tap its name on a row instead.
 
 **Range syntax**: `N` (exact), `N-M` (range), `N+` (minimum)
 
@@ -1056,9 +964,9 @@ From any shot detail view, tap the **AI button** to discuss that shot with the A
 
 ---
 
-## 10. Layout Editor
+## 11. Layout Editor
 
-The Layout Editor (v1.3.0+) lets you customize every zone of the idle screen.
+The Layout Editor lets you customize every zone of the idle screen.
 
 Access: **Settings → Layout**, or the web interface burger menu → **Layout Editor**.
 
@@ -1070,7 +978,7 @@ Access: **Settings → Layout**, or the web interface burger menu → **Layout E
 
 Add a widget to a zone, then arrange it:
 
-- **Reorder by drag-and-drop** — drag a widget chip to a new spot within its zone. (Earlier versions used select-then-arrow buttons; those are gone.)
+- **Reorder by drag-and-drop** — drag a widget chip to a new spot within its zone.
 - **Widget picker** — adding a widget opens a picker with labeled categories and a type-to-filter field.
 - **Per-widget options** — any configurable widget shows a **gear** indicator on its chip; tap it (or long-press the chip) to open its options. Only one widget's options panel is open at a time.
 - **Remove** — a configured widget asks for confirmation before it's removed, and **Reset to Default** is confirmed too.
@@ -1142,11 +1050,11 @@ The AI assistant can generate custom text HTML for you — describe what you wan
 
 ### Community Widget Library
 
-The Widget Library (v1.4.1+) in the web interface lets you browse, download, and share layout widgets with the community through decenza.coffee.
+The Widget Library in the web interface lets you browse, download, and share layout widgets with the community through decenza.coffee.
 
 ---
 
-## 11. Screensavers
+## 12. Screensavers
 
 Screensavers activate after a configurable idle timeout.
 
@@ -1167,25 +1075,25 @@ Configure in **Settings → Screensaver**:
 
 - **Screen: Sleep after** — how long before the screen turns off completely
 - **Screensaver: Dim after / Dim amount** — when and how much to dim before full sleep
-- **Auto-Wake** — scheduled wake days/time, plus the **Stay awake** duration that keeps the machine on after it wakes (see [Auto-Wake / Auto-Sleep](#15-automation))
+- **Auto-Wake** — scheduled wake days/time, plus the **Stay awake** duration that keeps the machine on after it wakes (see [Auto-Wake / Auto-Sleep](#16-automation))
 - **Video Category** — select which video/image category to rotate
 - **Display Type** — Videos & Images, Flip Clock, 3D Pipes, Shot Map, Strange Attractors, or Turn off
 - **Override system screen timeout** — enable this so Decenza controls the screen; without it, Android's own screen-off timer may blank the display before the screensaver activates
 
 ### Uploading Custom Media
 
-1. Enable the web server: **Settings → Data → Enable Server**
+1. Enable the web server: **Settings → History & Data → Enable Server**
 2. Open `http://<tablet-ip>:8888` in a browser
 3. Burger menu → **Upload images**
 4. Uploaded content rotates in the screensaver
 
 ### Screensavers as Layout Widgets
 
-From v1.4.1, non-video screensavers (including the flip clock) are also available as **layout widgets**, so you can display them directly on the idle screen.
+Non-video screensavers (including the flip clock) are also available as **layout widgets**, so you can display them directly on the idle screen.
 
 ---
 
-## 12. AI Assistant
+## 13. AI Assistant
 
 ### Setup
 
@@ -1199,9 +1107,7 @@ From v1.4.1, non-video screensavers (including the flip clock) are also availabl
    - **OpenRouter** — Access multiple models via one API key
    - **Ollama** — Local/offline AI at no API cost
 
-   A shot analysis costs somewhere between well under a cent and about six cents, depending entirely on which provider and model you pick — Gemini's default is the cheapest, Claude's the most expensive, with OpenAI in between. On Claude, follow-up questions within an hour of the first one cost much less, because the bulk of the prompt is served from cache. Settings → AI shows a running estimate for the model you have selected.
-
-   (Earlier versions of this page singled Claude out as the recommended choice for shot analysis. That was based on testing from several model generations ago and no longer holds.)
+   A shot analysis costs between well under a cent and about six cents depending on provider and model — Gemini's default is cheapest, Claude's most expensive, OpenAI in between. On Claude, follow-ups within an hour cost much less, since most of the prompt is served from cache. Settings → AI shows a running estimate for your selected model.
 3. Enter your **API key** (obtained from the provider's developer console)
 4. Tap **"Test Connection"** to verify
 5. Tap **"Continue Chat"** to open the AI conversation panel
@@ -1214,11 +1120,11 @@ Some providers offer more than one model. When they do, a **Model** dropdown app
 | **OpenAI (ChatGPT)** | GPT-5.6 Terra | **GPT-5.6 Luna** — much cheaper, and did as well in testing<br>**GPT-5.4** and **GPT-5.4 mini** — the previous generation |
 | **Google Gemini** | 2.5 Flash — more available (fewer "high demand" errors) | **3.5 Flash** — the most capable |
 
-On OpenAI, GPT-5.6 Terra is both cheaper and newer than GPT-5.4, so there is little reason to pick the older pair; they stay on the list because they are a known quantity. In side-by-side testing the two 5.6 models flagged a failed shot in the recent history that both 5.4 models missed.
+On OpenAI, GPT-5.6 Terra is both cheaper and newer than GPT-5.4, so there is little reason to pick the older pair — they stay on the list as a known quantity.
 
-If you have never picked a model you get the default, and it moves when the recommendation changes. **If you have explicitly chosen one, your choice is kept** — a new default never overrides it.
+If you've never picked a model you get the default, and it moves when the recommendation changes. **An explicit choice is kept** — a new default never overrides it.
 
-**OpenRouter** takes a free-text model ID and **Ollama** takes an endpoint + model name. The chosen model also syncs with the [web settings page](#14-web-server-remote-access) and is readable/writable by AI agents via the [MCP server](#13-mcp-server-ai-agent-control) (`aiModel`, `aiModelDisplay`, `aiAvailableModels`).
+**OpenRouter** takes a free-text model ID and **Ollama** takes an endpoint + model name. The chosen model also syncs with the [web settings page](#15-web-server-remote-access) and is readable/writable by AI agents via the [MCP server](#14-mcp-server-ai-agent-control) (`aiModel`, `aiModelDisplay`, `aiAvailableModels`).
 
 ![Settings → AI showing the provider button row with a provider selected and the Model dropdown expanded (e.g. Anthropic → Sonnet 4.6 / Sonnet 5) with its hint line](images/settings-ai-model.png)
 
@@ -1231,7 +1137,7 @@ The AI assistant is accessible from:
 
 The AI receives your full shot data as context — curves, profile, bean info, history — and can suggest grind adjustments, temperature changes, or profile switches.
 
-From **v1.2.9**, conversation history persists across app restarts for multi-session dialing-in.
+Conversation history persists across app restarts for multi-session dialing-in.
 
 If a request fails (for example, the AI service is briefly overloaded), your typed message is **kept** and a **Retry** button appears in the error box — tap it to re-send the same question without retyping.
 
@@ -1243,52 +1149,45 @@ The one thing the AI can't read from your shot's curves is how it actually **tas
 - **Body** — *Thin · Medium · Heavy*
 - **Overall** — the same 25/50/75/100 rating used elsewhere
 
-Tap what fits — every row is optional — and press **Ask**. The app turns your taps into the opening question ("Here's how this shot tasted… what do you think?") and sends it with the shot attached, so the AI dives straight into advice instead of first asking how it tasted. Prefer to type? Tap **Skip** and you're in the normal chat. The panel appears for any shot you haven't rated or described yet — including a brand-new shot while you're mid-conversation about the same beans, since each shot tastes a little different and is worth capturing. Once you've recorded a taste or rating for a shot, opening the assistant for it takes you straight to the chat.
+Tap what fits — every row is optional — and press **Ask**. Your taps become the opening question, sent with the shot attached, so the AI goes straight to advice instead of first asking how it tasted. **Skip** takes you to the normal chat. The panel appears for any shot you haven't rated or described yet, and once you have, the assistant opens straight into the chat.
 
-Your taps aren't only for the chat: they're saved to the shot (the rating, plus the taste and body) exactly as if you'd entered them on the review screen, so they enrich your dial-in history and — if you have Visualizer auto-upload on — upload to visualizer.coffee as the standard tasting-assessment scores (acidity, bitterness, mouthfeel). You can turn the panel off under **Settings → AI** (*"Ask how it tasted"*); with it off, the AI button opens the chat directly as before.
+Your taps are also **saved to the shot** — rating, taste, and body, exactly as if entered on the review screen — so they enrich your dial-in history and, with Visualizer auto-upload on, upload as the standard tasting-assessment scores (acidity, bitterness, mouthfeel). Turn the panel off under **Settings → AI** (*"Ask how it tasted"*).
 
 The same **Taste** and **Body** choices also appear on the **post-shot review** screen next to the rating, so you can record them there whether or not you use the assistant.
 
 ---
 
-## 13. MCP Server (AI Agent Control)
+## 14. MCP Server (AI Agent Control)
 
 From **v1.6.0**, Decenza includes a **Model Context Protocol (MCP) server** — a standard that lets external AI agents like Claude Desktop connect directly to your DE1. Unlike the in-app AI (which sends requests to a cloud provider through a chat interface), an MCP-connected AI runs locally and has direct, real-time access to the machine.
 
-The MCP server exposes a broad tool set across seven categories — machine state, machine control, shot history, profiles, settings, scale, and BLE devices — plus seven live resources for push notifications. An external AI agent can do nearly everything the on-screen UI can do: start shots, edit profiles, switch themes, scan for BLE devices, trigger backups, and more.
+The MCP server exposes **97 tools** across seven categories — machine state, machine control, shot history, profiles, settings, scale, and BLE devices — plus seven live resources for push notifications. An external AI agent can do nearly everything the on-screen UI can do: start shots, edit profiles, switch themes, scan for BLE devices, trigger backups, and more.
 
-### Setting Up
+**There are two ways to connect an AI to it, and you only need one.** Pick whichever suits you — setting up both gains you nothing.
 
-The MCP server runs inside Decenza on **any platform** (Android tablet, iOS, Windows, macOS, Linux). Claude Desktop on your **Mac or Windows computer** connects to it over your local WiFi network (below). From **v2.0**, the **Claude and ChatGPT mobile apps** can also connect — from anywhere, not just your home network — using the built-in **Remote Access** connector ([see below](#remote-access-from-anywhere)).
+| | Works from | What it takes |
+|---|---|---|
+| **[Remote Access](#remote-access--the-recommended-setup)** *(recommended)* | The **Claude and ChatGPT phone and tablet apps**, plus desktop — anywhere in the world | Two toggles and a URL you paste into the app. No terminal, no install, nothing left running on a computer |
+| **[Claude Desktop on your WiFi](#alternative-claude-desktop-on-the-same-wifi)** | Claude Desktop only, on a Mac or Windows computer on the same network | Node.js, a terminal, and an install script |
 
-#### On the tablet — turn both servers on first
+**Remote Access is the one to choose.** It is the only route that reaches the **mobile and tablet apps** — which is where most people actually want to ask about a shot — and it is less work to set up, not more.
 
-> **Important:** complete both of the steps below in Decenza before you open anything in your computer's browser. The setup page lives inside the running app — if either toggle is off, the page won't load (web server off) or the install will fail later (MCP off).
+### Before You Start
 
-1. **Enable the web server.** Go to **Settings → Data → Enable Server** (see [§14 Web Server](#14-web-server-remote-access)). The MCP server runs on the same port (8888) and shares its authentication, so the web server has to be on for any `/mcp/*` URL to respond.
-2. **Enable MCP.** Go to **Settings → AI → MCP Server** and toggle **Enable MCP Server**. The MCP endpoint (`http://<tablet-ip>:8888/mcp`) becomes reachable; access level and confirmation defaults are set on this page too.
+Two toggles in Decenza, whichever route you take:
 
-Confirm both are on before moving to the computer.
+1. **Enable the web server** — **Settings → History & Data → Enable Server**. The MCP server shares its port (8888) and authentication, so nothing under `/mcp/*` responds while it is off.
+2. **Enable MCP** — **Settings → AI → MCP Server**, toggle **Enable MCP Server**. Access level and confirmation defaults live on this page too.
 
-#### On your computer
+The server itself runs inside Decenza on **any platform** — Android tablet, iOS, Windows, macOS, Linux.
 
-3. **Install [Claude Desktop](https://claude.ai/download)** if you don't already have it. Mac or Windows only.
-4. **Open `http://<tablet-ip>:8888/mcp/setup` in a browser.** This page is generated by Decenza itself, detects your OS, and shows the exact install command to copy. It also displays the live MCP enabled/disabled status, the active tool count, and uninstall instructions. If the page doesn't load, the web server is still off — go back to step 1.
-5. **Run the install command in a terminal.** It will be one of:
-   - **macOS / Linux:** `curl -fsSL http://<tablet-ip>:8888/mcp/install.sh | bash`
-   - **Windows (PowerShell):** `powershell -c "irm http://<tablet-ip>:8888/mcp/install.ps1 | iex"`
+### Remote Access — the recommended setup
 
-   The script installs **Node.js** if you don't already have it, then writes the Decenza MCP server entry into Claude Desktop's config so Claude can find your DE1 over the network.
-6. **Quit and reopen Claude Desktop** so it picks up the new MCP server.
-7. **Ask Claude:** *"What's the current state of my espresso machine?"* If you see live water level, profile, and machine phase in the answer, you're connected.
+Remote Access makes the MCP server reachable over the **public internet**, so the **Claude and ChatGPT apps** — mobile or desktop — can reach your DE1 from anywhere, not just your home WiFi. There is nothing to install and no terminal involved: you turn it on, authorize once, and paste a URL into your AI app.
 
-To remove the connection later, the same `/mcp/setup` page shows the matching uninstall command.
+It is **off by default** and fully opt-in. Only the tokenized MCP connector is exposed — nothing else on your device — and the link is protected by a secret token you can rotate or revoke at any time.
 
-### Remote Access (from anywhere)
-
-The setup above works over your **local WiFi**. From **v2.0**, Decenza can also make the MCP server reachable over the **public internet**, so the **Claude and ChatGPT mobile apps** can control your DE1 when you're away from home. It is **off by default** and fully opt-in. Only the tokenized MCP connector is exposed — nothing else on your device — and the link is protected by a secret token you can rotate or revoke at any time.
-
-Configure it in **Settings → AI → MCP Server → Remote Access**, or from the [web settings page](#14-web-server-remote-access) (easier on a computer with a keyboard). There are two methods:
+Configure it in **Settings → AI → MCP Server → Remote Access**, or from the [web settings page](#15-web-server-remote-access) (easier on a computer with a keyboard). There are two methods:
 
 - **Tailscale (built-in)** — the simplest option, with no server of your own to run. Decenza runs an embedded [Tailscale](https://tailscale.com) node and publishes a stable, private public link of the form `https://decenza-<device>.<your-tailnet>.ts.net/mcp/<token>`. One-time setup:
   1. Turn on **Enable remote access** and choose **Tailscale**.
@@ -1313,11 +1212,23 @@ Configure it in **Settings → AI → MCP Server → Remote Access**, or from th
 
 **Rotating the token.** The **Rotate token** button issues a fresh token and immediately kills the old connector URL, dropping any live connection. Use it if a URL ever leaks, then paste the new URL into your AI app.
 
-**Signing out of Tailscale (fixing a login loop).** In Tailscale mode a **Sign out of Tailscale** button appears under the Remote Access settings. It clears this device's stored Tailscale identity. Use it if the sign-in link keeps failing — for example if you see *"Device with nodekey … already exists; please log out explicitly"* or *"403 — User is not authorized to view this auth request."* Those errors mean the device is still bound to a Tailscale account (or a deleted tailnet) that no longer matches the one you're signing in with. To recover:
+**Stuck on the Tailscale sign-in?** A **Sign out of Tailscale** button clears this device's stored identity — see [FAQ: Remote Access](FAQ#web-server-and-remote-access).
 
-1. In your web browser, sign in to the [Tailscale admin console](https://login.tailscale.com/admin) with the account you want the tablet on (use a private/incognito window if the browser is stuck on the wrong account), and under **Machines** delete the old `decenza-<device>` entry if it's there.
-2. In Decenza, tap **Sign out of Tailscale** and confirm. This wipes the stored identity and shows a fresh sign-in link.
-3. Open that fresh link and authorize with the intended account, then enable **Funnel** for the device as in the setup steps above.
+### Alternative: Claude Desktop on the same WiFi
+
+*Use this **instead of** Remote Access, not as well as it.* If you'd rather not expose anything to the internet, Claude Desktop can reach the MCP server directly over your local network — but only from a Mac or Windows computer on that network, never from a phone or tablet. It needs Node.js and a terminal.
+
+1. Install [Claude Desktop](https://claude.ai/download).
+2. Open **`http://<tablet-ip>:8888/mcp/setup`** in a browser. Decenza generates this page itself — it detects your OS, shows the exact install command, and reports the live MCP status and tool count. If it doesn't load, the web server is still off.
+3. Run the command it gives you:
+   - **macOS / Linux:** `curl -fsSL http://<tablet-ip>:8888/mcp/install.sh | bash`
+   - **Windows (PowerShell):** `powershell -c "irm http://<tablet-ip>:8888/mcp/install.ps1 | iex"`
+
+   It installs Node.js if you don't have it, then writes the Decenza entry into Claude Desktop's config.
+4. **Quit and reopen Claude Desktop.**
+5. Ask Claude *"What's the current state of my espresso machine?"* — live water level, profile and phase means you're connected.
+
+To remove it later, run the matching `uninstall.sh` command from the same setup page and restart Claude Desktop.
 
 > **Note:** Remote Access exposes only the MCP connector — the same [access-level](#access-levels) and [confirmation](#confirmation) gating below still applies to everything the AI does. It does not open the web interface, or anything else, to the internet.
 
@@ -1404,21 +1315,7 @@ The two channels exist by design: when you're at the machine, the dialog goes wh
 
 #### Settings — full read/write parity
 
-The AI can read every setting Decenza exposes and write any setting that is not sensitive (API keys and passwords are excluded). Coverage spans every Settings tab:
-
-- **Preferences** — theme mode, dark/light theme names, auto-sleep, post-shot review timeout, extraction view, smart charging, steam options, refill kit override, per-screen scale, flow calibration
-- **Connections** — saved DE1 and scale addresses, scale type, USB scale toggle, known scales
-- **Espresso / Steam / Water / Flush** — temperatures, durations, presets, target volumes, vessel sizes
-- **DYE (Dial Your Espresso)** — dose, bean info, grinder, burrs
-- **Screensaver** — type, timeout, brightness, custom video selection
-- **Accessibility** — TalkBack/VoiceOver options, TTS volume, tick sounds, extraction announcements
-- **AI** — provider, model, MCP toggles, Discuss Shot app
-- **History / Data** — grouping, sort order, backup/restore
-- **Themes** — apply a preset theme by name (`Default Dark`, `Default Light`, or any user-created theme)
-- **Home Automation (MQTT)** — broker URL, topic, enabled toggle, plus connect/disconnect/publish-discovery actions
-- **Update / Language / Battery / Heater / Auto-favorites** — full coverage
-
-The AI can also reset stop-at-weight learning data and clear flow calibration multipliers from the settings tools.
+The AI can read every setting Decenza exposes and write any setting that is not sensitive (API keys and passwords are excluded) — every Settings tab is covered, from machine and connection options through espresso/steam/water/flush presets, DYE metadata, screensaver, accessibility, AI, history, themes, MQTT, language, and battery. It can also reset stop-at-weight learning and clear flow calibration multipliers.
 
 #### Housekeeping *(Control or Full Automation level)*
 
@@ -1445,15 +1342,14 @@ This is what makes "Claude noticed I just pulled a shot" possible — the dialin
 
 ### Dialing In with Claude Desktop
 
-The most powerful use case is using Claude Desktop as your shot-by-shot dialing advisor:
+Claude Desktop works well as a shot-by-shot dialing advisor:
 
-1. Pull a shot — Claude is notified instantly via the `decenza://shots/recent` resource
-2. Claude calls `dialing_get_context` and gets the full picture in one call: shot curves, profile recipe, per-profile knowledge, your last several shots with the same profile family, bean metadata, grinder context (your observed setting range and step size), and espresso reference tables
-3. Claude analyzes the shot using its own reasoning and suggests changes
-4. If you approve, Claude calls `settings_set` to adjust grind, dose, temperature, or yield directly — or `profiles_set_active` to suggest a different profile
-5. Tell Claude how the shot tasted — it records your notes via `shots_update` and tracks your dialing progress across sessions
+1. Pull a shot — Claude is notified instantly via `decenza://shots/recent`
+2. It calls `dialing_get_context` for the full picture in one call: shot curves, profile recipe, your recent shots on the same profile family, bean metadata, grinder context, and espresso reference tables
+3. It suggests changes, and on your approval calls `settings_set` to adjust grind, dose, temperature or yield — or `profiles_set_active` for a different profile
+4. Tell it how the shot tasted; it records that via `shots_update` and tracks progress across sessions
 
-Unlike the in-app AI, there is no per-shot API cost: Claude Desktop runs locally and calls tools directly. Claude can also maintain a long conversation across many shots without context trimming.
+There's no per-shot API cost here — Claude Desktop calls the tools directly — and the conversation can run across many shots without context trimming.
 
 ### Discuss Shot
 
@@ -1477,11 +1373,11 @@ Server-side limits:
 
 ---
 
-## 14. Web Server (Remote Access)
+## 15. Web Server (Remote Access)
 
 ### Enabling
 
-**Settings → Data → Enable Server** → toggle on. The IP address and port (default 8888) are shown.
+**Settings → History & Data → Enable Server** → toggle on. The IP address and port (default 8888) are shown.
 
 Access from any browser on the same network: `http://<tablet-ip>:8888`
 
@@ -1491,7 +1387,7 @@ The web interface shows shots as cards in a grid — profile, dose → yield, ra
 
 The burger menu (☰, top-right) gives access to everything else:
 
-![Web interface burger menu showing Put to Sleep, Remote Control, Layout Editor, Theme Editor, Backup and more](images/web-menu.png)
+![The web interface with the burger menu open: Put to Sleep, Shot History, Recipes, Beans, Equipment, Remote Control, AI and Web Service Connections, Download Database, Upload Screensaver Media, Layout Editor, Theme Editor, Download Backup, Restore Backup, AI Conversations and Debugging Tools, over a grid of shot cards](images/web-menu.png)
 
 | Menu item | Function |
 |-----------|---------|
@@ -1501,7 +1397,7 @@ The burger menu (☰, top-right) gives access to everything else:
 | Beans | Browse and edit bean bags |
 | Equipment | Grinders, baskets, and other gear |
 | Remote Control | Setup guide for mirroring the tablet screen to your computer — see [below](#remote-control-screen-mirroring) |
-| AI and Web Service Connections | Configure the AI provider, Visualizer credentials, MQTT, and — from **v2.0** — the [MCP server and Remote Access](#13-mcp-server-ai-agent-control) (access level, connector URL, token rotation) |
+| AI and Web Service Connections | Configure the AI provider, Visualizer credentials, MQTT, and — from **v2.0** — the [MCP server and Remote Access](#14-mcp-server-ai-agent-control) (access level, connector URL, token rotation) |
 | Download Database | Download raw SQLite shots database |
 | Upload Screensaver Media | Add images/videos for the screensaver |
 | Layout Editor | Customize the idle screen layout |
@@ -1515,21 +1411,9 @@ The burger menu (☰, top-right) gives access to everything else:
 
 ### Remote Control (screen mirroring)
 
-The **Remote Control** menu item is a setup guide, not a control panel. It walks you through [scrcpy](https://github.com/Genymobile/scrcpy) — a free, open-source tool that mirrors the tablet's screen into a window on your computer, where you can drive Decenza with your mouse and keyboard. Everything the tablet can do, you can do from that window.
+The **Remote Control** menu item is a setup guide, not a control panel. It walks you through [scrcpy](https://github.com/Genymobile/scrcpy) — a free, open-source tool that mirrors the tablet's screen into a window on your computer, where you can drive Decenza with your mouse and keyboard. The page fills in your tablet's IP automatically and gives you copy-buttons for each command.
 
-The page fills in your tablet's IP address automatically and gives you copy-buttons for each command.
-
-**The tablet needs a one-time setup first.** Android refuses debugging connections over WiFi until you enable them and authorise your computer — without this, `adb connect` fails with *"connection refused"* / error 10061:
-
-1. **Developer options** — **Settings → About tablet**, tap **Build number** seven times.
-2. **Debugging** — **Settings → System → Developer options**, turn on **USB debugging** (and **Wireless debugging** on Android 11+).
-3. **Authorise the computer** — either:
-   - **With a cable:** plug the tablet in, unlock the screen, tick **Always allow from this computer** on the *"Allow USB debugging?"* prompt and tap **Allow**, then run `adb tcpip 5555` and unplug. Works on any Android version.
-   - **Wirelessly (Android 11+):** tap the words **Wireless debugging** (not the toggle) → **Pair device with pairing code**, then run `adb pair <ip>:<port>` with the port shown on the tablet and type the six-digit code.
-
-Then `adb connect <tablet-ip>:5555` and `scrcpy`.
-
-> **After a tablet reboot** `adb tcpip 5555` is forgotten — repeat the cable step. Wireless pairing survives a reboot, but the port changes, so check the **Wireless debugging** screen for the current one. Note that the pairing port and the connect port are two different numbers.
+**The tablet needs a one-time Android debugging setup first** — enable Developer options and USB/Wireless debugging, then authorise your computer. The web page walks you through it; the [FAQ](FAQ#web-server-and-remote-access) has the same steps plus what to redo after a reboot.
 
 Useful scrcpy options: `--stay-awake`, `--turn-screen-off` (saves the tablet's battery), `--max-size 1024` (smoother over WiFi), `--window-title "DE1"`.
 
@@ -1543,7 +1427,7 @@ From **v1.5.5**, secure the web server for internet access:
 
 ---
 
-## 15. Automation
+## 16. Automation
 
 ### MQTT (Home Automation)
 
@@ -1565,7 +1449,7 @@ Decenza can publish machine state to an MQTT broker (e.g., Home Assistant, Node-
 - `decenza/temperature` — brew water temperature (°C)
 - `decenza/water_level` — tank level
 
-**Remotely switch profiles** (v1.2.9+): publish a profile name to `decenza/profile/set`.
+**Remotely switch profiles**: publish a profile name to `decenza/profile/set`.
 
 ### Auto-Wake / Auto-Sleep
 
@@ -1575,15 +1459,9 @@ Schedule the DE1 to turn on automatically and stay on through your morning.
 - Choose the **days** and the **wake time** (e.g., 7:00 AM)
 - Set the **Stay awake** duration — how long to keep the machine on after the wake time (e.g., 8 h; up to 12 h)
 
-**How the stay-awake window works:**
+**How the stay-awake window works:** the window runs from the wake time to *wake time + Stay-awake duration* (wake 7:00 AM, stay awake 8 h → on until 3:00 PM), and may cross midnight. **Inside it the machine stays on no matter what** — the schedule outranks the normal auto-sleep timeout, and it holds even if the app wasn't running at the wake minute or you turned the machine on yourself, because the window is checked against the clock continuously rather than armed once. Outside the window, the normal idle timeout applies.
 
-- The window runs from the wake time to *wake time + Stay-awake duration* — e.g. wake 7:00 AM, stay awake 8 h → the machine stays on until 3:00 PM.
-- **Inside the window the machine stays on no matter what.** The schedule takes priority over the normal auto-sleep timeout, so the machine won't drop to sleep just because nobody pulled a shot for a while.
-- This holds even if the app wasn't running at the exact wake minute, you turned the machine on yourself, or the tablet had paused the app in the background. The window is checked against the clock continuously, not armed once at the wake moment.
-- A window may run past midnight — e.g. wake 10:00 PM, stay awake 8 h → on until 6:00 AM.
-- **Outside the window**, the normal auto-sleep / idle timeout applies as usual.
-
-> **Upgrading from an older version:** the machine now reliably stays on for the **full** duration you set. Earlier versions could sleep early (typically after the idle timeout) when the app wasn't running at the exact wake time — common on tablets that suspend the app overnight. If the machine now stays hot longer than you're used to, lower the **Stay awake** duration in **Settings → Screensaver**.
+> If the machine now stays hot longer than you're used to, lower the **Stay awake** duration.
 
 ### Decenza Pocket (Companion App)
 
@@ -1597,7 +1475,7 @@ Schedule the DE1 to turn on automatically and stay on through your morning.
 
 ---
 
-## 16. Home Screen Widget
+## 17. Home Screen Widget
 
 *New in v1.7.6.*
 
@@ -1642,17 +1520,11 @@ Two widget sizes are supported on iOS (Small and Medium); Android widgets are re
 
 The widget shows the most recent **saved** espresso. Aborted shots and steam sessions don't update the last-shot line.
 
-### Troubleshooting
-
-- **Widget is stuck on "Disconnected"** while the app is connected:
-  - On **iOS**, force-quit and reopen Decenza so it republishes the snapshot.
-  - On either platform, make sure the device hasn't been low on memory (the OS can reclaim the app process; once Decenza re-runs the widget will update).
-- **Last shot isn't updating**: the widget shows the most recent shot that was **saved** to Shot History. If you have auto-save turned off and don't keep the shot, the widget won't display it.
-- **Widget isn't in the picker**: open Decenza at least once after a fresh install or update, then return to the widget picker. On iOS, also confirm you're on iOS 17 or later.
+> Widget stuck, blank, or missing from the picker? See [FAQ: Home Screen Widget](FAQ#home-screen-widget).
 
 ---
 
-## 17. Data Management
+## 18. Data Management
 
 ### History & Data Settings
 
@@ -1664,25 +1536,27 @@ This settings tab centralizes all data management: Auto-Favorites, Auto-Upload t
 
 Transfer all data (profiles, shots, settings, AI conversations) between two Decenza devices over WiFi — works across platforms (Android → iOS, Android → Windows, etc.).
 
-1. **Source device**: Settings → Data → **Enable Server**
-2. **Target device**: Settings → Data → **Search for Devices**
+1. **Source device**: Settings → History & Data → **Enable Server**
+2. **Target device**: Settings → History & Data → **Search for Devices**
 3. Select the source device from the list
 4. Choose what to import: **All**, or individually (Profiles, Shots, Settings, Media, AI history)
 5. Tap **Import** — data transfers over WiFi
 
 ### Backup and Restore
 
-**Automatic backups** (v1.5.5+): Decenza backs up all data daily. Backups survive app reinstalls.
+**Automatic backups**: Decenza backs up shots, settings, profiles, and media daily, and the backups survive app reinstalls. On **Settings → History & Data** you can set the **Backup Time**, see when the next one runs, and restore by picking a dated entry from **Restore from Backup**. Backups are written to `Documents/Decenza Backups/` and kept for 5 days. **Backup Now** runs one immediately.
 
 **Manual backup**: Web interface burger menu → **Backup** → download a `.zip` file.
 
 **Restore**: Web interface burger menu → **Restore** → upload a `.zip` → select which data types to restore.
 
+**Export Shots to File** (*Mirror shots to JSON files*) writes each shot as Visualizer-format JSON into the history folder alongside your profiles. These files are for your own archive — the app never reads them back.
+
 ### Importing from the DE1 App
 
 **Profiles**: Double-tap Profiles → Import → **"Tablet"** — scans the de1app profile folder on the same device.
 
-**Shot history**: Settings → Data → **Import from DE1 App** — converts de1app shot files to Decenza's SQLite database, including all DYE metadata.
+**Shot history**: Settings → History & Data → **Import from DE1 App** — converts de1app shot files to Decenza's SQLite database, including all DYE metadata.
 
 ### Recover Shots from Visualizer
 
@@ -1693,17 +1567,15 @@ If shots are missing from this device's history but exist in your Visualizer.cof
 3. Pick a **From** and **To** date (the range defaults to the last 30 days). The range is inclusive of both days.
 4. Tap **Retrieve**. Decenza lists the shots in that range, downloads each full shot (telemetry + metadata + profile), and imports the ones you don't already have.
 
-A progress line reports how many were imported, how many were skipped (already present), and how many failed. Shots you still have locally are **skipped automatically**, so it's safe to re-run the same range — re-running only fills in what's missing and never creates duplicates. Recovered shots include their curves, frame markers, DYE metadata, and taste notes, exactly as if they'd been saved on this device.
-
-If a shot fails on a temporary network hiccup it's retried automatically; anything still counted as *failed* at the end can be picked up by simply running the recovery again. For very large libraries, choose a more recent range if you're told there are too many shots to search through.
+A progress line reports how many were imported, skipped (already present), or failed. Shots you still have locally are skipped automatically, so it's **safe to re-run the same range** — it fills in what's missing and never duplicates, which is also how you pick up anything that failed on a network hiccup. Recovered shots include curves, frame markers, DYE metadata, and taste notes. For very large libraries, choose a more recent range if you're told there are too many shots to search through.
 
 ### Obsidian Integration
 
-From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your Obsidian vault. Find it in the GitHub repository under `obsidian-plugin/`. Connect it to Decenza's REST API over your local network.
+An Obsidian plugin lets you browse and embed shot data in your Obsidian vault. Find it in the GitHub repository under `obsidian-plugin/`. Connect it to Decenza's REST API over your local network.
 
 ---
 
-## 18. Settings Reference
+## 19. Settings Reference
 
 ### Connections
 
@@ -1717,17 +1589,17 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 ### Machine
 
-![Machine settings part 1: Battery Charging, Steam Heater, Theme Mode, Extraction View, Water Level](images/settings-machine-1.png)
+![Machine settings, first screen: Battery Charging with Smart Charging Mode, Steam Heater, Theme Mode with Glass chrome and the Background Change button, Water Level, Temperature unit, and Water Refill Threshold](images/settings-machine-1.png)
 
-![Machine settings part 2: Shot Map, Shot Review Timer, Screen Zoom, Refill Kit, Pocket Integration, Simulation Mode (desktop only)](images/settings-machine-2.png)
+![Machine settings, scrolled down: Auto flush wand and Two-tap to stop steaming, the Shot Map card with a Manual city set, Extraction View (Shot Chart or Cup Fill), Refill Kit, Shot Review Timer and Pocket Integration](images/settings-machine-2.png)
 
-- **Battery Charging** — Smart Charging Mode: Off (always charge), On (55–65%), Night (90–95%) to extend battery lifespan
+- **Battery Charging** — Smart Charging Mode: Off (always charge), On (55–65%), Night (90–95%) to extend battery lifespan. This controls the **USB port on the front of the DE1**, so it only applies to a tablet powered from the machine
 - **Steam Heater** — Keep heater on when idle; Auto flush wand after N seconds; Two-tap to stop steaming
-- **Theme Mode** — Follow system theme; choose Dark and Light theme variants; **Glass chrome** — make cards and bars translucent under any theme; **Background** — pick one of twenty built-in colours and patterns, or your own image, applied across every page. See [Backgrounds](#backgrounds) below
+- **Theme Mode** — Follow system theme; choose Dark and Light theme variants; **Glass chrome** — make cards and bars translucent under any theme; **Background** — pick one of nineteen built-in colours plus a pattern, or your own image, applied across every page. See [Backgrounds](#backgrounds) below
 - **Extraction View** — Shot Chart or Cup Fill visualization during espresso
 - **Temperature unit** — **Show temperatures in Fahrenheit (°F)** (default off = Celsius). Display only: temperatures are always stored in Celsius, but this changes how they're shown and entered everywhere — brew and temperature dialogs, the Shot Plan, live shot graphs, and shot history and comparison views all follow it.
 - **Water Level** — Show in ml; Water Refill Threshold (mm)
-- **Shot Map** — Share shots on the global map at decenza.coffee; location is approximated to ±11 km for privacy
+- **Shot Map** — Share shots on the global map at decenza.coffee. Coordinates are rounded to ±11 km for privacy. Set a **Manual city** to place yourself without GPS — it's geocoded once and overrides the device location, so it doubles as a deliberate override if you'd rather not publish where you actually are. **Test** opens a globe showing the spot you'll appear at
 - **Shot Review Timer** — Return to idle after N minutes of reviewing a shot
 - **Screen Zoom** — Configure zoom per screen
 - **Pocket Integration** — Allow Decenza Pocket app remote viewing/control
@@ -1738,9 +1610,11 @@ From **v1.3.3**, an Obsidian plugin lets you browse and embed shot data in your 
 
 The **Maintenance** card on Settings → Machine is the home for machine-upkeep operations.
 
-**Descaling Wizard** — guides you through descaling the DE1's boiler, group head, and steam system using the machine's built-in descale routine. Prepare a 5% citric acid solution (the wizard shows the exact water and citric-acid amounts), disable the steam heater and wait for it to cool below 60 °C, remove the steam tip, then start. Follow the on-screen steps; when the cycle finishes the wizard shows detailed rinsing instructions — rinse thoroughly, as leftover citric acid must be flushed out completely. You can repeat the cycle until the solution is used up. The wizard was previously reached from the Profiles page; it now lives here.
+![The Maintenance card on Settings → Machine, with Descaling Wizard and Transport Mode](images/settings-maintenance.png)
 
-**Transport Mode** — drains all water from inside the machine so it can be safely powered off, stored, or shipped — for example before a vacation, or if the machine may be exposed to freezing temperatures. Wake the machine and let it warm up to ready temperature first (on current firmware the drain won't start while the machine is still heating), then start Transport Mode and follow the prompts, pulling the water tank forward when asked so the machine draws air instead of water. The machine pumps until it runs dry and stops on its own. When draining finishes: if the machine ran until no more water came out, it is empty and ready to power off for transport; if you stopped it early, it may still hold water — run Transport Mode again to finish draining.
+**Descaling Wizard** — walks you through the DE1's built-in descale routine for the boiler, group head, and steam system. Prepare a 5% citric acid solution (the wizard gives the exact amounts), disable the steam heater and let it cool below 60 °C, remove the steam tip, then start. When the cycle finishes the wizard shows rinsing instructions — rinse thoroughly, since leftover citric acid must be flushed out completely. Repeat the cycle until the solution is used up.
+
+**Transport Mode** — drains all water from inside the machine so it can be safely powered off, stored, or shipped: before a vacation, or if it may be exposed to freezing temperatures. Wake the machine and let it reach ready temperature first (current firmware won't start the drain while heating), then follow the prompts, pulling the water tank forward when asked so the machine draws air instead of water. It pumps until dry and stops on its own. If you stopped it early it may still hold water — run Transport Mode again to finish.
 
 ### Calibration
 
@@ -1753,28 +1627,20 @@ The **Maintenance** card on Settings → Machine is the home for machine-upkeep 
 - **Prefer Weight over Volume** — when a Bluetooth scale is paired, ignore SAV and rely on SAW alone. Useful when scale accuracy is higher than the DE1 flow sensor for your profile type.
 - **Steam Health** — longitudinal tracking of steam pressure and temperature. Shows warning bars when readings drift from your clean-machine baseline, indicating scale buildup in the steam circuit. Tap **Reset** after descaling to establish a new baseline. See [Steam Health](#steam-health).
 
-### Shot History
+### The other tabs
 
-- **Auto-Favorites** — enable dynamic pill row from recent bean+profile combinations
-- **Auto-upload to Visualizer** — send each shot automatically
+Each has its own chapter — this is the map:
 
-### AI
-
-- **Provider** — OpenAI, Anthropic, Gemini, OpenRouter, Ollama
-- **API Key** — stored locally, never uploaded
-- **Model** — provider-specific model selection
-- **MCP Server** — enable for external AI agent control
-- **Auto-show after shot** — dial-in suggestions after each extraction
-
-### Data
-
-- **Enable Server** — web server toggle; shows IP and port
-- **Search for Devices** — device-to-device transfer
-- **Backup Now / Restore** — manual backup/restore
-
-### Theme
-
-- Color customization and palette generator (see [Themes](#19-themes-and-language))
+| Tab | Covers | Chapter |
+|-----|--------|---------|
+| **History & Data** | Enable Server, device-to-device transfer, backup/restore, DE1 app import, Auto-Favorites | [§17 Data Management](#18-data-management) |
+| **AI** | Provider, API key, model, MCP server, Remote Access, "Ask how it tasted" | [§12](#13-ai-assistant) · [§13](#14-mcp-server-ai-agent-control) |
+| **Themes** | Colour roles, palette generator | [§19](#20-themes-and-language) |
+| **Layout** | Idle-screen zones and widgets | [§10](#11-layout-editor) |
+| **Screensaver** | Screensaver type, dimming, Auto-Wake | [§11](#12-screensavers) · [§15](#16-automation) |
+| **Visualizer** | Credentials, auto-upload, shot recovery | [§9](#visualizercoffee-upload) · [§17](#recover-shots-from-visualizer) |
+| **MQTT** | Broker, discovery, published topics | [§15](#16-automation) |
+| **Lang & Access** | Language, string editing, accessibility | [§19](#language-and-accessibility) · [§20](#21-accessibility) |
 
 ### About
 
@@ -1823,7 +1689,7 @@ To manage firmware: **Settings → About → DE1 Firmware → Manage**.
 
 ---
 
-## 19. Themes and Language
+## 20. Themes and Language
 
 ### Changing the Theme
 
@@ -1841,59 +1707,45 @@ For font sizes, CRT shaders, live preview, and additional theme options, use the
 
 ### Glass Chrome
 
-**Settings → Machine → Theme Mode → Glass chrome** makes cards, bars and dialogs translucent so
-whatever is behind them shows through. It is an option rather than a theme, so it works with any
-theme — the defaults or one of your own — and it stays on when you switch themes or between light
-and dark. It is always on when a background image or the last-shot chart is set, since solid
-panels sitting on a picture look like slabs.
+**Settings → Machine → Theme Mode → Glass chrome** softens the bars, tiles and controls. With a
+background image or the last-shot chart set, cards and dialogs also turn translucent so the picture
+shows through — and in that case it is always on, since solid panels sitting on a picture look like
+slabs. It is an option rather than a theme, so it works with any theme and stays on when you switch
+themes or between light and dark.
 
 ### Backgrounds
 
-**Settings → Machine → Theme Mode → Background** opens a chooser with two sections.
+**Settings → Machine → Theme Mode → Background** opens a chooser with four sections — **Pattern**, **Last shot**, **Colours** and **Images** — plus a live preview of the idle screen in the corner that updates as you highlight tiles.
 
-**Colours** are nineteen built-in backgrounds named after coffee and the things around it, from
-darkest to lightest: **French Roast**, **Cold Brew**, **Espresso**, **Green Bean**,
-**Ristretto**, **Cast Iron**, **Walnut** and **Barista**; the lighter darks **Machine Steel**
-and **Denim Apron**; and the milk-and-cup range **Brushed Steel**, **Cortado**, **Latte**,
-**Oat Milk**, **Crema**, **Cappuccino**, **Steam**, **Flat White** and **Porcelain**. They
-exist for anyone who wants something other than the stock dark blue but finds a full-screen
-photo too busy to work in front of.
+![The Background chooser: a live idle-screen preview, a Pattern row (None, Grain, Dot Grid, Pinstripe, Twill, Weave, Linen), Last Shot and Last Shot (Advanced) tiles, and a Colours row running from French Roast through Walnut, with Cancel and Apply](images/settings-backgrounds.png)
 
-**Patterns** are a separate choice — **Grain**, **Dot Grid**, **Pinstripe**, **Twill**,
-**Weave** and **Linen** — and any of them can sit on any colour, so the two rows together give
-you every combination. Each pattern tile previews itself on the colour you have selected.
+**Colours** — nineteen built-in backgrounds named after coffee and the things around it, running
+from **French Roast** at the dark end to **Porcelain** at the light. For anyone who wants
+something other than the stock dark blue but finds a full-screen photo too busy to work in front of.
 
-Every colour is available whatever theme you are on, light or dark. Text, icons and card
-colours are worked out from the background you pick, so a pale background stays readable under
-a dark theme and vice versa. One consequence worth knowing: while a background colour is
-selected it decides the text colour, so a custom text colour set in the theme editor is not
-used. Your accent and graph colours still come from your theme, but the ones that have to be read
-as text — the accent, and the warning, error and success colours — are deepened as far as they
-need to be to stay legible on a pale background, keeping their hue. On a dark one they are left
-exactly as your theme sets them.
+**Patterns** — **Grain**, **Dot Grid**, **Pinstripe**, **Twill**, **Weave** and **Linen**. Any
+pattern sits on any colour, and each tile previews itself on the colour you have selected.
+
+Every colour works under any theme, light or dark: text, icons and card colours are derived from
+the background you pick, so a pale background stays readable under a dark theme and vice versa.
+One consequence — while a background colour is selected it decides the text colour, so a custom
+text colour from the theme editor isn't used. Accent, warning, error and success colours keep
+their hue but are deepened as needed to stay legible on a pale background.
 
 **Images** are your own uploads plus any stock screensaver images already downloaded to this
-device. Stock images appear here gradually as the background download progresses; if screensaver
-image caching is turned off, none will ever appear.
+device (they appear gradually as that download progresses, and never if screensaver image caching
+is off).
 
-**Last shot** turns the chart of your most recent espresso into the wallpaper. There are two
-entries: **Last Shot** draws the basic curves, and **Last Shot (Advanced)** adds the advanced
-ones (resistance, conductance, mix temperature). Which curves appear follows the same legend
-toggles as the Shot Review page — hide a curve there and it disappears from the wallpaper too.
-The picture updates by itself the moment a shot finishes. The entry you pick decides basic vs
-advanced; the Advanced toggle on the review page itself does not repaint the app. Patterns do
-not apply over the chart, and pages that draw a graph of their own (the live shot page, shot
-review, the profile editors and a few others) show a plain background instead, so you never see
-two charts on top of each other. With no shots in history the app simply shows your theme's
-background colour until you pull one.
+**Last shot** turns the chart of your most recent espresso into the wallpaper, updating the moment
+a shot finishes. **Last Shot** draws the basic curves; **Last Shot (Advanced)** adds resistance,
+conductance and mix temperature. Which curves appear follows the Shot Review legend toggles.
+Patterns don't apply over the chart, and pages that draw their own graph show a plain background
+instead, so you never see two charts at once.
 
-A background image, a colour preset and the last-shot chart are one choice: picking any of them
-clears the others. Picking **None** returns to your theme's own background colour. Highlighting
-a tile previews it live; nothing is saved until you tap **Apply**.
-
-Because a preset overrides the background colour your theme sets, choosing a theme — or editing
-the background colour in the theme editor — clears the preset, so the newer choice is the one you
-see.
+An image, a colour preset and the last-shot chart are one choice — picking any clears the others,
+and **None** returns to your theme's own background colour. Highlighting a tile previews it live;
+nothing is saved until you tap **Apply**. Choosing a theme, or editing its background colour,
+clears the preset.
 
 ### Language and Accessibility
 
@@ -1914,11 +1766,11 @@ per session.
 Translations produced this way are stored on your device. To share them with other users, use
 **Browse & Translate Strings… → Submit**.
 
-**Accessibility**: Enable screen reader support, voice announcements, and frame tick sounds from the right panel. See [Section 20](#20-accessibility) for full details.
+**Accessibility**: Enable screen reader support, voice announcements, and frame tick sounds from the right panel. See [Section 20](#21-accessibility) for full details.
 
 ---
 
-## 20. Accessibility
+## 21. Accessibility
 
 ### TalkBack (Android) and VoiceOver (iOS)
 
@@ -1958,59 +1810,29 @@ browser on the same network and use the **Font Sizes** panel.
 | Timer | 72 px | The shot timer |
 
 Changes apply immediately on the tablet, so you can watch the effect as you drag a slider.
+**Reset** next to the Font Sizes heading restores all eight and leaves your theme colours alone;
+the **Reset to Default** button at the bottom of the page clears colours *and* font sizes together.
 
-**Reset** next to the Font Sizes heading restores all eight to their defaults and leaves your theme
-colours untouched. The separate **Reset to Default** button at the bottom of the page is broader —
-it clears your theme colours *and* your font sizes together.
-
-If text looks cramped, clipped, or overlaps its container, oversized font sizes are the first thing
-to check: the layout adapts to larger text, but very large values in a small window leave little
-room. Resetting the font sizes is the quickest way to rule this out.
+If text looks cramped, clipped, or overlapping, oversized fonts are the first thing to check —
+resetting them is the quickest way to rule it out.
 
 ---
 
-## 21. Troubleshooting
+## 22. Troubleshooting
 
-### Cannot Connect to DE1
+**The [[FAQ]] is the troubleshooting page** — it covers connection failures, missing graphs, shots
+stopping early, screensavers, the widget, remote access, and update problems, each with the full
+checklist. Install-time problems (Gatekeeper, SmartScreen, Linux `setcap`, BlueZ) are in
+[[Installation#troubleshooting|Installation]].
 
-1. Fully close the de1app (not just minimize)
-2. Wake the DE1 (press its power button)
-3. Restart Decenza
-4. Check Bluetooth is enabled on the tablet
-5. Check Location permission is granted (required for BLE on Android): Android Settings → Apps → Decenza → Permissions
-6. Disable battery optimization for Decenza
+Two things to try before anything else:
 
-### Cannot Connect to Scale
-
-1. Ensure the scale is on and in pairing mode
-2. Tap the "Scale not found" banner in the top bar
-3. Or: Settings → Connections → Scan Devices
-4. Make sure the de1app is fully closed
-5. Some scales require being within 30cm for initial pairing
-
-### Graphs Not Appearing During Shots
-
-1. Verify DE1 connection shows firmware version in Settings → Connections
-2. Check Location and Bluetooth permissions
-3. Disable battery optimization for Decenza
-4. If Android Developer Options has animation scales set to 0x, restore them to 1x
-5. Reinstall from the latest APK
-
-### Shots Stop Unexpectedly Early
-
-Check the profile's **stop-at-volume (SAV)** and **stop-at-weight (SAW)** settings in the profile editor. A value of **0 disables** that stop condition. If both are non-zero, whichever triggers first stops the shot.
-
-### Purple Flashing Group Head
-
-The DE1 received an empty or invalid profile. Re-import your profiles from the profile list using the **Overwrite** option.
-
-### App Behaves Strangely After Update
-
-Reinstall the APK directly from the [GitHub releases page](https://github.com/Kulitorum/Decenza/releases) for a clean install.
+1. **Fully close the de1app** — not just minimize. It holds the Bluetooth connection, and this is the single most common cause of every connection symptom.
+2. **On Android, disable battery optimization** for Decenza. This is the second.
 
 ### Getting Debug Logs
 
-1. **Settings → Data → Enable Server**
+1. **Settings → History & Data → Enable Server**
 2. Open `http://<tablet-ip>:8888` in a browser
 3. Burger menu → **Debug** → Download Log (system log)
 4. For shot-specific issues: open a shot in the web interface → debug log link at the bottom of the shot page
