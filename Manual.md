@@ -596,6 +596,8 @@ The Recipes page shows your recipes as cards.
 
 When a shot comes out great, turn it into a reusable recipe. A **Recipe** button appears next to **Load** on Shot History rows, in the Shot Detail header, and on Auto-Favorites rows. It opens the wizard on the Summary, prefilled from that shot — profile, the shot's own bag, dose/yield/temperature, grind, and any milk/hot-water snapshots — so a good shot round-trips into a one-tap drink.
 
+The button is hidden on shots that were **already made with a recipe** — those don't need creating, they need [editing](#editing-cloning-and-archiving). Tap the recipe's name on the row to find its other shots.
+
 ![A Shot History row showing the new "Recipe" button next to the Load button](images/shot-recipe-button.png)
 
 ### The Shot Plan / Recipe Card Widget
@@ -959,13 +961,19 @@ Tap the **History button** on the idle screen, or browse via the web interface a
 
 ![Shot history list showing search bar, Keywords button, and shot entries with Load/E/> buttons](images/shot-history.png)
 
-Each row shows date/time, profile name, bean (grind setting), dose → yield, duration, and upload status (☁ = uploaded to Visualizer). Tap **Load** to restore all settings from that shot. Tap **E** to edit the shot's metadata. Tap **>** to open the full shot detail.
+Each row shows date/time, profile name, bean, and then a line of numbers — dose → yield, **Time**, and **Grind** (with RPM when recorded) — plus upload status (☁ = uploaded to Visualizer). Tap **Load** to restore all settings from that shot. Tap **E** to edit the shot's metadata. Tap **>** to open the full shot detail.
+
+**Shots made with a recipe show the recipe.** When a drink was pulled with a recipe active, the row leads with the drink-type icon and the **recipe's name** in place of the profile, and the profile moves down beside the bean — so nothing is lost, and the name you gave the drink is what you see first. An **archived** recipe's name is dimmed; its shots stay in history as normal.
+
+**Tap the recipe name** on a row to show every shot made with that recipe. This matches on the recipe itself rather than its name, so renaming a recipe never splits its history, and two recipes that happen to share a name stay separate. A banner shows the active filter — tap **Clear** to return to the full list.
+
+Because a shot made with a recipe already has one, the **Recipe** button (which creates a recipe *from* a shot) is hidden on those rows.
 
 Check multiple shots (tap the checkbox on the left) to enable **Compare** mode.
 
 ### Searching and Filtering
 
-Type in the search bar to filter by bean name, profile, roaster, grinder, or notes. Tap **Keywords** for the full search syntax reference:
+Type in the search bar to filter by bean name, profile, roaster, grinder, recipe name, or notes. Tap **Keywords** for the full search syntax reference:
 
 ![Search Syntax dialog showing keyword filters for rating, dose, yield, time, tds, ey, and quality flags](images/shot-history-search.png)
 
@@ -979,12 +987,22 @@ Type in the search bar to filter by bean name, profile, roaster, grinder, or not
 | `time:` | Duration (seconds) | `time:25-35` |
 | `tds:` | TDS | `tds:1.3-1.5` |
 | `ey:` | Extraction yield (%) | `ey:18-22` |
+| `recipe:` | Recipe name | `recipe:"dad tuesday"` |
 
 **Quality flag keywords:** `channeling:yes`, `temp:yes`, `grind:yes`, `skipframe:yes`
 
+**Recipe keyword:** `recipe:` narrows to the **recipe name only**, unlike plain typing — which also looks at beans, profile, grinder and notes and so pulls up more than you might expect.
+
+| Form | Example | Matches |
+|------|---------|---------|
+| Single word | `recipe:dad` | every recipe whose name contains "dad" — both *Dad Monday* and *Dad Tuesday* |
+| Quoted | `recipe:"dad tuesday"` | only *Dad Tuesday* — use this when names share a first word |
+
+Quotes are only needed when the text has spaces. Either form matches **part** of a name, so `recipe:"hometown blend latte"` finds *Hometown Blend Latte · D-Flow / Q* without typing the whole thing. To pin down one exact recipe with no guesswork, tap its name on a row instead.
+
 **Range syntax**: `N` (exact), `N-M` (range), `N+` (minimum)
 
-**Combine with text**: `ethiopia dose:18 channeling:yes`
+**Combine with text**: `ethiopia dose:18 channeling:yes`, or `rating:70+ recipe:dad`
 
 Tap a keyword in the dialog to insert it into the search bar. Tap **Save** to save the current search as a preset; **Saved** to recall saved searches.
 
