@@ -337,7 +337,7 @@ A **deliberate override** tints only that item amber — the temperature, or the
 
 ### Recipes on the Web and via AI
 
-Recipes are available from the [web interface](#15-web-server-remote-access) (list, create, edit, activate) and to AI agents through the [MCP server](#14-mcp-server-ai-agent-control) (`recipe_list`, `recipe_get`, `recipe_create`, `recipe_create_from_shot`, `recipe_clone`, `recipe_update`, `recipe_archive`, and `recipe_activate` — which loads the whole drink exactly like tapping a pill).
+Recipes are available from the [web interface](#15-web-server-remote-access) (browse, search and sort, create, edit, clone, activate, and archive or delete — the same cards and actions as the app) and to AI agents through the [MCP server](#14-mcp-server-ai-agent-control) (`recipe_list`, `recipe_get`, `recipe_create`, `recipe_create_from_shot`, `recipe_clone`, `recipe_update`, `recipe_archive`, and `recipe_activate` — which loads the whole drink exactly like tapping a pill).
 
 ---
 
