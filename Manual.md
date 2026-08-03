@@ -655,7 +655,28 @@ The curves shown are:
 
 **Frame markers** (vertical lines) mark transitions between profile frames. Tap any legend item to toggle that curve on/off.
 
-**Advanced curves.** The **Advanced** toggle — in the view selector on the shot review and shot detail pages — adds extra diagnostic curves to the legend, on this live chart as well as the review and detail charts. Each curve is off until you switch it on, and all of them stay hidden while Advanced is off:
+**Reading the axes.** The left axis is shared: pressure in bar and flow in mL/s are drawn against the same scale, which is the usual convention on DE1 charts.
+
+The right axis carries a third quantity, and you choose which — **tap the right-hand labels to cycle** through Weight (g), Temperature, and Flow (mL/s). Your choice sticks until you change it.
+
+**Flow Scale.** Flow spends most of a shot between about 1.5 and 2.5 mL/s, so on a 0–12 axis the part you actually dial on sits squashed against the bottom. The flow scale magnifies it:
+
+| Setting | Effect |
+|---------|--------|
+| 1x | True scale. Flow reads directly off the left axis. |
+| 2x *(default)* | Flow drawn at double height. The left axis reads 0–6 mL/s for flow. |
+| 3x | Triple height, 0–4 mL/s. Best resolution on the pour; the fill spike and any channeling blowout clip at the top. |
+
+It magnifies **Flow, Weight flow and the dashed flow goal** together, so those three stay comparable with each other. **Pressure is never scaled.**
+
+Two things follow from that, both deliberate:
+
+- At 2x or 3x the left axis label changes from `bar / mL/s` to just **`bar`**, because the axis no longer reads true for flow. If you want to read flow numerically at those settings, tap the right axis round to Flow — it always shows the true scale.
+- The **numbers are always true.** Tap the chart to inspect, and flow reports its real mL/s regardless of the magnification. Only the drawing is scaled.
+
+> If you are sharing a screenshot of a chart for help, note which flow scale you were on — at 2x or 3x the flow curve sits higher than its real value. The `bar` axis label is the giveaway.
+
+**Advanced curves.** The **Advanced Curves** option adds extra diagnostic curves to the legend, on this live chart as well as the review, detail and comparison charts. Each curve is off until you switch it on, and all of them stay hidden while Advanced Curves is off:
 
 | Curve | Description |
 |-------|-------------|
@@ -664,6 +685,8 @@ The curves shown are:
 | Resist(P/F), Resist(P/F²) | Puck resistance. Rising = puck tightening, falling = puck opening, erratic = channeling. |
 | Conduct(F²/P) | Puck conductance — flow² / pressure. |
 | dC/dt | Rate of change of conductance. Post-shot only; spikes reveal channeling that other curves miss. |
+
+**Where these settings live.** On this live screen, both Advanced Curves and Flow Scale are in the **view selector** (the same dialog that switches between Shot Chart and Cup Fill). On the shot detail, shot review and comparison pages they are behind the **gear button** above the graph, which opens a **Graph Options** menu. It is one setting either way — change it anywhere and every chart follows.
 
 **Cup Fill** — 3D animated cup that fills as espresso pours:
 
@@ -920,7 +943,7 @@ Tap **>** on any history row to open the shot detail. The full extraction graph 
 
 ![Shot detail graph showing pressure, flow, temp, weight curves with frame labels](images/shot-detail-graph.png)
 
-Tap any legend dot to toggle that curve on/off. The bottom bar shows **AI Advice** (dial-in suggestions) and **Discuss** (open-ended AI chat about this shot).
+Tap any legend dot to toggle that curve on/off, and the right-hand axis labels to cycle that axis between Weight, Temperature and Flow. The **gear button** above the graph opens **Graph Options** — Advanced Curves and the Flow Scale, both described under [Extraction Views](#extraction-views). The bottom bar shows **AI Advice** (dial-in suggestions) and **Discuss** (open-ended AI chat about this shot).
 
 Scroll down below the graph to see the shot summary — duration, dose, grind setting (with RPM when recorded), output, ratio, rating, phase summary, beans, and grinder info:
 
