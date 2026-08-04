@@ -932,7 +932,7 @@ Type in the search bar to filter by bean name, profile, roaster, grinder, recipe
 
 **Recipe keyword:** `recipe:` narrows to the **recipe name only**, unlike plain typing, which also searches beans, profile, grinder and notes. Both forms match *part* of a name — `recipe:dad` finds both *Dad Monday* and *Dad Tuesday*; quote it (`recipe:"dad tuesday"`) when the text has spaces. To pin down one exact recipe, tap its name on a row instead.
 
-**Bag keyword:** `bag:` narrows to shots pulled from a matching **coffee bag**. It looks at the bag's coffee name, roaster *and* roast date together, so you can narrow by whichever you remember — and words from different fields combine: `bag:"guji 2026-07"` finds the July bag of your Ethiopia Guji, separating it from the August one. Quote the term when it has spaces. This is narrower than searching the bean name, which spans every bag of that coffee.
+**Bag keyword:** `bag:` narrows to one **coffee bag**, matching its coffee name, roaster and roast date together — `bag:"guji 2026-07"` finds the July bag and not the August one. Narrower than the bean name, which spans every bag of that coffee.
 
 **Range syntax**: `N` (exact), `N-M` (range), `N+` (minimum)
 
@@ -1087,9 +1087,15 @@ Four of them open **Shot History already filtered** to whatever is active right 
 | Go to History (this bag) | Shots from **this bag only** |
 | Go to History (this profile) | Shots pulled with the profile now loaded |
 
-The bean and bag versions are deliberately different: *this bean* is for "is this coffee behaving the way it usually does", *this bag* is for "is this bag going stale". Two bags of the same coffee show up together under the bean action and separately under the bag action.
+History opens with a **Filtered:** banner and a **Clear** control. The widget follows whatever is active, so there is nothing to reconfigure when you switch beans.
 
-History opens with a **Filtered:** banner naming what was matched, and a **Clear** control to widen back out. The widget follows whatever is active — no need to reconfigure it when you switch beans — and if nothing is active to filter on, it simply opens your full history. Tapping one of these while you are *already* looking at Shot History re-filters the list in place; plain **Go to History** clears the filter.
+#### Gestures on the built-in buttons
+
+The Recipes, Beans, Steam, Hot Water, Flush, Profiles, Equipment, History, Favorites and Settings buttons can carry their own long-press and double-click actions, from the same list as the Custom widget. Layout Editor → the button's options → **Gestures** (also in the web editor).
+
+Most of these use tap for something else and reach their page only by gesture, so **one gesture always stays reserved** to open it — assign long-press and double-click keeps opening the page, or the reverse. History, Favorites and Settings open their page on tap, so both gestures are free.
+
+Each row starts with **Default (opens …)** to restore normal behaviour and **None** to silence the gesture. Buttons behave as they always have until you change something.
 
 ### Community Widget Library
 
