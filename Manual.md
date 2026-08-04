@@ -926,10 +926,13 @@ Type in the search bar to filter by bean name, profile, roaster, grinder, recipe
 | `tds:` | TDS | `tds:1.3-1.5` |
 | `ey:` | Extraction yield (%) | `ey:18-22` |
 | `recipe:` | Recipe name | `recipe:"dad tuesday"` |
+| `bag:` | Coffee bag | `bag:"ethiopia guji"` |
 
 **Quality flag keywords:** `channeling:yes`, `temp:yes`, `grind:yes`, `skipframe:yes`
 
 **Recipe keyword:** `recipe:` narrows to the **recipe name only**, unlike plain typing, which also searches beans, profile, grinder and notes. Both forms match *part* of a name — `recipe:dad` finds both *Dad Monday* and *Dad Tuesday*; quote it (`recipe:"dad tuesday"`) when the text has spaces. To pin down one exact recipe, tap its name on a row instead.
+
+**Bag keyword:** `bag:` narrows to shots pulled from a matching **coffee bag**. It looks at the bag's coffee name, roaster *and* roast date together, so you can narrow by whichever you remember — and words from different fields combine: `bag:"guji 2026-07"` finds the July bag of your Ethiopia Guji, separating it from the August one. Quote the term when it has spaces. This is narrower than searching the bean name, which spans every bag of that coffee.
 
 **Range syntax**: `N` (exact), `N-M` (range), `N+` (minimum)
 
@@ -1070,6 +1073,23 @@ Example:
 ```
 
 The AI assistant can generate custom text HTML for you — describe what you want and it will write the code.
+
+#### Widget Actions
+
+A Custom widget can also *do* something. Assign an action to its **tap**, **long-press** and **double-tap** separately — go to a page, start a shot, tare the scale, load a profile, and so on. The same list is available in the web layout editor.
+
+Four of them open **Shot History already filtered** to whatever is active right now, which answers the question you usually have standing at the machine:
+
+| Action | Shows |
+|--------|-------|
+| Go to History (this recipe) | Shots made with the recipe currently active |
+| Go to History (this bean) | Shots with this coffee — **across every bag of it** |
+| Go to History (this bag) | Shots from **this bag only** |
+| Go to History (this profile) | Shots pulled with the profile now loaded |
+
+The bean and bag versions are deliberately different: *this bean* is for "is this coffee behaving the way it usually does", *this bag* is for "is this bag going stale". Two bags of the same coffee show up together under the bean action and separately under the bag action.
+
+History opens with a **Filtered:** banner naming what was matched, and a **Clear** control to widen back out. The widget follows whatever is active — no need to reconfigure it when you switch beans — and if nothing is active to filter on, it simply opens your full history. Tapping one of these while you are *already* looking at Shot History re-filters the list in place; plain **Go to History** clears the filter.
 
 ### Community Widget Library
 
