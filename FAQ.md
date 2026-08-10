@@ -192,7 +192,10 @@ Select the Steam preset from the main screen. The steamer runs until the configu
 Yes. Enable **"Auto flush wand"** in **Settings → Machine**. The purge runs automatically after a configurable delay without requiring a GHC button press. Stopping by hand is already one press — stop and purge happen together unless you enable **"Two-tap to stop steaming"**, which splits them.
 
 ### Q: How do I keep the steam heater off when I don't steam often?
-In **Settings → Machine**, disable **"Keep heater on when idle"**. The steam heater will only activate when you actually start a steam operation, saving energy.
+In **Settings → Machine → Steam Heater**, turn off **Keep warm when idle**. Leave **Let the recipe decide** on and a milk recipe still warms it when you start the shot; turn both off and the heater only runs when you press Steam. To stop it right now, tap **Heater off** in the pitcher row.
+
+### Q: Why did the steam heater turn off when I picked an espresso recipe?
+**Let the recipe decide** is on and that recipe has no pitcher. Add a pitcher to the recipe, or turn the setting off.
 
 ---
 

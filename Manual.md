@@ -205,9 +205,9 @@ The app stays flexible underneath: nothing ever *requires* a recipe, you can sti
 
 ### Activating a Recipe
 
-Tapping a recipe — from an idle pill, the Recipes page, the web interface, or an AI agent — loads the **entire drink** in one step. Activation sets, in order: the **profile → the linked bag** (its beans and roast date apply; a recipe with no beans clears the bag selection) **→ equipment package → the recipe's own grind → dose → yield and temperature → the milk block → the hot-water block**. For a milk drink it also starts warming the steam heater in the background. The active recipe is marked with an **Active** badge on its card and a highlighted pill.
+Tapping a recipe — from an idle pill, the Recipes page, the web interface, or an AI agent — loads the **entire drink** in one step. Activation sets, in order: the **profile → the linked bag** (its beans and roast date apply; a recipe with no beans clears the bag selection) **→ equipment package → the recipe's own grind → dose → yield and temperature → the milk block → the hot-water block**. If **Let the recipe decide** is on, the recipe's pitcher becomes the active one and the heater follows it. The active recipe is marked with an **Active** badge on its card and a highlighted pill.
 
-- **Milk recipes hold the steam heater warm** while active (it takes several minutes to heat), so it's ready when you are. Switching to a milk-less recipe or deactivating releases the hold.
+- **With "Let the recipe decide" on**, a recipe with no pitcher turns the steam heater off while it's active, and a milk recipe warms it when you start the shot. Deactivating returns to your own pitcher.
 - **Editing while active writes through**: changing dose, grind, milk, or the hot-water vessel updates the active recipe in place. **Yield and temperature are the exception** — dialing them in Brew Settings adjusts the *next brew only*, exactly as with a plain profile; to save the shown value into the recipe, tap the **Update Recipe** button (see [Brew Settings](#brew-settings-dialog)). Re-activating the recipe restores its saved values.
 - The same line applies to **beans**: a bag remembers your grind, RPM, and dose automatically — things you physically dialed — but its **yield changes only when you press Update Bag**.
 - Changing the **profile, bag, or equipment** deactivates the recipe (re-selecting the same one does not).
@@ -799,7 +799,7 @@ Manage steam configurations in **Settings → Steam → Pitcher Presets**. Each 
 - **Temperature** — target steam heater temp (typically 140–160°C)
 - **Duration** — auto-stop timeout (seconds)
 
-Presets appear as pills on the idle screen. Tap a pill to load it and begin heating.
+Presets appear as pills on the idle screen. Tap one to load it; tap **Heater off** to shut the heater down. **Heater off** is built in — you can't rename or remove it.
 
 ### Weight-Timed Steaming
 
@@ -847,12 +847,25 @@ Enable **"Auto flush wand"** in **Settings → Machine**. The purge runs automat
 
 ### Steam Heater Management
 
-**"Keep heater on when idle"** (Settings → Machine):
+![The Steam Heater card in Settings → Machine: Keep warm when idle and Let the recipe decide, each with a line explaining it, a "Now:" line stating what the two settings currently add up to, Auto flush wand after, and Two-tap to stop steaming](images/settings-steam-heater.png)
 
-| Setting | Behavior |
-|---------|----------|
-| **Enabled** (default) | Steam boiler stays warm during idle — faster start |
-| **Disabled** | Boiler turns off when idle — saves energy, adds heat-up wait |
+The steam heater takes several minutes to heat, so two settings in
+**Settings → Machine → Steam Heater** decide when it runs — both on by default:
+**Keep warm when idle**, and **Let the recipe decide**, which hands control to the
+active recipe's pitcher.
+
+| Keep warm when idle | Let the recipe decide | The heater is |
+|---------------------|-----------------------|---------------|
+| ✓ | — | always warm |
+| ✓ | ✓ | warm, unless the active recipe has no pitcher |
+| — | ✓ | warm once you start a milk recipe's shot |
+| — | — | warm only when you press Steam |
+
+A recipe with no pitcher counts as no milk, so the heater goes off — add a pitcher
+to the recipe if you want it warm.
+
+To shut it down at any time, select **Heater off** in the pitcher row — one tap
+from the idle screen. It overrides both settings.
 
 ### Steam Health
 
@@ -1638,12 +1651,14 @@ An Obsidian plugin lets you browse and embed shot data in your Obsidian vault. F
 
 ### Machine
 
-![Machine settings, first screen: Battery Charging with Smart Charging Mode, Steam Heater, Theme Mode with Glass chrome and the Background Change button, Water Level, Temperature unit, and Water Refill Threshold](images/settings-machine-1.png)
+![Machine settings, first screen: Battery Charging with Smart Charging Mode, Steam Heater with Keep warm when idle, Theme Mode with Glass chrome and the Background Change button, Water Level, Temperature unit, and Water Refill Threshold](images/settings-machine-1.png)
 
-![Machine settings, scrolled down: Auto flush wand and Two-tap to stop steaming, the Shot Map card with a Manual city set, Extraction View (Shot Chart or Cup Fill), Refill Kit, Shot Review Timer and Pocket Integration](images/settings-machine-2.png)
+![Machine settings, scrolled down: Let the recipe decide with the line stating what it currently adds up to, Auto flush wand and Two-tap to stop steaming, Extraction View (Shot Chart or Cup Fill), Shot Review Timer, Refill Kit and Pocket Integration](images/settings-machine-2.png)
+
+![Machine settings, bottom: Enable Shot Map with a Manual city set, Maintenance with the Descaling Wizard and Transport Mode, Screen Zoom, and Simulation Mode shown Active](images/settings-machine-3.png)
 
 - **Battery Charging** — Smart Charging Mode: Off (always charge), On (55–65%), Night (90–95%) to extend battery lifespan. This controls the **USB port on the front of the DE1**, so it only applies to a tablet powered from the machine
-- **Steam Heater** — Keep heater on when idle; Auto flush wand after N seconds; Two-tap to stop steaming
+- **Steam Heater** — Keep warm when idle; Let the recipe decide; Auto flush wand after N seconds; Two-tap to stop steaming
 - **Theme Mode** — Follow system theme; choose Dark and Light theme variants; **Glass chrome** — make cards and bars translucent under any theme; **Background** — pick one of nineteen built-in colours plus a pattern, or your own image, applied across every page. See [Backgrounds](#backgrounds) below
 - **Extraction View** — Shot Chart or Cup Fill visualization during espresso
 - **Temperature unit** — **Show temperatures in Fahrenheit (°F)** (default off = Celsius). Display only: temperatures are always stored in Celsius, but this changes how they're shown and entered everywhere — brew and temperature dialogs, the Shot Plan, live shot graphs, and shot history and comparison views all follow it.
@@ -1661,7 +1676,7 @@ The **Maintenance** card on Settings → Machine is the home for machine-upkeep 
 
 ![The Maintenance card on Settings → Machine, with Descaling Wizard and Transport Mode](images/settings-maintenance.png)
 
-**Descaling Wizard** — walks you through the DE1's built-in descale routine for the boiler, group head, and steam system. Prepare a 5% citric acid solution (the wizard gives the exact amounts), disable the steam heater and let it cool below 60 °C, remove the steam tip, then start. When the cycle finishes the wizard shows rinsing instructions — rinse thoroughly, since leftover citric acid must be flushed out completely. Repeat the cycle until the solution is used up.
+**Descaling Wizard** — walks you through the DE1's built-in descale routine for the boiler, group head, and steam system. Prepare a 5% citric acid solution (the wizard gives the exact amounts), select **Heater off** in the pitcher row and let it cool below 60 °C, remove the steam tip, then start. When the cycle finishes the wizard shows rinsing instructions — rinse thoroughly, since leftover citric acid must be flushed out completely. Repeat the cycle until the solution is used up.
 
 **Transport Mode** — drains all water from inside the machine so it can be safely powered off, stored, or shipped: before a vacation, or if it may be exposed to freezing temperatures. Wake the machine and let it reach ready temperature first (current firmware won't start the drain while heating), then follow the prompts, pulling the water tank forward when asked so the machine draws air instead of water. It pumps until dry and stops on its own. If you stopped it early it may still hold water — run Transport Mode again to finish.
 
