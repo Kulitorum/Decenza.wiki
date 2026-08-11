@@ -1734,7 +1734,7 @@ Two firmware channels are available:
 
 **Update time on Android** is typically 15–20 minutes — Android's BLE stack serialises write acknowledgements at ~30 ms each, and a firmware image is ~29,000 chunks. On macOS and desktop platforms the same update takes 2–3 minutes. The upload runs in the background; you can use other parts of the app while it proceeds.
 
-Decenza checks the selected bundled firmware 30 seconds after startup (at most once per week). The Firmware tab shows the selected version's release notes; the firmware file itself is included with Decenza, not downloaded when you tap "Update now". Upgrading moves every installation to Stable; enable **Use early access firmware** in the Firmware tab to opt in again.
+The firmware ships inside Decenza, so "Update now" installs it without downloading. Upgrading Decenza puts everyone back on Stable — re-enable **Use early access firmware** in the Firmware tab to opt in again.
 
 Downgrading is supported (matching de1app behaviour) — the Firmware tab labels the action "Downgrade now" and shows both the installed and available version.
 
