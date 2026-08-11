@@ -698,7 +698,7 @@ The current phase label (e.g. "rise and hold") appears top-left. Tap the chart i
 
 SAW sends a stop command to the DE1 just before the target weight is reached, compensating for drip that continues after the pump stops.
 
-**Adaptive SAW** automatically learns your scale's characteristic lag after 4–5 shots and converges to ±0.3g accuracy. View or reset the learned value in Settings → Calibration → Weight Stop Timing.
+**Adaptive SAW** automatically learns your scale's characteristic lag after 4–5 shots and converges to ±0.3g accuracy. View or reset the learned value in Settings → Calibration → Weight Stop Timing. The value is learned per profile, scale and basket, so a basket you have not used before needs its own 3 shots.
 
 **To set the target weight**:
 - Set it in the profile editor (yield/target weight field),
@@ -1729,12 +1729,12 @@ Two firmware channels are available:
 
 | Channel | Description | Who should use it |
 |---------|-------------|-------------------|
-| **Stable** (default) | The same firmware Decent ships to all de1app users | Everyone |
-| **Nightly** (opt-in) | Pre-release builds from Decent's nightly channel | Testers and early adopters |
+| **Stable** (default) | Bundled firmware v1352 | Everyone |
+| **Early access** (opt-in) | Bundled firmware v1358 | Testers and early adopters |
 
 **Update time on Android** is typically 15–20 minutes — Android's BLE stack serialises write acknowledgements at ~30 ms each, and a firmware image is ~29,000 chunks. On macOS and desktop platforms the same update takes 2–3 minutes. The upload runs in the background; you can use other parts of the app while it proceeds.
 
-Decenza checks for a new firmware version 30 seconds after startup (at most once per week). The check is a lightweight HTTP request that only downloads the 64-byte header — the full ~580 KB image is only downloaded when you tap "Update now".
+Decenza checks the selected bundled firmware 30 seconds after startup (at most once per week). The Firmware tab shows the selected version's release notes; the firmware file itself is included with Decenza, not downloaded when you tap "Update now". Upgrading moves every installation to Stable; enable **Use early access firmware** in the Firmware tab to opt in again.
 
 Downgrading is supported (matching de1app behaviour) — the Firmware tab labels the action "Downgrade now" and shows both the installed and available version.
 
