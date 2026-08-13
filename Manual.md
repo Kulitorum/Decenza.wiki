@@ -1050,6 +1050,8 @@ Every zone has its own **options** (open the zone's options button, or long-pres
 | Milk Weight | Last measured milk weight (g), from weight-timed steaming |
 | Profile Name | Active profile name |
 | Ratio | Tappable `1:x.x` pill that opens the ratio chooser |
+| Grind Quick-Select | Tappable pill showing the current dial-in; opens the grind/RPM picker and edits the same live dial-in Brew Settings does |
+| Temp Quick-Select | Tappable pill showing the brew temperature; opens a list of nearby values (±2.5 °C in 0.5 °C steps) and sets the same brew-temperature override Brew Settings does. Picking the profile's own temperature clears the override. Outside the 70–100 °C range it is a read-only display |
 | Clock | Current time, updating each second; respects the 12/24-hour setting |
 | Water Level | Tank level indicator |
 | Custom Text | HTML text with template variables (see below) |
