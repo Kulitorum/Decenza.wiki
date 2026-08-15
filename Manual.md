@@ -511,6 +511,12 @@ To change a profile's name without making a copy, open the profile selector (dou
 
 Rename works for every editable profile type (D-Flow, A-Flow, Pressure, Flow, and Advanced). **Built-in profiles are read-only** and don't offer Rename — use **Copy** / **Save As** to create an editable copy instead. ("Save As" always *copies* the profile; Rename keeps the single profile and just relabels it.)
 
+### Profile Knowledge
+
+The ✨ button on a profile — in the profile selector and on the shot pages — shows what Decenza knows about it: expected curves, grind guidance, and which quirks are by design. That knowledge also stops the shot-quality badges reporting a profile's intentional behaviour as a fault.
+
+Renaming or retuning a built-in profile keeps it. The match is made on **frame structure**, so changes to temperature, dose, yield and pressure are fine, but adding or removing a frame breaks it. A profile matched that way is labelled **"Based on ‹name›"**.
+
 ### The Profile Editors
 
 The **D-Flow Editor** is a simplified 3-phase visual editor (Filling → Infusing → Pouring) with per-phase temperature, pressure, and transition controls:
