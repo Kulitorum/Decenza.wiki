@@ -517,6 +517,8 @@ The ✨ button on a profile — in the profile selector and on the shot pages �
 
 Renaming or retuning a built-in profile keeps it. The match is made on **frame structure**, so changes to temperature, dose, yield and pressure are fine, but adding or removing a frame breaks it. A profile matched that way is labelled **"Based on ‹name›"**.
 
+When your profile is a modified copy, the window opens with **"Your changes from ‹name›"** — the temperature, yield, setpoints and exit points where yours differs from the built-in. Read it first: everything below it describes the original. A copy you only renamed says so instead. If two built-ins match yours equally well and disagree about the numbers, no comparison is shown.
+
 ### The Profile Editors
 
 The **D-Flow Editor** is a simplified 3-phase visual editor (Filling → Infusing → Pouring) with per-phase temperature, pressure, and transition controls:
