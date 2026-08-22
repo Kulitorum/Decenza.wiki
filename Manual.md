@@ -1622,6 +1622,8 @@ Transfer all data (profiles, shots, settings, AI conversations) between two Dece
 
 **Restore**: Web interface burger menu → **Restore** → upload a `.zip` → select which data types to restore.
 
+Restoring merges by shot, so shots you already have are not duplicated and AI chat history keeps pointing at the right ones. **If a restore says it was refused**, nothing was changed — it could not tell which shots you already had, so it stopped rather than duplicate them.
+
 **Export Shots to File** (*Mirror shots to JSON files*) writes each shot as Visualizer-format JSON into the history folder alongside your profiles. These files are for your own archive — the app never reads them back.
 
 ### Importing from the DE1 App
