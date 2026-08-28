@@ -88,6 +88,10 @@ fast retries.
 
 > **Note**: If no scale is connected, Decenza uses a virtual "flow scale" derived from the DE1's flow sensor — useful for stop-at-volume but less accurate for stop-at-weight.
 
+### Updating a Half Decent Scale
+
+When a connected Half Decent Scale has a compatible firmware update, **Update** appears beside **Forget** in **Settings → Connections**. Review the release notes, then tap **Start update** to hand the update to the scale. Finish version selection and hold-to-confirm on the scale display; the scale downloads and verifies the update itself, and Decenza does not treat the handoff as a completed installation.
+
 ### The Connection Logs
 
 Both panels on **Settings → Connections** carry a live log of what that device is doing — the first
@@ -1688,7 +1692,7 @@ The **Maintenance** card on Settings → Machine is the home for machine-upkeep 
 
 ![The Maintenance card on Settings → Machine, with Descaling Wizard and Transport Mode](images/settings-maintenance.png)
 
-**Descaling Wizard** — walks you through the DE1's built-in descale routine for the boiler, group head, and steam system. Prepare a 5% citric acid solution (the wizard gives the exact amounts), select **Heater off** in the pitcher row and let it cool below 60 °C, remove the steam tip, then start. When the cycle finishes the wizard shows rinsing instructions — rinse thoroughly, since leftover citric acid must be flushed out completely. Repeat the cycle until the solution is used up.
+**Descaling Wizard** — walks you through the DE1's built-in descale routine for the boiler, group head, and steam system. Opening it switches the steam heater off and restores your previous setting when you leave: the steam boiler has to cool below 60 °C first, which takes up to an hour from hot, so open the wizard right after waking the machine to save the wait. Prepare a 5% citric acid solution (the wizard gives the exact amounts), remove the steam tip, then start — if the boiler is still too hot, the wizard asks before going ahead. A cycle takes about 12 minutes; when it finishes, rinse thoroughly, since leftover citric acid must be flushed out completely. Repeat until the solution is used up.
 
 **Transport Mode** — drains all water from inside the machine so it can be safely powered off, stored, or shipped: before a vacation, or if it may be exposed to freezing temperatures. Wake the machine and let it reach ready temperature first (current firmware won't start the drain while heating), then follow the prompts, pulling the water tank forward when asked so the machine draws air instead of water. It pumps until dry and stops on its own. If you stopped it early it may still hold water — run Transport Mode again to finish.
 
