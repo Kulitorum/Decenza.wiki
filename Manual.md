@@ -90,7 +90,9 @@ fast retries.
 
 ### Updating a Half Decent Scale
 
-When a connected Half Decent Scale has a compatible firmware update, **Update** appears beside **Forget** in **Settings → Connections**. Review the release notes, then tap **Start update** to hand the update to the scale. Finish version selection and hold-to-confirm on the scale display; the scale downloads and verifies the update itself, and Decenza does not treat the handoff as a completed installation.
+When a connected Half Decent Scale has a compatible firmware update, **Update** appears beside **Forget** in **Settings → Connections**. Review the release notes, then tap **Start update**. The scale installs it on its own over Bluetooth, USB or WiFi — there is nothing to confirm on the scale itself. Keep it powered and in WiFi range until it restarts; it downloads and verifies the update itself, and reports any problem on its own display.
+
+Older scale firmware still asks you to choose the version and hold to confirm on its display.
 
 ### The Connection Logs
 
@@ -1702,7 +1704,8 @@ The **Maintenance** card on Settings → Machine is the home for machine-upkeep 
 
 - **Flow Calibration** — per-profile multiplier written to the DE1 flow sensor. When auto calibration is enabled (default), this updates automatically after every 5 qualifying shots using your Bluetooth scale as ground truth. The current factor and "auto" or "global" source label are shown on the Profile Info page. Tap **Clear** to reset a profile's calibration; toggle **Disable auto calibration** to manage the multiplier manually. See [Auto Flow Calibration](#auto-flow-calibration).
 - **Weight Stop Timing** — the learned drip lead time for Stop-at-Weight. Adapts automatically after 4–5 shots; tap **Reset** to clear and let it re-learn (e.g., after changing your scale or basket).
-- **Heater Calibration** — fine-tune the steam heater's warm-up behaviour for consistent steam temperature from first use.
+- **Heater Calibration** — fine-tune the steam heater's warm-up behaviour for consistent steam temperature from first use. It also holds **Nominal heater voltage** (120 V / 230 V), which you only touch if the machine reports the wrong one or none at all.
+- **Sensor Calibration** — Pressure and Temperature, each a guided run needing an external gauge or thermometer. Opening it loads the test profile; start the shot as usual, then type what your instrument read and re-run until it agrees with the machine. The correction is stored in the machine, so it survives a reinstall and stays with the machine if you change tablets.
 - **Enable virtual scale** — use DE1 flow data as a simulated scale when no Bluetooth scale is connected. Flow-derived weight is less accurate than a real scale but enables SAW and yield tracking without hardware.
 - **Prefer Weight over Volume** — when a Bluetooth scale is paired, ignore SAV and rely on SAW alone. Useful when scale accuracy is higher than the DE1 flow sensor for your profile type.
 - **Steam Health** — longitudinal tracking of steam pressure and temperature. Shows warning bars when readings drift from your clean-machine baseline, indicating scale buildup in the steam circuit. Tap **Reset** after descaling to establish a new baseline. See [Steam Health](#steam-health).
