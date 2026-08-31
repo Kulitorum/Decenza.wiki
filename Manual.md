@@ -541,6 +541,7 @@ Each frame (Prefill, Fill, Compressing, Dripping, Pressurize, Extraction start, 
 - **Goal** — what the DE1 controls: Pressure or Flow; set the target value
 - **Transition** — how to ramp from the previous value to the target
 - **Exit conditions** — when to advance to the next frame (pressure/flow/weight/time thresholds)
+- **Flow limit** — the most water a pressure frame may deliver. A pressure frame always has one; when a profile does not set it, Decenza uses 8 mL/s. This matches the de1app, so a profile shared between machines pours the same way on each. On a flow frame the same control is a pressure limit, which can still be off.
 
 **Settings** button (top-right) sets global temperature and stops. **Limits** sets SAW/SAV targets. The bottom bar shows Read-Only status, frame count, and stop limits. Built-in profiles are read-only — use **Copy** to duplicate a frame or **Save As** to create an editable copy.
 
