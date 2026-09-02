@@ -214,9 +214,9 @@ The app stays flexible underneath: nothing ever *requires* a recipe, you can sti
 Tapping a recipe — from an idle pill, the Recipes page, the web interface, or an AI agent — loads the **entire drink** in one step. Activation sets, in order: the **profile → the linked bag** (its beans and roast date apply; a recipe with no beans clears the bag selection) **→ equipment package → the recipe's own grind → dose → yield and temperature → the milk block → the hot-water block**. If **Let the recipe decide** is on, the recipe's pitcher becomes the active one and the heater follows it. The active recipe is marked with an **Active** badge on its card and a highlighted pill.
 
 - **With "Let the recipe decide" on**, a recipe with no pitcher turns the steam heater off while it's active, and a milk recipe warms it when you start the shot. Deactivating returns to your own pitcher.
-- **Only dose and grind write through**: changing them while a recipe is active updates it in place. Everything else you touch — yield, temperature, the steam pitcher, the water vessel, the milk weight — applies to the drink in hand only, so pouring one americano at 140 ml does not turn the recipe into a 140 ml one. Yield and temperature have an **Update Recipe** button in Brew Settings (see [Brew Settings](#brew-settings-dialog)); a pitcher or vessel is saved by editing the recipe. Re-activating the recipe restores its saved values.
+- **Only dose and grind write through**: changing them while a recipe is active updates it in place. Yield and temperature apply to the next brew only — save them into the recipe with the **Update Recipe** button (see [Brew Settings](#brew-settings-dialog)).
 - The same line applies to **beans**: a bag remembers your grind, RPM, and dose automatically — things you physically dialed — but its **yield changes only when you press Update Bag**.
-- Changing the **profile, bag, or equipment** deactivates the recipe (re-selecting the same one does not).
+- Changing the **profile, bag, equipment, steam pitcher, or water vessel** deactivates the recipe — those are the drink's ingredients, so changing one means you are making something else. The recipe itself is untouched, so **one tap on its pill brings everything back**. Re-selecting the same one does not deactivate, and editing a pitcher or vessel preset does not either.
 
 ### Creating a Recipe
 
