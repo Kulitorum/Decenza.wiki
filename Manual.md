@@ -379,13 +379,15 @@ All of this rides onto every shot, and lets the AI advisor reason about freshnes
 
 ### Filling In a Coffee's Details
 
-You shouldn't have to type origin, process and tasting notes by hand. Two paths, and the second is the backup for when the first comes up empty:
+You shouldn't have to type origin, process and tasting notes by hand. Three paths, each the backup for the one before:
 
-**1. Search by name.** In the bag editor, search the coffee or tea against the community **Bean Base** (Loffee Labs / Visualizer) and pick the match — roaster, origin, region, process, variety and tasting notes fill in. Near-duplicate entries are common, so results read as **"Roast name (Roaster)"**. No API key needed. For tea, the search also pulls **brewing numbers** (steeping temperature, leaf-per-100 ml, steep time) that seed the recipe.
+**1. Search by name.** In the bag editor, search the coffee or tea against the community **Bean Base** (Loffee Labs / Visualizer) and pick the match — roaster, origin, region, process, variety and tasting notes fill in. Near-duplicate entries are common, so results read as **"Roast name (Roaster)"**; an **Archived page** or **No page** tag marks one whose product link no longer works. No API key needed. For tea, the search also pulls **brewing numbers** (steeping temperature, leaf-per-100 ml, steep time) that seed the recipe.
 
 ![Post-shot review with the Bean Base search bar open, showing results as "Roast name (Roaster)" rows with a Bean Base chip](images/beanbase-search-review.png)
 
-**2. Paste the product URL.** If the coffee isn't in the database — new roaster, small producer, a tea vendor — paste the product page's URL and tap **Get info from page**. Decenza reads the page text, and for script-rendered shop pages falls back to your configured AI provider to fetch it (*"Page is script-rendered — asking the AI to fetch it…"*), photo included. Only empty fields are filled. *(Needs an AI provider — see [§13](#13-ai-assistant).)*
+**2. Paste the product URL.** If the coffee isn't in the database — new roaster, small producer, a tea vendor — paste the product page's URL and tap **Get info from page**. Decenza reads the page text, and for script-rendered shop pages falls back to your configured AI provider to fetch it (*"Page is script-rendered — asking the AI to fetch it…"*), photo included. Empty fields fill and stale Bean Base values are corrected from the page, each named in the status line. What you typed yourself is never overwritten, and **Revert to Bean Base data** undoes the rest.
+
+**3. No URL at all?** Opening the bag asks your AI provider to find the product page, once per bag. It offers what it found, with the site name; you decide whether to use it. *(Paths 2 and 3 use your configured AI provider — see [§13](#13-ai-assistant).)*
 
 ![Bag editor with a product URL entered and the "Get info from page" button, showing the second-stage "Page is script-rendered — asking the AI to fetch it…" status](images/bag-url-extract.png)
 
