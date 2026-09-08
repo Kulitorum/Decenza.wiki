@@ -80,13 +80,14 @@ Decenza supports a wide range of Bluetooth scales (see [Appendix C](#appendix-c-
 2. Decenza auto-scans on startup
 3. If the scale is not found, tap the red **"Scale not found"** indicator in the top bar
 4. Or go to **Settings → Connections → Scan Devices**
+5. **Select your scale** from the discovered list to save it for future connections
 
 Saved scales reconnect automatically, including on the start screen. Retries start fast (5 s, 30 s, then
 once a minute) and slow to every 5 minutes after about ten minutes away, to save battery. Waking the
 DE1, dismissing the screensaver, switching back to the app, or tapping **Scan Devices** restarts the
 fast retries.
 
-**Forget** removes the saved pairing and stops retries. A nearby scale may still appear under **Available Devices**; select it to pair again.
+**Forget** removes the saved pairing and stops retries. The scale can still appear in scan results; select it to pair again.
 
 > **Note**: If no scale is connected, Decenza uses a virtual "flow scale" derived from the DE1's flow sensor — useful for stop-at-volume but less accurate for stop-at-weight.
 
