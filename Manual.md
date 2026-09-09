@@ -1926,6 +1926,10 @@ Two things to try before anything else:
 3. Burger menu → **Debug** → Download Log (system log)
 4. For shot-specific issues: open a shot in the web interface → debug log link at the bottom of the shot page
 
+Logs label each subsystem and suppress routine repeats so faults and meaningful changes are easier to find.
+For missing coffee-bag information, BeanBase records whether the lookup returned usable details, an empty result, or an error.
+Include the complete time window when reporting a problem; older entries and framework warnings may fall outside a subsystem filter.
+
 ### Submitting Bug Reports
 
 If you've found a bug, open an issue at **https://github.com/Kulitorum/Decenza/issues**. Include:
