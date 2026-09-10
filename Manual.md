@@ -661,7 +661,7 @@ Tap the chart icon (top-right) to toggle between **Shot Chart** and **Cup Fill**
 
 ![Live espresso shot graph showing pressure, flow, temp, and weight curves during Pouring phase](images/espresso-live-graph.png)
 
-The bottom bar shows real-time readouts: Time, Pressure (with target), Flow (mL/s), Temperature (°C), Weight flow (g/s), and current weight vs. target. **+10g** adds 10g to the SAW target on the fly; **Skip** advances to the next profile frame immediately.
+The bottom bar shows real-time readouts: Time, Pressure (with target), Flow (mL/s), Temperature (°C), Weight flow (g/s), and current weight vs. target. During preinfusion and pouring, the **−5 g, −10 g, +5 g and +10 g** buttons adjust the stop-at-weight target for this shot only, with a minimum of 1 g. **Skip** advances to the next profile frame immediately.
 
 The curves shown are:
 
