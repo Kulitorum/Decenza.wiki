@@ -162,7 +162,7 @@ Decenza monitors the scale and sends a stop command slightly before the target w
 Adaptive SAW tunes itself to your scale over a few shots. You can view and reset the learned value in **Settings → Calibration → Weight Stop Timing**. Scales with higher Bluetooth latency may take longer to converge.
 
 ### Q: How do I set a brew-by-ratio target?
-**Double-tap** the weight readout (brown/orange text in the top status bar) and pick a ratio. This *arms a ratio* rather than converting it to a fixed weight: the stop-at target is derived from the dose you actually weighed and keeps following it, so weighing 17.5 g instead of 18 g moves a 1:2 target from 36 g to 35 g by itself. A dialed ratio also survives a profile switch. → [Manual: Yield — a fixed weight or a ratio](Manual#yield-a-fixed-weight-or-a-ratio)
+**Double-tap** the weight readout (brown/orange text in the top status bar) and pick a ratio. This *arms a ratio* rather than converting it to a fixed weight: the stop-at target is derived from the dose you actually weighed and keeps following it, so weighing 17.5 g instead of 18 g moves a 1:2 target from 36 g to 35 g by itself. A dialed ratio also survives a switch to another profile of the same kind (espresso, filter or tea). → [Manual: Yield — a fixed weight or a ratio](Manual#yield-a-fixed-weight-or-a-ratio)
 
 ### Q: Can I use volume-based stopping even when a scale is connected?
 Yes. In the profile limits settings, set the volume target to your desired value and set the weight target to 0 (disabled).

@@ -390,7 +390,7 @@ You shouldn't have to type origin, process and tasting notes by hand. Three path
 
 **2. Paste the product URL.** If the coffee isn't in the database — new roaster, small producer, a tea vendor — paste the product page's URL and tap **Get info from page**. Decenza reads the page text, and for script-rendered shop pages falls back to your configured AI provider to fetch it (*"Page is script-rendered — asking the AI to fetch it…"*), photo included. Empty fields fill and stale Bean Base values are corrected from the page, each named in the status line. What you typed yourself is never overwritten, and **Revert to Bean Base data** undoes the rest.
 
-**3. No URL at all?** Opening the bag asks your AI provider to find the product page, once per bag. It offers what it found, with the site name; you decide whether to use it. *(Paths 2 and 3 use your configured AI provider — see [§13](#13-ai-assistant).)*
+**3. No URL at all?** Tap **Find page & get info** — the same button, when the URL box is empty. Your AI provider looks for the product page and then reads it. It offers what it found, with the site name; you decide whether to use it. Opening the bag also tries once on its own. *(Paths 2 and 3 use your configured AI provider — see [§13](#13-ai-assistant).)*
 
 ![Bag editor with a product URL entered and the "Get info from page" button, showing the second-stage "Page is script-rendered — asking the AI to fetch it…" status](images/bag-url-extract.png)
 
@@ -602,7 +602,7 @@ A profile is never a save target here: profiles are shared and exported, so they
 
 Two things follow from keeping a ratio rather than a weight:
 
-- **A ratio survives a profile switch.** 36 g was about *that* profile; 1:2 is 1:2 on any profile — a persistent brew-by-ratio mode with nothing to configure.
+- **A ratio survives a switch to a profile of the same kind** (espresso, filter or tea). Switching kind drops it, and the recipe's or bean's saved ratio applies instead. A fixed weight always drops: 36 g was about *that* profile.
 - **A ratio follows the scale.** Weigh your beans and the target updates; a fixed weight stays put.
 
 **Amber means "Clear resets it."** Each editable value shows in the normal text color at its baseline and turns **amber** when it differs from what the **Clear** button would restore — the profile temperature, the bag's remembered dose, and the recipe's or bean's own yield (or the profile target when neither defines one). (The Dose cup value is never tinted; Clear doesn't touch it.) The same amber marks the overridden item on the Shot Plan widget, so the two surfaces always agree.
