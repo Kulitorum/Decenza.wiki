@@ -235,7 +235,7 @@ The wizard walks **drink-type-first** through a series of one-thing-per-screen w
 
    ![Recipe wizard Beans step: a grid of bag tiles with photos, roaster, and roast age, plus "Add a new coffee…" and "No bean" tiles at the end](images/recipe-wizard-beans.png)
 
-3. **Profile** — filtered to profiles that suit the drink type and grouped under **Used with this bean → Recommended → All profiles**, with a short reason on the recommended ones.
+3. **Profile** — the profile picker (see [Finding a Profile](#finding-a-profile)) narrowed to the drink type, with a **Recommended for ‹your bean›** row (profiles used with that bean first, then suggestions, each with a reason) above **All profiles**.
 
    ![Recipe wizard Profile step: profiles grouped under "Used with this bean", "Recommended", and "All profiles" headers with reason tags](images/recipe-wizard-profile.png)
 
@@ -280,7 +280,7 @@ Pin one recipe as the one Decenza always **comes home to**. Useful when you have
 
 **Notes:**
 
-- Only non-archived recipes, and only profiles in the **Selected** list, are eligible. If the pinned item is archived, hidden or deleted, auto-load clears itself and a toast confirms.
+- Only non-archived recipes, and only **favorite** profiles, are eligible. If the pinned item is archived, hidden or deleted, auto-load clears itself and a toast confirms.
 - Auto-load only fires when the target differs from what's already active.
 - A pinned **profile** and the shared timeout round-trip through settings backup. A pinned **recipe** does not — like the active recipe and bag, it's a device-specific reference.
 
@@ -461,19 +461,23 @@ This chapter is for the times you do: choosing between profile types, editing on
 
 Decenza auto-detects the correct editor from the profile title and type field.
 
+### Finding a Profile
+
+Double-tap the Profiles button. Every profile is a card: source letter (**D** Decent, **V** Visualizer, **U** yours), temperature and yield, how many shots you have pulled with it and when. Type in the search box or tap filter chips — **Favorites**, a source, a beverage (Espresso, Filter, Tea, Maintenance). The page opens on Favorites. Chips combine, so *Downloaded + Filter* shows only your downloaded filter profiles, and each chip shows how many profiles it would leave. When a bean is set, a **Recommended for ‹your bean›** row appears above the grid: profiles you have pulled with that bean first, then suggestions with a reason on each.
+
+Tap a card to load it. **Long-press** for a graph preview. **⋮** holds Edit, Copy, Rename, Auto-Load, and Delete. The **+** button imports or creates profiles.
+
+The recipe wizard's Profile step is the same picker, already narrowed to the drink type.
+
 ### Favorites and Pills
 
-Profiles you use regularly should be added to **favorites**. Favorites appear as pills on the idle screen for one-tap access.
+Tap the **star** on a card to make it a favorite. Favorites are the pills on the idle screen. **Long-press** a pill for a graph preview.
 
-1. Double-tap the Profiles button → browse profiles → tap the **star icon** next to a profile
-2. Starred profiles appear in the pill row on the idle screen
-3. **Long-press** any pill to see a graph preview popup before committing
-
-![Profiles page showing Selected list and Favorites panel](images/profiles.png)
+The **Favorites…** button sets the pill order: **A–Z**, **Recently used** (most recent shot first), or **Custom**, a drag-to-reorder list. Existing favorites keep the order you gave them; a fresh install starts on Recently used. The **Sort** dropdown next to it only sorts the list you are looking at.
 
 ### Auto-Load Profile
 
-You can pin a profile as the one Decenza always comes home to: tap **⋮** on its row in the profile list → **Set Auto-Load**. A pin appears on the row and a status strip gives you the revert-minutes input and a clear (**×**) button.
+You can pin a profile as the one Decenza always comes home to: tap **⋮** on its card in the profile list → **Set Auto-Load**. A pin appears on the card and a status strip gives you the revert-minutes input and a clear (**×**) button.
 
 It works exactly like pinning a recipe, and the two are mutually exclusive — full detail under [Auto-Load](#auto-load-coming-home-to-one-drink) in the Recipes chapter.
 
@@ -495,30 +499,29 @@ Tap **Info** to see the combination's history, **Show** to preview the shot grap
 ### Importing Profiles
 
 **From the DE1 app** (on the same tablet):  
-Double-tap Profiles → Import → **"Tablet"** — scans the de1app profile folder.
+Double-tap Profiles → **+** → **Tablet** — scans the de1app profile folder.
 
 **From a file** (JSON or TCL):  
-Double-tap Profiles → Import → **"Import File"** — file picker.
+Double-tap Profiles → **+** → **File** — file picker.
 
 **From Visualizer.coffee**:  
-Double-tap Profiles → Import → **"Visualizer"** (requires credentials in Settings).
+Double-tap Profiles → **+** → **Visualizer** (requires credentials in Settings).
 
-When importing, choose: **Add new** (no overwrites) or **Overwrite** (replaces profiles with matching names).
+When importing, choose: **Add new** (no overwrites) or **Overwrite** (replaces profiles with matching names). A profile that arrives without a beverage type is tagged from its title and shape; correct it in the editor's **Beverage type** field if the guess is wrong.
 
 ### Editing Profiles
 
 1. Long-press or double-tap a pill on the idle screen to open the editor
-2. Alternatively: double-tap Profiles → find profile in list → open editor
+2. Alternatively: double-tap Profiles → **⋮** on the profile's card → **Edit**
 3. Adjust parameters; the profile graph updates live as you edit
 4. Press Back when done — choose: **Discard**, **Save As** (new name), or **Overwrite**
 
 To **create a new profile**: edit any existing profile and choose "Save As" with a new name.
 
-To **edit a non-favorited profile**: temporarily add it to favorites, edit it, then unfavorite.
 
 ### Renaming Profiles
 
-To change a profile's name without making a copy, open the profile selector (double-tap Profiles), tap the **⋮ (overflow)** button on a profile's row, and choose **Rename**. This changes the display title in place — favorites, auto-load, and history references all stay intact, and if the profile is currently loaded the editor and idle headers update immediately.
+To change a profile's name without making a copy, open the profile selector (double-tap Profiles), tap the **⋮ (overflow)** button on a profile's card, and choose **Rename**. This changes the display title in place — favorites, auto-load, and history references all stay intact, and if the profile is currently loaded the editor and idle headers update immediately.
 
 Rename works for every editable profile type (D-Flow, A-Flow, Pressure, Flow, and Advanced). **Built-in profiles are read-only** and don't offer Rename — use **Copy** / **Save As** to create an editable copy instead. ("Save As" always *copies* the profile; Rename keeps the single profile and just relabels it.)
 
