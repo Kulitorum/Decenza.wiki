@@ -97,6 +97,10 @@ When a connected Half Decent Scale has a compatible firmware update, **Update** 
 
 Older scale firmware still asks you to choose the version and hold to confirm on its display.
 
+### Belka PORTAL (optional)
+
+If you have a Belka PORTAL sensor, select it in **Settings → Connections → Scan for Devices**; nothing PORTAL-related shows until you do. In **advanced mode** its raw EC and outlet temperature are drawn on the shot graph and saved with the shot. EC is a raw value with unverified units — not TDS. It reconnects when the machine is idle; **Forget** removes it.
+
 ### The Connection Logs
 
 Both panels on **Settings → Connections** carry a live log of what that device is doing — the first
