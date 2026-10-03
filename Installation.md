@@ -31,6 +31,7 @@ Tap the downloaded APK and follow the installer prompts. When Decenza first open
 | **Bluetooth** | Connect to the DE1 machine and scale |
 | **Location** | Required by Android for Bluetooth scanning (OS restriction — Decenza does not use your GPS location) |
 | **Files / Storage** | Import profiles and manage backups |
+| **Nearby devices** (Android 17+) | Lets the web server, MQTT, a WiFi scale and device transfer reach your network |
 
 If you accidentally denied a permission, go to Android Settings → Apps → Decenza → Permissions to grant it manually.
 
@@ -55,6 +56,8 @@ Decenza checks for updates automatically and shows a banner when a new version i
 
 ## iOS
 
+Requires iOS or iPadOS 18 or later.
+
 1. Open the **App Store** on your iPhone or iPad
 2. Search for **"Decenza"**
 3. Tap **Get** and authenticate with Face ID or your Apple ID
@@ -68,6 +71,8 @@ Decenza checks for updates automatically and shows a banner when a new version i
 ---
 
 ## macOS
+
+Requires macOS 14.4 (Sonoma) or later.
 
 1. Download the `.dmg` file from [GitHub Releases](https://github.com/Kulitorum/Decenza/releases)
 2. Open the `.dmg` and drag **Decenza** to your Applications folder
@@ -196,7 +201,7 @@ The de1app may be holding the BLE connection to the scale. Close it completely, 
 
 ### Android permissions were denied at first launch
 
-Android Settings → Apps → Decenza → Permissions → enable Bluetooth and Location.
+Android Settings → Apps → Decenza → Permissions → enable Bluetooth, Location and (Android 17+) Nearby devices.
 
 ### APK won't install / "package is invalid"
 

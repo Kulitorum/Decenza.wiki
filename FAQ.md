@@ -360,7 +360,7 @@ On **iOS**, force-quit and reopen Decenza so it republishes its status snapshot.
 It shows the most recent shot **saved** to Shot History. With auto-save off, a shot you don't keep never appears.
 
 ### Q: Decenza isn't in the widget picker.
-Open the app at least once after a fresh install or update, then return to the picker. On iOS, also confirm you're on iOS 17 or later; on Android, API 28 or later.
+Open the app at least once after a fresh install or update, then return to the picker. On iOS, also confirm you're on iOS 18 or later; on Android, API 28 or later.
 
 ---
 

@@ -1284,7 +1284,7 @@ Configure it in **Settings → AI → MCP Server → Remote Access**, or from th
   1. Turn on **Enable remote access** and choose **Tailscale**.
   2. Open the **sign-in link** shown and authorize the device on your (free) Tailscale account.
   3. In the [Tailscale admin console](https://login.tailscale.com/admin), enable **Funnel** (Access controls → add the Funnel node attribute) and **HTTPS certificates** (on the DNS page). Funnel is what makes the link reachable from the public internet.
-  4. When the status shows **Active — public link is live**, copy the connector URL.
+  4. When the status shows **Active — public link is live**, copy the connector URL. Right after Decenza starts it can show *Funnel is on — waiting for Tailscale* for a few minutes; that is normal and clears by itself.
 
   *(The built-in Tailscale method ships on Android, iOS, and macOS. On Windows and Linux, use the Custom method below.)*
 
@@ -1594,7 +1594,7 @@ Two widget sizes are supported on iOS (Small and Medium); Android widgets are re
 2. Tap the **+** button at the top-left, then search for **Decenza**.
 3. Pick a size (Small or Medium), tap **Add Widget**, then **Done**.
 
-> **Requires iOS 17 or later** and Decenza installed from the App Store. After installing or updating Decenza, open the app once so it can publish its first status snapshot — the widget will then start showing real values.
+> **Requires iOS 18 or later** and Decenza installed from the App Store. After installing or updating Decenza, open the app once so it can publish its first status snapshot — the widget will then start showing real values.
 
 ### Adding the widget — Android
 
