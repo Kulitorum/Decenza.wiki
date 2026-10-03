@@ -1678,7 +1678,7 @@ An Obsidian plugin lets you browse and embed shot data in your Obsidian vault. F
 - **Scales / Refractometer** — shows connected device, known devices list, Forget button
 - **Serial USB** — poll for USB-connected DE1 (disable to save battery)
 - **Scale connection alerts** — popup when scale disconnects
-- **Keep scale connected when DE1 sleeps** — recommended off for battery-only scales
+- **Keep scale connected when DE1 sleeps** — recommended off for battery-only scales. With a Half Decent Scale, turn it off and set **Power → WakeOnWeight** on the scale: it sleeps with the DE1, wakes when you put a cup on it, and Decenza reconnects within seconds. The scale must be calibrated, and over WiFi its WiFi must be on at boot
 
 ### Machine
 
