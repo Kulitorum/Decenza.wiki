@@ -371,7 +371,8 @@ Each bag card shows a product **thumbnail** (pulled automatically from the roast
 - **Edit** (pencil) — opens the **Change Beans** editor to change identity, roast level, grind/RPM (via the [grind picker](#the-grind-picker)), dose, notes, equipment, and the full **Bean details** section (origin, region, farm, producer, variety, elevation, process, harvest, quality score, place of purchase, tasting notes, and a product link).
 - **Find in Bean Base** — look the coffee up and pull in its canonical details (see [below](#filling-in-a-coffees-details)). Once linked, this becomes an **info** (ⓘ) button.
 - **Bag finished / Archive** — a bag with no shots deletes outright; a bag with shots is **archived** instead, so shot history is never orphaned. Either way the bag leaves the active list while its shots are kept.
-- **Show finished** — below your bags, lists the finished ones. **Restock** opens a new bag prefilled from it; enter the new roast date and save. **Restore** puts that bag back. A recipe whose bag is finished offers **Restock** too, and moves to the new bag.
+- **Restock** — opens a new bag prefilled from this one; enter the new roast date and save.
+- **Show finished** — below your bags, lists the finished ones, each with **Restock** and **Restore** (puts that bag back). A recipe whose bag is finished offers **Restock** too, and moves to the new bag.
 
 ![The Change Beans editor: a "Search Loffee Labs Bean Base" field at the top, editable Roaster/Coffee/Roasted/Roast level fields, an expandable Bean details section, and a Frozen bag toggle with frozen/defrosted dates](images/change-beans-editor.png)
 
