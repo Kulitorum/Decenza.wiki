@@ -371,6 +371,7 @@ Each bag card shows a product **thumbnail** (pulled automatically from the roast
 - **Edit** (pencil) — opens the **Change Beans** editor to change identity, roast level, grind/RPM (via the [grind picker](#the-grind-picker)), dose, notes, equipment, and the full **Bean details** section (origin, region, farm, producer, variety, elevation, process, harvest, quality score, place of purchase, tasting notes, and a product link).
 - **Find in Bean Base** — look the coffee up and pull in its canonical details (see [below](#filling-in-a-coffees-details)). Once linked, this becomes an **info** (ⓘ) button.
 - **Bag finished / Archive** — a bag with no shots deletes outright; a bag with shots is **archived** instead, so shot history is never orphaned. Either way the bag leaves the active list while its shots are kept.
+- **Show finished** — below your bags, lists the finished ones. **Restock** opens a new bag prefilled from it; enter the new roast date and save. **Restore** puts that bag back. A recipe whose bag is finished offers **Restock** too, and moves to the new bag.
 
 ![The Change Beans editor: a "Search Loffee Labs Bean Base" field at the top, editable Roaster/Coffee/Roasted/Roast level fields, an expandable Bean details section, and a Frozen bag toggle with frozen/defrosted dates](images/change-beans-editor.png)
 
@@ -1023,6 +1024,8 @@ Tap a shot → press **"Load"**. This restores the profile and all bean/grinder 
 5. Or tap **Re-Upload** on any individual shot detail to upload manually
 
 All DYE metadata (bean, grinder, enjoyment, notes) is included in the upload. If you discussed the shot with the AI assistant, the AI's recommendation is also included in the upload metadata.
+
+**Two-way sync.** With **Auto-update shots** on (**Settings → Shot Upload**), edits made on visualizer.coffee come back to Decenza: shot ratings, notes, grind and measurements, and, with Coffee Management, your bags, including archiving. Screens showing a shot or your bags refresh when they open. An edit you made here and haven't synced yet is never overwritten.
 
 ### AI Shot Analysis
 
