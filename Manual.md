@@ -1688,7 +1688,7 @@ An Obsidian plugin lets you browse and embed shot data in your Obsidian vault. F
 
 ![Machine settings, bottom: Enable Shot Map with a Manual city set, Maintenance with the Descaling Wizard and Transport Mode, Screen Zoom, and Simulation Mode shown Active](images/settings-machine-3.png)
 
-- **Battery Charging** — Smart Charging Mode: Off (always charge), On (55–65%), Night (90–95%) to extend battery lifespan. This controls the **USB port on the front of the DE1**, so it only applies to a tablet powered from the machine
+- **Battery Charging** — controls the **USB port on the front of the DE1**, so it only applies to a tablet powered from the machine. **USB Charger** off keeps the port off; use it if your device isn't charged from the DE1. When it's on, Smart Charging Mode picks Off (always charge), On (55–65%) or Night (90–95%) to extend battery lifespan
 - **Steam Heater** — Keep warm when idle; Let the recipe decide; Auto flush wand after N seconds; Two-tap to stop steaming
 - **Theme Mode** — Follow system theme; choose Dark and Light theme variants; **Glass chrome** — make cards and bars translucent under any theme; **Background** — pick one of nineteen built-in colours plus a pattern, or your own image, applied across every page. See [Backgrounds](#backgrounds) below
 - **Extraction View** — Shot Chart or Cup Fill visualization during espresso
