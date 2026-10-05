@@ -290,7 +290,7 @@ Pin one recipe as the one Decenza always **comes home to**. Useful when you have
 
 ### Coffee vs. Tea Recipes
 
-Tea recipes use **tea bags** (bags created with **Add Tea**). They never store a grind, their equipment package can be grinder-less (basket only), and the Profile step includes a **"Just hot water — no profile"** row that produces a profile-less hot-water tea — the brew is simply starting Hot Water. Details prefill from the tea bag's brewing data (steeping temperature and leaf dose).
+Tea recipes use **tea bags** (bags created with **Bag of Tea**). They never store a grind, their equipment package can be grinder-less (basket only), and the Profile step includes a **"Just hot water — no profile"** row that produces a profile-less hot-water tea — the brew is simply starting Hot Water. Details prefill from the tea bag's brewing data (steeping temperature and leaf dose).
 
 ### Milk and Hot Water (Americano, Long Black)
 
@@ -360,11 +360,11 @@ A recipe points at a **bag** of coffee and an **equipment package**, and carries
 
 ### Bean Bags
 
-Beans are tracked as **bags** — each bag is one physical bag of coffee (or tea) in your inventory. Double-tapping **Beans** opens the **Bag Inventory** page, with one card per bag and two creation buttons, **Add Coffee** and **Add Tea** (a bag's type is set at creation and can't be changed afterward).
+Beans are tracked as **bags** — each bag is one physical bag of coffee (or tea) in your inventory. Double-tapping **Beans** opens the **Bag Inventory** page, with one card per bag and two creation buttons, **Bag of Coffee** and **Bag of Tea** (a bag's type is set at creation and can't be changed afterward).
 
 There is no separate "save preset" step: the **active bag *is* your bean state**. Whatever bag is selected supplies the roaster, coffee, roast date/level, dose, and grind attached to every shot, and any edit you make to those fields writes straight back to the bag. Each bag remembers its own grind dial-in — switching bags restores that bag's last setting. Bags live in the shot-history database, so they carry through device transfer and backup/restore. (The grinder is *not* part of the bag — it lives in a separate **equipment package**, see below.)
 
-![Bag Inventory page showing bag cards with product thumbnails, roaster, coffee, roast date, shot count, and freeze state, plus the Add Coffee and Add Tea buttons](images/bag-inventory.png)
+![Bag Inventory page showing bag cards with product thumbnails, roaster, coffee, roast date, shot count, and freeze state, plus the Bag of Coffee and Bag of Tea buttons](images/bag-inventory.png)
 
 Each bag card shows a product **thumbnail** (pulled automatically from the roaster's page when available, or a beans-icon placeholder), the roaster and coffee, roast date, shot count, and freeze state, and offers:
 
