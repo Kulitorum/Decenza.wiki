@@ -227,7 +227,7 @@ Tapping a recipe — from an idle pill, the Recipes page, the web interface, or 
 
 ### Creating a Recipe
 
-Recipes are built and edited in one page, the **Recipe Wizard**. Open it from **Add Recipe** on the Recipes page, from **Clone** on a card, or from the **Recipe** button on a shot (see below).
+Recipes are built and edited in one page, the **Recipe Wizard**. Open it from **Add: Recipe** on the Recipes page, from **Clone** on a card, or from the **Recipe** button on a shot (see below).
 
 The wizard walks **drink-type-first** through a series of one-thing-per-screen windows — **Drink type → Beans → Profile → Equipment → Dose, yield, temp & grind → Steam and/or Hot water (only for drinks that have them) → Summary** — and **auto-advances** as you tap (there is no Next button; picking a tile moves you straight on). Breadcrumb chips at the top let you jump back to the Drink/Beans/Profile steps. The **Summary is also the edit page**, and tapping a card on it reopens *exactly that window* — so **creating a recipe and editing one use the same screens.**
 
@@ -417,7 +417,7 @@ You can also link **from a shot's review page**, where an unlinked shot shows a 
 
 An **equipment package** is a saved, switchable setup that bundles three things — a **grinder** (brand, model, burrs), a **basket**, and **puck prep** (WDT, shaker, puck screen, bottom paper filter, RDT/spritz). It's independent of your beans, so you can change grinders or baskets without touching bean data. Double-tap the **Equipment** button on the idle screen to open the equipment page, where you add, edit, and remove packages.
 
-![Equipment page showing package cards with grinder, burrs, basket, puck prep, grind setting, and RPM, plus Add Equipment / Remove / Edit](images/equipment-page.png)
+![Equipment page showing package cards with grinder, burrs, basket, puck prep, grind setting, and RPM, plus the Add: Equipment button](images/equipment-page.png)
 
 A package's grinder identity is frozen once it has been used in a shot: editing the grinder on a used package creates a new package and retires the old one (kept for history, so past shots still show the grinder they were actually pulled on). The **grind setting** and **RPM** stay editable and are remembered per package — switching packages restores that package's last dial.
 

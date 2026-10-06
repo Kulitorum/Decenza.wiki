@@ -133,7 +133,7 @@ A **recipe** is the whole drink saved as one tap — it bundles a profile *plus*
 Decenza 2.0 defaults to a recipes-first idle screen; the Espresso/Profiles button moved to the bottom bar (it works exactly as before). If you upgraded, you were shown a one-time offer to switch — you can always rearrange things yourself in **Settings → Layout**.
 
 ### Q: How do I make a recipe?
-Tap **Recipes** on the idle screen (double-tap to open the full page), then **Add Recipe**. A short wizard walks you through drink type → beans → profile → details. Or turn a great shot into a recipe: tap the **Recipe** button next to **Load** on any Shot History row.
+Tap **Recipes** on the idle screen (double-tap to open the full page), then **Add: Recipe**. A short wizard walks you through drink type → beans → profile → details. Or turn a great shot into a recipe: tap the **Recipe** button next to **Load** on any Shot History row.
 
 ### Q: How do I look up a coffee's details so I don't have to type them?
 Two ways, and the second is the backup for the first:

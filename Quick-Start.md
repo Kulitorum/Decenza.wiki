@@ -28,7 +28,7 @@ In 2.0 the home screen leads with **Recipes**: a *recipe* is a whole drink saved
 
 **If a recipe already exists** (or you accepted the starter recipe on first launch): tap **Recipes**, then tap a recipe pill — it loads the entire drink onto the machine in one tap. Skip to step 5.
 
-**To build your first recipe**, tap **Recipes → Add Recipe** and walk the short wizard (it auto-advances as you tap, and the numbers come pre-filled):
+**To build your first recipe**, tap **Recipes → Add: Recipe** and walk the short wizard (it auto-advances as you tap, and the numbers come pre-filled):
 
 1. **Drink type** — Espresso, Latte/Cappuccino, Filter, Americano, Long black, or Tea.
 
