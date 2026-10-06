@@ -1200,30 +1200,27 @@ Non-video screensavers (including the flip clock) are also available as **layout
 2. Choose a provider. **Claude, OpenAI and Gemini all give good dial-in advice** — pick whichever you already have an API key for:
    - **Anthropic (Claude)**
    - **OpenAI (ChatGPT)**
-   - **Google Gemini** — usually the cheapest of the three
-   - **OpenRouter** — Access multiple models via one API key
+   - **Google Gemini**
+   - **OpenRouter** — one API key for several providers' models
    - **Ollama** — Local/offline AI at no API cost
 
-   A shot analysis costs between well under a cent and about six cents depending on provider and model — Gemini's default is cheapest, Claude's most expensive, OpenAI in between. On Claude, follow-ups within an hour cost much less, since most of the prompt is served from cache. Settings → AI shows a running estimate for your selected model.
+   A shot analysis costs from under a cent to about six cents, depending on the model. Settings → AI shows an estimate for the model you pick.
 3. Enter your **API key** (obtained from the provider's developer console)
 4. Tap **"Test Connection"** to verify
 5. Tap **"Continue Chat"** to open the AI conversation panel
 
-Some providers offer more than one model. When they do, a **Model** dropdown appears under the provider with a short hint, and the provider card's subtitle updates to the selected model. The **first option in each list is the recommended default**:
+Where a provider offers more than one model, a **Model** dropdown appears under it. The first option is the recommended default:
 
-| Provider | Default | Other options |
-|----------|---------|---------------|
-| **Anthropic (Claude)** | Sonnet 5 | **Sonnet 4.6** — the previous generation |
-| **OpenAI (ChatGPT)** | GPT-5.6 Terra | **GPT-5.6 Luna** — much cheaper, and did as well in testing<br>**GPT-5.4** and **GPT-5.4 mini** — the previous generation |
-| **Google Gemini** | 2.5 Flash — more available (fewer "high demand" errors) | **3.5 Flash** — the most capable |
+| Provider | Models (default first) |
+|----------|------------------------|
+| **Anthropic (Claude)** | Sonnet 5.5 |
+| **OpenAI (ChatGPT)** | GPT-6.1 Sol, GPT-6 Luna (about a twentieth of the cost, shorter replies) |
+| **Google Gemini** | 3.8 Flash |
+| **OpenRouter** | GPT-6 Luna, GPT-6.1 Sol, Sonnet 5.5, Gemini 3.8 Flash, GLM-5.3 Flash, Gemma 4 31B |
 
-On OpenAI, GPT-5.6 Terra is both cheaper and newer than GPT-5.4, so there is little reason to pick the older pair — they stay on the list as a known quantity.
+If you never pick a model you get the default, which moves when the recommendation changes; a model you pick is kept while it is still offered. **Ollama** takes an endpoint and model name. The choice syncs with the [web settings page](#15-web-server-remote-access) and the [MCP server](#14-mcp-server-ai-agent-control) (`aiModel`).
 
-If you've never picked a model you get the default, and it moves when the recommendation changes. **An explicit choice is kept** — a new default never overrides it.
-
-**OpenRouter** takes a free-text model ID and **Ollama** takes an endpoint + model name. The chosen model also syncs with the [web settings page](#15-web-server-remote-access) and is readable/writable by AI agents via the [MCP server](#14-mcp-server-ai-agent-control) (`aiModel`, `aiModelDisplay`, `aiAvailableModels`).
-
-![Settings → AI showing the provider button row with a provider selected and the Model dropdown expanded (e.g. Anthropic → Sonnet 4.6 / Sonnet 5) with its hint line](images/settings-ai-model.png)
+![Settings → AI showing the provider button row with a provider selected and the Model dropdown expanded](images/settings-ai-model.png)
 
 ### Using the Dialing Assistant
 
@@ -1535,9 +1532,13 @@ Decenza can publish machine state to an MQTT broker (e.g., Home Assistant, Node-
 **Configure in Settings → MQTT:**
 - Broker address and port
 - Username/password (if required)
+- **Encrypted connection (TLS)** — port 8883; paste the CA certificate if your broker's is self-signed
 - **Publish Interval** — how often to send telemetry (default 1 second)
 - **Retain Messages** — broker keeps last value for new subscribers
-- **Home Assistant Auto-Discovery** — automatically creates sensors and switches in HA; tap "Publish Discovery Now" to trigger immediately
+- **Home Assistant Auto-Discovery** — automatically creates sensors and switches in HA (Home Assistant 2024.11 or newer); tap "Publish Discovery Now" to trigger immediately
+- **New device ID** — only for a second device restored from the same backup
+
+Home Assistant also gets profile and recipe dropdowns, last-shot sensors, a shot event for automations, and a **Stop** button.
 
 **Published topics:**
 - `decenza/phase` — current machine phase ("idle", "heating", "ready", "espresso", etc.)
