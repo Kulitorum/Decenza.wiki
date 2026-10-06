@@ -374,6 +374,8 @@ Each bag card shows a product **thumbnail** (pulled automatically from the roast
 - **Restock** — opens a new bag prefilled from this one; enter the new roast date and save.
 - **Show finished** — below your bags, lists the finished ones, each with **Restock** and **Restore** (puts that bag back). A recipe whose bag is finished offers **Restock** too, and moves to the new bag.
 
+**Search and sort.** Type in the search field above your bags to find any bag by its text: roaster, coffee, origin, tasting notes, or "tea" / "coffee". Finished bags are searched too, and **Show finished (N)** counts the matches. The sort button orders by Last used, Roast date, Coffee or Roaster, and the web page shares your choice.
+
 ![The Change Beans editor: a "Search Loffee Labs Bean Base" field at the top, editable Roaster/Coffee/Roasted/Roast level fields, an expandable Bean details section, and a Frozen bag toggle with frozen/defrosted dates](images/change-beans-editor.png)
 
 **Freeze, thaw, and storage.** Set a **frozen date** when editing a bag you're freezing; its card then reads **Frozen** and offers **Thaw**. Tap **Thaw** and pick the date you took beans back out, and the card shows **"Thawed 12 Jun (3d)"**. Once beans are actually out, a **Mark Opened** button appears — the date the current portion started being used, shown as **"Opened 8 Jul (3d)"**. Both pickers default to today.
