@@ -838,17 +838,13 @@ A fixed steam duration over-steams a half-full pitcher and under-steams a full o
 
 ![The Steam page's Weight-timed steaming section: an "Enable weight-timed steaming" toggle with an explanation of how milk weight scales the steam time](images/steam-weight-timed.png)
 
-Enable it in **Settings → Steam**. The steam editor then exposes a few extra rows (in order: Duration → Steam Flow → **Milk pitcher** → Reference milk → Baseline → Expected time → Auto-capture → Temperature):
+Enable it in **Settings → Steam**, then set each pitcher's empty weight (**Weigh**) and the **Steam rate** (steam once to your liking, then tap **Use last steam**).
 
-- **Milk pitcher** — your empty pitcher's weight. Set it once with **Weigh** (place the empty pitcher on the scale) or type it in. Net milk is computed by subtracting this from the scale reading, so a saved pitcher weight is required for the feature to work.
-- **Reference milk / Baseline** — the milk weight ↔ duration pairing the scaling is based on. Calibrate it from a real pour with **"Use as baseline"** (`Last: Xg → Ys`).
-- The steam time is then `clamp(round(duration × milk ÷ referenceMilk), 5, 120) s`.
+Set the pitcher with at least 50 g of milk on the scale; Decenza captures the weight once it settles and sets the steam time. No tare needed. A manual **±5 s** nudge sticks until you lift the pitcher.
 
-When you set a pitcher of milk on the scale, Decenza auto-captures the net milk weight (a settled-weight detector, with an optional capture sound) and applies the scaled time at steam start. A manual **±5 s** adjustment is respected and survives auto-capture until you lift the pitcher off the scale, change pitchers, or end the session.
+**From the shot review page:** tap the pitcher button next to the TDS button, then set the pitcher down. Long-press it to switch pitchers.
 
-There is no tare step: the saved pitcher weight is subtracted instead, so don't tare with the empty pitcher on the scale (selecting Steam already zeroes it). To see only the milk while you pour, set a **Weight** widget's data mode to **Net milk** (see [Layout Editor](#11-layout-editor)).
-
-Turning the toggle **off** falls back to the preset's fixed duration; your calibration is kept, so flipping it back on resumes instantly. The last measured milk weight is also available as a **Milk Weight** layout widget (see [Layout Editor](#11-layout-editor)).
+Turning it off uses the preset's fixed time; your settings are kept. For a milk-only readout while pouring, set a **Weight** widget to **Net milk**.
 
 > Concept credited to DSx2 / Damian-AU.
 
