@@ -846,6 +846,8 @@ Enable it in **Settings → Steam**. The steam editor then exposes a few extra r
 
 When you set a pitcher of milk on the scale, Decenza auto-captures the net milk weight (a settled-weight detector, with an optional capture sound) and applies the scaled time at steam start. A manual **±5 s** adjustment is respected and survives auto-capture until you lift the pitcher off the scale, change pitchers, or end the session.
 
+There is no tare step: the saved pitcher weight is subtracted instead, so don't tare with the empty pitcher on the scale (selecting Steam already zeroes it). To see only the milk while you pour, set a **Weight** widget's data mode to **Net milk** (see [Layout Editor](#11-layout-editor)).
+
 Turning the toggle **off** falls back to the preset's fixed duration; your calibration is kept, so flipping it back on resumes instantly. The last measured milk weight is also available as a **Milk Weight** layout widget (see [Layout Editor](#11-layout-editor)).
 
 > Concept credited to DSx2 / Damian-AU.
