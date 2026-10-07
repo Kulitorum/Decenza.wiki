@@ -1030,6 +1030,10 @@ All DYE metadata (bean, grinder, enjoyment, notes) is included in the upload. If
 
 **Two-way sync.** With **Auto-update shots** on (**Settings → Shot Upload**), edits made on visualizer.coffee come back to Decenza: shot ratings, notes, grind and measurements, and, with Coffee Management, your bags, including archiving. Screens showing a shot or your bags refresh when they open. An edit you made here and haven't synced yet is never overwritten.
 
+### Decent Account Upload
+
+Connect your decentespresso.com account in **Settings → Shot Upload → Decent Account**. Shots then upload to it with the same Shot Upload settings as Visualizer, filed under the serial number of the connected DE1. Some older DE1s don't report a serial number; Decenza then uses the DE1 registered to your account, and asks which one if you have several. If an upload says your DE1 doesn't report its serial number, sign out of the Decent account and sign in again.
+
 ### AI Shot Analysis
 
 From any shot detail view, tap the **AI button** to discuss that shot with the AI assistant. The AI receives the full shot data as context.
@@ -1741,7 +1745,7 @@ Each has its own chapter — this is the map:
 | **Themes** | Colour roles, palette generator | [§19](#20-themes-and-language) |
 | **Layout** | Idle-screen zones and widgets | [§10](#11-layout-editor) |
 | **Screensaver** | Screensaver type, dimming, Auto-Wake | [§11](#12-screensavers) · [§15](#16-automation) |
-| **Visualizer** | Credentials, auto-upload, shot recovery | [§9](#visualizercoffee-upload) · [§17](#recover-shots-from-visualizer) |
+| **Shot Upload** | Visualizer and Decent accounts, auto-upload, shot recovery | [§9](#visualizercoffee-upload) · [§9](#decent-account-upload) · [§17](#recover-shots-from-visualizer) |
 | **MQTT** | Broker, discovery, published topics | [§15](#16-automation) |
 | **Lang & Access** | Language, string editing, accessibility | [§19](#language-and-accessibility) · [§20](#21-accessibility) |
 
