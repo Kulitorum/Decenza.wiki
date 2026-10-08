@@ -378,7 +378,7 @@ Each bag card shows a product **thumbnail** (pulled automatically from the roast
 
 ![The Change Beans editor: a "Search Loffee Labs Bean Base" field at the top, editable Roaster/Coffee/Roasted/Roast level fields, an expandable Bean details section, and a Frozen bag toggle with frozen/defrosted dates](images/change-beans-editor.png)
 
-**Freeze, thaw, and storage.** Set a **frozen date** when editing a bag you're freezing; its card then reads **Frozen** and offers **Thaw**. Tap **Thaw** and pick the date you took beans back out, and the card shows **"Thawed 12 Jun (3d)"**. Once beans are actually out, a **Mark Opened** button appears — the date the current portion started being used, shown as **"Opened 8 Jul (3d)"**. Both pickers default to today.
+**Freeze, thaw, and storage.** Tap **Freeze** on a bag's card when it goes in the freezer, and **Thaw** when you take a portion out. Your first shot from a bag, or from a newly thawed portion, records it as opened. Restock keeps the old bag's freezer and storage habits; change any date from **Edit**.
 
 Both dates track the **current portion**, not the bag, so freezing in portions works: the bag stays **Frozen**, and you tap **Thaw** again for each new portion. Earlier shots keep the dates that were true when they were pulled.
 
