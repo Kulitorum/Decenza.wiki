@@ -329,7 +329,7 @@ The Recipes page shows your recipes as cards.
 
 ### Promote a Good Shot to a Recipe
 
-When a shot comes out great, turn it into a reusable recipe. A **Recipe** button appears next to **Load** on Shot History rows, in the Shot Detail header, and on Auto-Favorites rows. It opens the wizard on the Summary, prefilled from that shot — profile, the shot's own bag, dose/yield/temperature, grind, and any milk/hot-water snapshots — so a good shot round-trips into a one-tap drink.
+When a shot comes out great, turn it into a reusable recipe. A **Recipe** button appears next to **Load** on Shot History rows, as **Save as recipe** at the top of the shot page, and on Auto-Favorites rows. It opens the wizard on the Summary, prefilled from that shot — profile, the shot's own bag, dose/yield/temperature, grind, and any milk/hot-water snapshots — so a good shot round-trips into a one-tap drink.
 
 The button is hidden on shots that were **already made with a recipe** — those don't need creating, they need [editing](#editing-cloning-and-archiving). Tap the recipe's name on the row to find its other shots.
 
@@ -717,7 +717,7 @@ Two things follow from that, both deliberate:
 | Conduct(F²/P) | Puck conductance — flow² / pressure. |
 | dC/dt | Rate of change of conductance. Post-shot only; spikes reveal channeling that other curves miss. |
 
-**Where these settings live.** On this live screen, both Advanced Curves and Flow Scale are in the **view selector** (the same dialog that switches between Shot Chart and Cup Fill). On the shot detail, shot review and comparison pages they are behind the **gear button** above the graph, which opens a **Graph Options** menu. It is one setting either way — change it anywhere and every chart follows.
+**Where these settings live.** On this live screen, both Advanced Curves and Flow Scale are in the **view selector** (the same dialog that switches between Shot Chart and Cup Fill). On the shot page and the comparison page they are behind the **gear button** above the graph, which opens a **Graph Options** menu. It is one setting either way — change it anywhere and every chart follows.
 
 **Cup Fill** — 3D animated cup that fills as espresso pours:
 
@@ -760,9 +760,9 @@ After a shot completes, the Shot Review screen opens automatically (configurable
 
 ![Shot Review graph tab showing extraction curves, Clean extraction badge, and Shot Summary button](images/shot-review-graph.png)
 
-The graph is identical to the Shot Detail view. A **Clean extraction** badge (or a warning badge) appears based on automated quality detection. Tap **Shot Summary** for an AI-readable text summary, or the sparkle icon for AI dial-in advice.
+A **Clean extraction** badge (or a warning badge) appears based on automated quality detection. Tap **Shot Summary** for an AI-readable text summary, or the sparkle icon for AI dial-in advice.
 
-At the top of both Shot Review and Shot Detail, **amber marks what was overridden when that shot was pulled**: the temperature in the title highlights if the shot ran with a temperature override, and the yield in the dial-in line under the title highlights if the target was dialed off the profile's default. Both read from the shot's own record — the current dial never changes how a saved shot displays.
+At the top of the shot page, **amber marks what was overridden when that shot was pulled**: the temperature in the title highlights if the shot ran with a temperature override, and the yield in the dial-in line under the title highlights if the target was dialed off the profile's default. Both read from the shot's own record — the current dial never changes how a saved shot displays.
 
 **Part 2 — Phase summary, rating, and measurements:**
 
@@ -774,6 +774,8 @@ At the top of both Shot Review and Shot Detail, **amber marks what was overridde
 - **Measurements** — Dose, Out (yield), TDS%, EY% (auto-calculates from TDS + dose/yield). If you've paired a DiFluid refractometer (**R1** or **R2**), a **Read TDS** button measures and fills in TDS directly; it reads **"R1 Off"** / **"R2 Off"** when the device is asleep.
 
   A reading usually takes a few seconds, but can take considerably longer if you've just loaded the sample. That's expected: a refractometer has to compensate for the sample's temperature, so the R2 keeps re-measuring and won't report a figure until the prism has settled. Let it finish — the value it lands on is the reliable one.
+
+Below the rating and notes, **Shot results** lists the shot's numbers — time, yield against its target, ratio, first drop, peak pressure, flow — and how it stopped; **Show more** adds the rest. When there is an earlier shot on the same profile, the card names it, says what you changed and what moved, and shows each number's change since then; **Compare** opens the full comparison.
 
 ### Auto Test (DiFluid R2)
 
@@ -939,9 +941,9 @@ Tap **Flush** in the **bottom bar** to flush the group head. You can configure p
 
 Tap the **History button** on the idle screen, or browse via the web interface at `http://<tablet-ip>:8888`.
 
-![Shot history list: search bar with Keywords / Save / Saved / Date controls, and shot rows each led by a drink-type icon and the recipe name, with the profile and bean beneath, then dose to yield, time and grind with RPM, plus Load / E / > buttons](images/shot-history.png)
+![Shot history list: search bar with Keywords / Save / Saved / Date controls, and shot rows each led by a drink-type icon and the recipe name, with the profile and bean beneath, then dose to yield, time and grind with RPM, plus Load and > buttons](images/shot-history.png)
 
-Each row shows date/time, profile name, bean, and then a line of numbers — dose → yield, **Time**, and **Grind** (with RPM when recorded) — plus upload status (☁ = uploaded to Visualizer) and your rating. Tap **Load** to restore all settings from that shot. Tap **E** to edit the shot's metadata. Tap **>** to open the full shot detail.
+Each row shows date/time, profile name, bean, and then a line of numbers — dose → yield, **Time**, and **Grind** (with RPM when recorded) — plus upload status (☁ = uploaded to Visualizer) and your rating. Tap **Load** to restore all settings from that shot. Tap **>** to open the shot on its page.
 
 **Quality dots.** Small coloured dots after the upload icon flag what the automatic detectors found, so you can spot a bad shot without opening it: **red** for a truncated pour, channeling, or a skipped first frame, and **amber** for a grind issue. A clean shot shows none. The same detections are searchable as `channeling:yes`, `grind:yes` and `skipframe:yes` (below).
 
@@ -984,23 +986,11 @@ Tap a keyword in the dialog to insert it into the search bar. Tap **Save** to sa
 
 ### Viewing a Shot
 
-Tap **>** on any history row to open the shot detail. The full extraction graph shows labeled curves and frame markers:
-
-![Shot detail graph showing pressure, flow, temp, weight curves with frame labels](images/shot-detail-graph.png)
-
-Tap any legend dot to toggle that curve on/off, and the right-hand axis labels to cycle that axis between Weight, Temperature and Flow. The **gear button** above the graph opens **Graph Options** — Advanced Curves and the Flow Scale, both described under [Extraction Views](#extraction-views). The bottom bar shows **AI Advice** (dial-in suggestions) and **Discuss** (open-ended AI chat about this shot).
-
-Scroll down below the graph to see the shot summary — duration, dose, grind setting (with RPM when recorded), output, ratio, rating, phase summary, beans, and grinder info:
-
-![Shot detail metadata showing dose, output, ratio, beans and grinder info](images/shot-detail-metadata.png)
-
-- **Re-Upload** — re-send to Visualizer.coffee
-- **View Debug Log** — BLE frame-level log for troubleshooting
-- **Delete Shot** — permanently removes the shot
+Tap a shot in history to open it on the same page as [Post-Shot Review](#post-shot-review), where everything stays editable. Swipe the graph, or use **Newer Shot** / **Older Shot**, to step through the list. **Delete Shot** and **View Debug Log** (advanced mode) are at the bottom.
 
 ### Comparing Shots
 
-Tick two or more shots in history and tap **Compare**, or tap **Compare** on a shot's detail or review page to compare it with your previous shot of the same profile and setup. The oldest shot is the **base**; tap another shot's chip to make it the base. Each shot gets a one-line summary, then **What you changed** and **What happened** show its difference from the base (▲ higher, ▼ lower).
+Tick two or more shots in history and tap **Compare**, or tap **Compare** on a shot's detail or review page to compare it with your previous shot of the same profile and setup. The oldest shot is the **base**; tap another shot's chip to make it the base. Each shot gets a one-line summary, then **What you changed** and **Shot results** show its difference from the base (▲ higher, ▼ lower).
 
 ![Compare Shots graph view with overlaid curves and frame markers for two shots](images/shot-compare-graph.png)
 
@@ -1018,7 +1008,7 @@ Tap a shot → press **"Load"**. This restores the profile and all bean/grinder 
 2. Tap **"Test Connection"** to verify credentials
 3. Enable **"Auto-Upload Shots"** to send each shot automatically after completion
 4. **Minimum Duration** — skip aborted shots shorter than this (default 6s)
-5. Or tap **Re-Upload** on any individual shot detail to upload manually
+5. Or tap **Upload** on any shot's page to upload manually
 
 All DYE metadata (bean, grinder, enjoyment, notes) is included in the upload. If you discussed the shot with the AI assistant, the AI's recommendation is also included in the upload metadata.
 
@@ -1030,7 +1020,7 @@ Connect your decentespresso.com account in **Settings → Shot Upload → Decent
 
 ### AI Shot Analysis
 
-From any shot detail view, tap the **AI button** to discuss that shot with the AI assistant. The AI receives the full shot data as context.
+From any shot's page, tap the **AI button** to discuss that shot with the AI assistant. The AI receives the full shot data as context.
 
 ---
 
@@ -1223,7 +1213,7 @@ If you never pick a model you get the default, which moves when the recommendati
 ### Using the Dialing Assistant
 
 The AI assistant is accessible from:
-- Shot detail views (tap the AI button)
+- A shot's page (tap the AI button)
 - The post-shot review screen
 - A dedicated chat button (if added to the layout)
 
@@ -1445,7 +1435,7 @@ There's no per-shot API cost here — Claude Desktop calls the tools directly �
 
 ### Discuss Shot
 
-The **Discuss** button on the shot review screen and shot detail page opens your preferred AI app. When MCP is connected, that AI immediately has full shot context via the MCP tools and can start advising without you pasting anything.
+The **Discuss** button on a shot's page opens your preferred AI app. When MCP is connected, that AI immediately has full shot context via the MCP tools and can start advising without you pasting anything.
 
 You can also add a **Discuss layout widget** to your idle screen via the Layout Editor — tap once and the configured AI app opens with the most recent shot in scope, no shot-review navigation needed.
 
@@ -1475,7 +1465,7 @@ Access from any browser on the same network: `http://<tablet-ip>:8888`
 
 ![Web interface showing shot history grid with search bar, Keywords button, and shot cards](images/web-shot-history.png)
 
-The web interface shows shots as cards in a grid — profile, dose → yield, ratio, time, bean, and rating. The same keyword search syntax works here as in the app. Click any card to open the full shot graph and metadata.
+The web interface shows shots as cards in a grid — profile, dose → yield, ratio, time, bean, and rating. The same keyword search syntax works here as in the app. Click any card to open the shot: the same page as the app's, with the graph, the results against your last shot, and every field editable in place (except the refractometer and milk weighing, which need you at the machine).
 
 The burger menu (☰, top-right) gives access to everything else:
 
