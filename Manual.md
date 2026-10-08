@@ -1000,15 +1000,11 @@ Scroll down below the graph to see the shot summary — duration, dose, grind se
 
 ### Comparing Shots
 
-Tap **Compare** from the history list. The comparison view overlays graphs and shows a side-by-side data table; it displays 3 shots at a time with navigation arrows when more are selected.
+Tick two or more shots in history and tap **Compare**, or tap **Compare** on a shot's detail or review page to compare it with your previous shot of the same profile and setup. The oldest shot is the **base**; tap another shot's chip to make it the base. Each shot gets a one-line summary, then **What you changed** and **What happened** show its difference from the base (▲ higher, ▼ lower).
 
 ![Compare Shots graph view with overlaid curves and frame markers for two shots](images/shot-compare-graph.png)
 
-Each shot gets its own line style (solid / dashed). Tap any curve label to toggle it. Colored vertical markers show where each shot's frames transitioned.
-
-![Compare Shots data table with side-by-side duration, dose, output, ratio, bean, and grinder](images/shot-compare-table.png)
-
-The data table shows duration, dose, output, ratio, rating, bean, grinder, and roast date side by side.
+Drag across the graph to read values under it. The chips switch curves and phase markers on and off; **Align pours** lines up each shot's pour start, and the eye on a shot hides it from the graph. The same page is on the web at `/compare/`.
 
 ### Loading from History
 
@@ -1364,7 +1360,7 @@ The two channels exist by design: when you're at the machine, the dialog goes wh
 - List shots with filters: date range, profile, bean, enjoyment rating, paginated
 - Full shot record with curves for any shot
 - Per-shot debug log (BLE frames, phase transitions, stop-at-weight events, flow calibration entries) for deep diagnostic work
-- Compare shots side by side with auto-computed diffs — 3 at a time with sliding-window navigation
+- Compare shots: what changed and what happened, measured against the oldest
 - Update any metadata field — enjoyment, notes, dose, yield, bean info, grinder settings, barista, TDS, EY
 - Delete shots *(Full Automation only)*
 
