@@ -1704,7 +1704,7 @@ The **Maintenance** card on Settings → Machine is the home for machine-upkeep 
 
 **Descaling Wizard** — walks you through the DE1's built-in descale routine for the boiler, group head, and steam system. Opening it switches the steam heater off, but the boiler still has to cool below 60 °C, which takes up to an hour from hot — so open the wizard right after waking the machine to save the wait. Prepare a 5% citric acid solution (the wizard gives the exact amounts), remove the steam tip, then start. A cycle takes about 12 minutes; when it finishes, rinse thoroughly, since leftover citric acid must be flushed out completely. Repeat until the solution is used up.
 
-**Transport Mode** drains internal water for storage or shipping. Wake the machine and follow the prompts, pulling the water tank forward when asked so it draws air instead of water. It can start while heating; older GHC firmware is prepared automatically. Leaving during cold-start preparation cancels the pending start. It pumps until dry and stops automatically; if stopped early, run it again to finish.
+**Transport Mode** drains internal water for storage or shipping. Wake the machine and follow the prompts, pulling the water tank forward when asked so it draws air instead of water. It can start while heating; older GHC firmware is prepared automatically. Leaving or covering the page during cold-start preparation cancels the pending start and restores your selected profile once the machine is idle. It pumps until dry and stops automatically; if stopped early, run it again to finish.
 
 ### Calibration
 
