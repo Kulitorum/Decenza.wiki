@@ -1215,10 +1215,10 @@ Where a provider offers more than one model, a **Model** dropdown appears under 
 
 | Provider | Models (default first) |
 |----------|------------------------|
-| **Anthropic (Claude)** | Sonnet 5.5 |
+| **Anthropic (Claude)** | Sonnet 5.5, Haiku 5.5 (about a twentieth of the cost, shorter replies) |
 | **OpenAI (ChatGPT)** | GPT-6.1 Sol, GPT-6 Luna (about a twentieth of the cost, shorter replies) |
 | **Google Gemini** | 3.8 Flash |
-| **OpenRouter** | GPT-6 Luna, GPT-6.1 Sol, Sonnet 5.5, Gemini 3.8 Flash, GLM-5.3 Flash, Gemma 4 31B |
+| **OpenRouter** | GPT-6 Luna, GPT-6.1 Sol, Sonnet 5.5, Haiku 5.5, Gemini 3.8 Flash, GLM-5.3 Flash, Gemma 4 31B |
 
 If you never pick a model you get the default, which moves when the recommendation changes; a model you pick is kept while it is still offered. **Ollama** takes an endpoint and model name. The choice syncs with the [web settings page](#15-web-server-remote-access) and the [MCP server](#14-mcp-server-ai-agent-control) (`aiModel`).
 
