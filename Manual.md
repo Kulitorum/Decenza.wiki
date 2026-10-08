@@ -1704,7 +1704,7 @@ The **Maintenance** card on Settings → Machine is the home for machine-upkeep 
 
 **Descaling Wizard** — walks you through the DE1's built-in descale routine for the boiler, group head, and steam system. Opening it switches the steam heater off, but the boiler still has to cool below 60 °C, which takes up to an hour from hot — so open the wizard right after waking the machine to save the wait. Prepare a 5% citric acid solution (the wizard gives the exact amounts), remove the steam tip, then start. A cycle takes about 12 minutes; when it finishes, rinse thoroughly, since leftover citric acid must be flushed out completely. Repeat until the solution is used up.
 
-**Transport Mode** — drains all water from inside the machine so it can be safely powered off, stored, or shipped: before a vacation, or if it may be exposed to freezing temperatures. Wake the machine and let it reach ready temperature first (current firmware won't start the drain while heating), then follow the prompts, pulling the water tank forward when asked so the machine draws air instead of water. It pumps until dry and stops on its own. If you stopped it early it may still hold water — run Transport Mode again to finish.
+**Transport Mode** — drains all water from inside the machine so it can be safely powered off, stored, or shipped: before a vacation, or if it may be exposed to freezing temperatures. Wake the machine, then follow the prompts, pulling the water tank forward when asked so the machine draws air instead of water. It can start while heating; older GHC firmware is prepared automatically. It pumps until dry and stops on its own. If you stopped it early it may still hold water — run Transport Mode again to finish.
 
 ### Calibration
 
@@ -1761,7 +1761,7 @@ Two firmware channels are available:
 
 **Update time on Android** is typically 15–20 minutes — Android's BLE stack serialises write acknowledgements at ~30 ms each, and a firmware image is ~29,000 chunks. On macOS and desktop platforms the same update takes 2–3 minutes. The upload runs in the background; you can use other parts of the app while it proceeds.
 
-The firmware ships inside Decenza, so "Update now" installs it without downloading. Upgrading Decenza puts everyone back on Stable — re-enable **Use early access firmware** in the Firmware tab to opt in again.
+The firmware ships inside Decenza, so "Update now" installs it without downloading. The first upgrade from the old nightly setting resets to Stable once; later upgrades keep your selection. Enable **Use early access firmware** in the firmware manager to opt in.
 
 Downgrading is supported (matching de1app behaviour) — the Firmware tab labels the action "Downgrade now" and shows both the installed and available version.
 
