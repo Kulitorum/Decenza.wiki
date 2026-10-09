@@ -1665,6 +1665,8 @@ An Obsidian plugin lets you browse and embed shot data in your Obsidian vault. F
 
 ## 19. Settings Reference
 
+**Search.** Tap the magnifier before the tabs and type a setting's name or what it does — "fahrenheit", "descale". Every switch and field can be found, even with a typo, and tapping a result jumps to it.
+
 ### Connections
 
 ![Connections settings showing Machine status and Scales/Refractometer panel](images/settings-connections.jpeg)
