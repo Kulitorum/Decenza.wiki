@@ -1078,7 +1078,7 @@ Every zone has its own **options** (open the zone's options button, or long-pres
 | Custom Text | HTML text with template variables (see below) |
 | Weather | 4-hour compact or 24-hour scrollable forecast |
 | Flip Clock | Retro split-flap clock display (also available as a screensaver) |
-| Sleep | Put the machine to sleep |
+| Sleep | Put the machine to sleep. Long-press quits the app; its options can turn that off or make it **ask before quitting** |
 | Spacer | Empty space for layout control |
 
 **Display mode (text vs icon).** The readout widgets (Machine Status, Temperature, Steam Temperature, Weight, Water Level, Clock, and others) each have a per-instance **Display mode** — show the value as **text**, or icon-led with a small glyph. Set it from the widget's options (long-press → display-mode popup). This lets the same readout look compact on the status bar and full-size in a center zone.
