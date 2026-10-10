@@ -210,8 +210,6 @@ Double-tap the weight readout (or tap the Ratio quick-select widget) to open the
 
 The app stays flexible underneath: nothing ever *requires* a recipe, you can still brew from a bare profile, and a recipe can be as thin as you like (bean-less and equipment-less is valid). But the recipe path is the one that pays off — it is where dial-in, drink type, milk and hot water all come back automatically instead of being re-entered each morning. Every recipe needs a profile, with one exception: a **hot-water tea** recipe has none at all, since the "brew" is you starting Hot Water.
 
-> **Not to be confused with the Recipe *Editor*.** The profile Recipe Editor (the simplified D-Flow 3-phase profile editor) is a *profile* tool — see [Profiles](#6-profiles). This chapter is about whole-drink Recipes.
-
 **Where recipes live:** the **Recipes** button leads the idle screen — tap for a pill row of recent recipes, double-tap for the full Recipes page (see [§3](#recipe-pills)). Recipes are also reachable from the [web interface](#15-web-server-remote-access) and to [AI agents](#14-mcp-server-ai-agent-control).
 
 **Upgrading from an earlier version?** You get a one-time **"Try the recipes-first layout?"** dialog. **Upgrade layout** is non-destructive: it puts Recipes front and center, moves Profiles to the bottom bar (unchanged in behaviour) and drops the Auto-Favorites button (still available in the [Layout Editor](#11-layout-editor)), keeping every other customization. **Keep my layout** dismisses it for good. With shot history but no recipes yet, the same dialog offers to build a **starter recipe from your last shot**.
@@ -1357,9 +1355,9 @@ The two channels exist by design: when you're at the machine, the dialog goes wh
 #### Profiles
 
 - List all available profiles
-- Read the active profile and its editable recipe parameters (tailored to its editor type — D-Flow, A-Flow, Pressure, Flow, Advanced)
+- Read the active profile and its editable parameters (tailored to its editor type — D-Flow, A-Flow, Pressure, Flow, Advanced)
 - Switch the active profile
-- Edit recipe parameters (temperature, flow targets, dose, yield, etc.) — frames are regenerated and uploaded to the machine automatically
+- Edit profile parameters (temperature, flow targets, dose, yield, etc.) — frames are regenerated and uploaded to the machine automatically
 - Save edits to disk
 - Create a new blank profile in any editor type
 - Delete a profile (built-in profiles revert to the original built-in version)
@@ -1427,7 +1425,7 @@ This is what makes "Claude noticed I just pulled a shot" possible — the dialin
 Claude Desktop works well as a shot-by-shot dialing advisor:
 
 1. Pull a shot — Claude is notified instantly via `decenza://shots/recent`
-2. It calls `dialing_get_context` for the full picture in one call: shot curves, profile recipe, your recent shots on the same profile family, bean metadata, grinder context, and espresso reference tables
+2. It calls `dialing_get_context` for the full picture in one call: shot curves, profile steps, your recent shots on the same profile family, bean metadata, grinder context, and espresso reference tables
 3. It suggests changes, and on your approval calls `settings_set` to adjust grind, dose, temperature or yield — or `profiles_set_active` for a different profile
 4. Tell it how the shot tasted; it records that via `shots_update` and tracks progress across sessions
 
