@@ -931,6 +931,8 @@ Tap **Flush** in the **bottom bar** to flush the group head. You can configure p
 
 ![Flush page showing Quick, Normal, Thorough presets with Duration and Flow Rate controls](images/flush.png)
 
+While a flush runs, **−5 s / +5 s** beside the timer change how long it lasts (1–45 s). The change applies to that flush only; the next one uses the preset's duration again.
+
 ---
 
 ## 10. Shot History
