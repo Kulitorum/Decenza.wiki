@@ -425,6 +425,8 @@ The active package is attached to each shot. You can switch packages from the eq
 
 The info dialog lists the package name, **Grinder**, **Burrs**, **Last grind** (with RPM for adjustable grinders), **Basket**, **Basket details**, and **Puck prep** (summarized, e.g. "WDT · Shaker"); empty rows are hidden.
 
+**Archive, don't delete.** Delete (trash) is only offered for a package no shot uses. A used package can be **archived**: it leaves the list but keeps its history, and **Show archived** lists it with a **Restore** button. Adding a package with the same gear as an archived one restores that package instead of creating a duplicate.
+
 **Each package needs its own name.** Naming is optional — leave it blank and Decenza shows the grinder instead — but a name another *active* package already uses disables **Save** until you change it, since two identically-named packages are impossible to tell apart when switching. Capitalisation and surrounding spaces are ignored. A separate rule also stops you creating two packages with identical *gear* (same grinder, basket and puck prep).
 
 ### The Grind Picker
@@ -446,6 +448,16 @@ For a grind that has never been set, the wheel centres on your **typical setting
 The picker always uses **the grinder that owns the value you're editing** — the one recorded on *that shot*, or selected for *that recipe*. Reviewing a shot pulled on another grinder offers that grinder's steps.
 
 **On the web interface** the same suggested values appear as a dropdown on ordinary text fields — it's used with a keyboard, so it keeps text entry rather than copying the wheels.
+
+### Grind Calibration (UGS)
+
+The **Universal Grind Setting (UGS)** ranks espresso profiles on a 0–8 scale, from the finest grind (Cremina, 0) to the coarsest (Rao Allongé, 8), so Decenza knows how much finer or coarser a new profile needs. The author's guide and calculator are at [videoblurb.com/UGS](https://videoblurb.com/UGS/ugsinfo.html); the **ⓘ** button beside **Grind calibration** opens the guide.
+
+Calibration is **automatic and per equipment package**: once one bag has been dialled in on several profiles, Decenza learns how many grinder steps one UGS step is. Each card on the Equipment page shows where the calibration comes from and which profiles it covers.
+
+**Speed it up (optional).** On the shot review page, tap **Mark as fine anchor** on a good shot and **Mark as coarse anchor** on another, on the same bag and RPM and at least 2 UGS apart. The guide's Cremina and Rao Allongé pair is ideal. A mark that can't be used says why, and **✕** on the Equipment card clears an anchor.
+
+**Using it.** When you build a recipe, the grind step suggests a starting grind for the new profile; tap **Use** to take it. The AI advisor uses the same calibration. Outside the calibrated range you only get "finer" or "coarser".
 
 ---
 
@@ -1981,6 +1993,7 @@ For desktop (Windows, macOS, Linux) or users with Bluetooth/USB keyboards attach
 | **Frame** | One extraction step; a profile can have multiple frames run sequentially |
 | **Recipe Profile** | A profile created in a visual editor (D-Flow, A-Flow, Pressure, Flow) |
 | **Auto-Favorites** | Dynamic pill row populated from recent bean+profile combinations in history |
+| **UGS** | Universal Grind Setting — a 0–8 ranking of profiles by grind, used for [grind calibration](#grind-calibration-ugs) |
 
 ---
 
