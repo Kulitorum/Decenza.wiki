@@ -370,6 +370,7 @@ Each bag card shows a product **thumbnail** (pulled automatically from the roast
 - **Find in Bean Base** — look the coffee up and pull in its canonical details (see [below](#filling-in-a-coffees-details)). Once linked, this becomes an **info** (ⓘ) button.
 - **Bag finished / Archive** — a bag with no shots deletes outright; a bag with shots is **archived** instead, so shot history is never orphaned. Either way the bag leaves the active list while its shots are kept.
 - **Restock** — opens a new bag prefilled from this one; enter the new roast date and save.
+- **Suggestions** (coffee bags) — your history with this coffee and what the Visualizer community liked; see [Dialing Suggestions](#dialing-suggestions).
 - **Show finished** — below your bags, lists the finished ones, each with **Restock** and **Restore** (puts that bag back). A recipe whose bag is finished offers **Restock** too, and moves to the new bag.
 
 **Search and sort.** Type in the search field above your bags to find any bag by its text: roaster, coffee, origin, tasting notes, or "tea" / "coffee". Finished bags are searched too, and **Show finished (N)** counts the matches. The sort button orders by Last used, Roast date, Coffee or Roaster, and the web page shares your choice.
@@ -410,6 +411,10 @@ Either path writes into the **bag**, so the details carry into every recipe, eve
 ![A linked bean's Bean Base details: product photo, Origin, Process, Roast level, and a "View at roaster" link](images/beanbase-linked.png)
 
 You can also link **from a shot's review page**, where an unlinked shot shows a **Link to Bean Base** link pre-filled with that shot's coffee. On an older shot this enriches *only that shot* — no new bag, active bag untouched. On your most recent shot it runs the full Change Beans flow, which is the intended "wrong bag" fix.
+
+### Dialing Suggestions
+
+Tap **Suggestions** on a coffee bag, or in the new-bag window once roaster and coffee are filled in, to see the profiles and grind you've used for that coffee and the profile the Visualizer community liked most, with its dose, ratio and time (and grind, when they used your grinder). **Apply** saves it as a new recipe for the bag and selects it; **Create recipe** opens the recipe editor with it so you can change things first. In the new-bag window, pick one and it happens when you save the bag. "Liked" means rated at least the **Minimum enjoyment** in *Settings → Visualizer* (70 by default).
 
 ### Equipment Packages
 
