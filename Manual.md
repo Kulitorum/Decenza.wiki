@@ -1518,7 +1518,7 @@ Useful scrcpy options: `--stay-awake`, `--turn-screen-off` (saves the tablet's b
 
 ### HTTPS and authenticator login
 
-Starting with the next **2.0.9 beta**, the web server always uses HTTPS; HTTP addresses redirect automatically. The server uses a self-signed certificate, so approve its browser warning only when connecting to your own device; MCP clients must trust that certificate too. In **Settings → History & Data**, enable **Require authenticator code** and set up your authenticator if you also want login protection. Safari can run the Wasm interface much more slowly over plain HTTP on your network.
+Starting with the next **2.0.9 beta**, the web server always uses HTTPS; HTTP addresses redirect automatically. Approve its self-signed browser warning only when connecting to your own device, then use the MCP setup guide's downloaded installer to configure client certificate trust. If the host's network address changes, its certificate is renewed: approve it again and rerun MCP setup. In **Settings → History & Data**, enable **Require authenticator code** and set up your authenticator if you also want login protection.
 
 ---
 
