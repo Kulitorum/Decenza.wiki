@@ -1516,13 +1516,9 @@ The **Remote Control** menu item is a setup guide, not a control panel. It walks
 
 Useful scrcpy options: `--stay-awake`, `--turn-screen-off` (saves the tablet's battery), `--max-size 1024` (smoother over WiFi), `--window-title "DE1"`.
 
-### Security (HTTPS + TOTP)
+### HTTPS and authenticator login
 
-From **v1.5.5**, secure the web server for internet access:
-
-1. Enable **HTTPS** in server settings
-2. Set up **TOTP** (a 2-factor authentication code from an authenticator app like Google Authenticator)
-3. Access now requires the TOTP code on each login
+Starting with the next **2.0.9 beta**, the web server always uses HTTPS; HTTP addresses redirect automatically. The server uses a self-signed certificate, so approve its browser warning only when connecting to your own device; MCP clients must trust that certificate too. In **Settings → History & Data**, enable **Require authenticator code** and set up your authenticator if you also want login protection. Safari can run the Wasm interface much more slowly over plain HTTP on your network.
 
 ---
 
