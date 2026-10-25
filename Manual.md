@@ -1164,7 +1164,7 @@ The Widget Library in the web interface lets you browse, download, and share lay
 
 ## 12. Screensavers
 
-Screensavers activate after a configurable idle timeout.
+After the configured idle timeout, the app and connected browsers share one sleep state. A browser opened while the host sleeps shows its screensaver; tap either screen to wake both interfaces and the machine. Machine operations open the matching screen everywhere, while ordinary browsing and drafts stay independent.
 
 **Available screensavers:**
 
@@ -1488,7 +1488,7 @@ Server-side limits:
 
 Access from another computer, phone or tablet on the same network: `https://<device-ip>:8888`. See [HTTPS and authenticator login](#https-and-authenticator-login) for certificate trust.
 
-The main browser interface uses the same screens as the app. Its Settings change the host app’s preferences; each browser keeps its own navigation and unfinished form drafts. The Settings reference below also applies in the browser.
+The main browser interface uses the same screens as the app. Its Settings change the host app’s preferences; each browser keeps its ordinary navigation and unfinished form drafts. See [Screensavers](#12-screensavers) for shared sleep/wake and machine-operation behavior. The Settings reference below also applies in the browser.
 
 ### Legacy HTML interface
 
