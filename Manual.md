@@ -1192,7 +1192,7 @@ Configure in **Settings → Screensaver**:
 
 ### Uploading Custom Media
 
-1. Enable the web server: **Settings → History & Data → Enable Server**
+1. Enable the web server: **Settings → Connections → Network → Enable Network**
 2. Open `http://<tablet-ip>:8888` in a browser
 3. Burger menu → **Upload images**
 4. Uploaded content rotates in the screensaver
@@ -1270,76 +1270,56 @@ The same **Taste** and **Body** choices also appear on the **post-shot review** 
 
 From **v1.6.0**, Decenza includes a **Model Context Protocol (MCP) server** — a standard that lets external AI agents like Claude Desktop connect directly to your DE1. Unlike the in-app AI (which sends requests to a cloud provider through a chat interface), an MCP-connected AI runs locally and has direct, real-time access to the machine.
 
-The MCP server exposes **97 tools** across seven categories — machine state, machine control, shot history, profiles, settings, scale, and BLE devices — plus seven live resources for push notifications. An external AI agent can do nearly everything the on-screen UI can do: start shots, edit profiles, switch themes, scan for BLE devices, trigger backups, and more.
+The MCP server exposes **67 tools** across seven categories — machine state, machine control, shot history, profiles, settings, scale, and BLE devices — plus seven live resources for push notifications. An external AI agent can do nearly everything the on-screen UI can do: start shots, edit profiles, switch themes, scan for BLE devices, trigger backups, and more.
 
 **There are two ways to connect an AI to it, and you only need one.** Pick whichever suits you — setting up both gains you nothing.
 
 | | Works from | What it takes |
 |---|---|---|
-| **[Remote Access](#remote-access--the-recommended-setup)** *(recommended)* | The **Claude and ChatGPT phone and tablet apps**, plus desktop — anywhere in the world | Two toggles and a URL you paste into the app. No terminal, no install, nothing left running on a computer |
+| **[Remote Access](#remote-access--the-recommended-setup)** *(recommended)* | The **Claude and ChatGPT phone and tablet apps**, plus desktop — anywhere in the world | A free Tailscale account and a link you paste into the app. No terminal, no install |
 | **[Claude Desktop on your WiFi](#alternative-claude-desktop-on-the-same-wifi)** | Claude Desktop only, on a Mac or Windows computer on the same network | Node.js, a terminal, and an install script |
 
 **Remote Access is the one to choose.** It is the only route that reaches the **mobile and tablet apps** — which is where most people actually want to ask about a shot — and it is less work to set up, not more.
 
 ### Before You Start
 
-Two toggles in Decenza, whichever route you take:
-
-1. **Enable the web server** — **Settings → History & Data → Enable Server**. The MCP server shares its port (8888) and authentication, so nothing under `/mcp/*` responds while it is off.
-2. **Enable MCP** — **Settings → AI → MCP Server**, toggle **Enable MCP Server**. Access level and confirmation defaults live on this page too.
-
-The server itself runs inside Decenza on **any platform** — Android tablet, iOS, Windows, macOS, Linux.
+Turn on **Settings → Connections → Network → Enable Network**. Both ways of connecting need it. The server runs inside Decenza on any platform.
 
 ### Remote Access — the recommended setup
 
-Remote Access makes the MCP server reachable over the **public internet**, so the **Claude and ChatGPT apps** — mobile or desktop — can reach your DE1 from anywhere, not just your home WiFi. There is nothing to install and no terminal involved: you turn it on, authorize once, and paste a URL into your AI app.
+Remote Access gives the MCP server an unlisted public link, so the Claude and ChatGPT apps reach your DE1 from anywhere. Only that link is exposed, and a secret token in it is the password.
 
-It is **off by default** and fully opt-in. Only the tokenized MCP connector is exposed — nothing else on your device — and the link is protected by a secret token you can rotate or revoke at any time.
+In **Settings → AI → Connect AI Apps (MCP)**:
 
-Configure it in **Settings → AI → MCP Server → Remote Access**, or from the [web settings page](#15-web-server-remote-access) (easier on a computer with a keyboard). There are two methods:
+1. Pick **Your AI app**.
+2. Tick off **Ready to connect**: Enable Network, **Enable Remote Access**, and Tailscale. Each row has a button to where it is set.
+3. Choose **What AI apps can do**.
+4. Under **Connect it**, copy the link or scan its QR code, and follow the numbered steps for Claude or ChatGPT.
 
-- **Tailscale (built-in)** — the simplest option, with no server of your own to run. Decenza runs an embedded [Tailscale](https://tailscale.com) node and publishes a stable, private public link of the form `https://decenza-<device>.<your-tailnet>.ts.net/mcp/<token>`. One-time setup:
-  1. Turn on **Enable remote access** and choose **Tailscale**.
-  2. Open the **sign-in link** shown and authorize the device on your (free) Tailscale account.
-  3. In the [Tailscale admin console](https://login.tailscale.com/admin), enable **Funnel** (Access controls → add the Funnel node attribute) and **HTTPS certificates** (on the DNS page). Funnel is what makes the link reachable from the public internet.
-  4. When the status shows **Active — public link is live**, copy the connector URL. Right after Decenza starts it can show *Funnel is on — waiting for Tailscale* for a few minutes; that is normal and clears by itself.
+**Tailscale (one time).** In **Settings → Connections → Network**, open the sign-in link and add the device to your free Tailscale account. Then follow **Set up Tailscale Funnel (one-time)…** to turn on HTTPS certificates and Funnel in the [Tailscale admin console](https://login.tailscale.com/admin). The link appears once the status is **Active**; right after startup that can take a few minutes. Built-in Tailscale ships on Android, iOS and macOS. Elsewhere, or with your own tunnel, set **Your own URL** under **Advanced…**.
 
-  *(The built-in Tailscale method ships on Android, iOS, and macOS. On Windows and Linux, use the Custom method below.)*
+**Claude** needs no sign-in: after **Add**, click **Connect**. **ChatGPT** needs a paid plan and is added on chatgpt.com, then works in its phone app too. Both ask before running a tool; ChatGPT may word this as "Allow file materialization".
 
-- **Custom** — if you already run your own tunnel or reverse proxy (Cloudflare Tunnel, an nginx reverse proxy, ngrok, etc.), enter its public HTTPS base URL and Decenza appends the tokenized path, giving a connector URL of `https://your-domain/mcp/<token>`.
-
-**Adding it to your AI app.** The AI app's cloud backend dials the connector URL, which is why a public link (not your LAN address) is required — and why it works from anywhere once configured.
-
-- **Claude (mobile or desktop):** go to **Settings → Connectors → Add** (top-right) and paste the connector URL. No authentication is needed — the secret token in the URL is the credential.
-- **ChatGPT (configured on the web, then usable on mobile):** custom MCP connectors require a paid plan (Plus, Pro, Business, Enterprise, or Education) and can only be *added* from the web app, not the phone app.
-  1. On **chatgpt.com**, open **Settings → Security and login** and turn on **Developer mode**.
-  2. Go to **Settings → Plugins** (or **chatgpt.com/plugins**) and click **+** to create a new developer-mode app.
-  3. Paste the connector URL as the **MCP server URL**, and set **Authentication** to **No Authentication** (the token in the URL is the credential).
-  4. Save — ChatGPT connects and lists the Decenza tools. The connector is then available from the ChatGPT mobile app too.
-
-  On Business/Enterprise workspaces an administrator may first need to allow custom connectors under **Workspace Settings → Permissions & Roles**.
-
-**Rotating the token.** The **Rotate token** button issues a fresh token and immediately kills the old connector URL, dropping any live connection. Use it if a URL ever leaks, then paste the new URL into your AI app.
-
-**Stuck on the Tailscale sign-in?** A **Sign out of Tailscale** button clears this device's stored identity — see [FAQ: Remote Access](FAQ#web-server-and-remote-access).
+**New connector link** replaces the token and cuts off the old link at once. If Tailscale sign-in gets stuck, see [FAQ: Remote Access](FAQ#web-server-and-remote-access).
 
 ### Alternative: Claude Desktop on the same WiFi
 
 *Use this **instead of** Remote Access, not as well as it.* If you'd rather not expose anything to the internet, Claude Desktop can reach the MCP server directly over your local network — but only from a Mac or Windows computer on that network, never from a phone or tablet. It needs Node.js and a terminal.
 
-1. Install [Claude Desktop](https://claude.ai/download).
-2. Open **`http://<tablet-ip>:8888/mcp/setup`** in a browser. Decenza generates this page itself — it detects your OS, shows the exact install command, and reports the live MCP status and tool count. If it doesn't load, the web server is still off.
-3. Run the command it gives you:
+1. Turn on **Enable MCP Server** under **Settings → AI → Advanced… → Local network MCP**. It opens MCP to anyone on your WiFi, so leave it off if you use Remote Access.
+2. Install [Claude Desktop](https://claude.ai/download).
+3. Open **`http://<tablet-ip>:8888/mcp/setup`** in a browser. Decenza generates this page itself — it detects your OS, shows the exact install command, and reports the live MCP status and tool count. If it doesn't load, the web server is still off.
+4. Run the command it gives you:
    - **macOS / Linux:** `curl -fsSL http://<tablet-ip>:8888/mcp/install.sh | bash`
    - **Windows (PowerShell):** `powershell -c "irm http://<tablet-ip>:8888/mcp/install.ps1 | iex"`
 
    It installs Node.js if you don't have it, then writes the Decenza entry into Claude Desktop's config.
-4. **Quit and reopen Claude Desktop.**
-5. Ask Claude *"What's the current state of my espresso machine?"* — live water level, profile and phase means you're connected.
+5. **Quit and reopen Claude Desktop.**
+6. Ask Claude *"What's the current state of my espresso machine?"* — live water level, profile and phase means you're connected.
 
 To remove it later, run the matching `uninstall.sh` command from the same setup page and restart Claude Desktop.
 
-> **Note:** Remote Access exposes only the MCP connector — the same [access-level](#access-levels) and [confirmation](#confirmation) gating below still applies to everything the AI does. It does not open the web interface, or anything else, to the internet.
+> **Note:** Remote Access exposes only the MCP connector. The [access-level](#access-levels) and [confirmation](#confirmation) rules below still apply. The web interface goes online only if you also turn on [Remote Web Access](#remote-web-access).
 
 ### Access Levels
 
@@ -1462,11 +1442,11 @@ There's no per-shot API cost here — Claude Desktop calls the tools directly �
 
 ### Discuss Shot
 
-The **Discuss** button on a shot's page opens your preferred AI app. When MCP is connected, that AI immediately has full shot context via the MCP tools and can start advising without you pasting anything.
+The **Discuss** button on a shot's page opens your AI app. If that app is connected through Remote Access (or Claude Desktop through local MCP), it reads the shot itself.
 
 You can also add a **Discuss layout widget** to your idle screen via the Layout Editor — tap once and the configured AI app opens with the most recent shot in scope, no shot-review navigation needed.
 
-Configure which app opens in **Settings → AI → Discuss Shot**: Claude, Claude Desktop, ChatGPT, Gemini, Grok, a custom URL, or None to hide the button entirely. When MCP is not connected, tapping Discuss copies a formatted shot summary to the clipboard for pasting into any AI chat.
+Pick the app in **Settings → AI → Your AI app**, or None to hide the button. Otherwise Discuss copies a shot summary for you to paste.
 
 ### Security and Limits
 
@@ -1486,11 +1466,15 @@ Server-side limits:
 
 ### Enabling
 
-**Settings → History & Data → Enable Server** → toggle on. The IP address and port (default 8888) are shown.
+**Settings → Connections → Network → Enable Network** → toggle on. The address and port (default 8888) are shown.
 
 Access from another computer, phone or tablet on the same network: `https://<device-ip>:8888`. See [HTTPS and authenticator login](#https-and-authenticator-login) for certificate trust.
 
 The main browser interface uses the same screens as the app. Its Settings change the host app’s preferences; each browser keeps its ordinary navigation and unfinished form drafts. See [Screensavers](#12-screensavers) for shared sleep/wake and machine-operation behavior. The Settings reference below also applies in the browser.
+
+### Remote Web Access
+
+Opens the web interface away from home, through the same Tailscale node as Remote Access. Turn on **Remote Web Access** in **Settings → Connections → Network**, then scan its QR code with your phone. The link is a password: with **Require authenticator code** off, anyone who has it gets in. **Rotate** makes a new link and signs out every browser using the old one. The legacy HTML interface stays on your home network.
 
 ### Fullscreen and Home Screen
 
@@ -1538,7 +1522,7 @@ Useful scrcpy options: `--stay-awake`, `--turn-screen-off` (saves the tablet's b
 
 ### HTTPS and authenticator login
 
-Starting with the next **2.0.9 beta**, the web server always uses HTTPS; HTTP addresses redirect automatically. Approve its self-signed browser warning only when connecting to your own device, then use the MCP setup guide's downloaded installer to configure client certificate trust. If the host's network address changes, its certificate is renewed: approve it again and rerun MCP setup. In **Settings → History & Data**, enable **Require authenticator code** and set up your authenticator if you also want login protection.
+Starting with the next **2.0.9 beta**, the web server always uses HTTPS; HTTP addresses redirect automatically. Approve its self-signed browser warning only when connecting to your own device, then use the MCP setup guide's downloaded installer to configure client certificate trust. If the host's network address changes, its certificate is renewed: approve it again and rerun MCP setup. In **Settings → Connections → Network**, enable **Require authenticator code** and set up your authenticator if you also want login protection.
 
 ---
 
@@ -1655,7 +1639,7 @@ This settings tab centralizes all data management: Auto-Favorites, Auto-Upload t
 
 Transfer all data (profiles, shots, settings, AI conversations) between two Decenza devices over WiFi — works across platforms (Android → iOS, Android → Windows, etc.).
 
-1. **Source device**: Settings → History & Data → **Enable Server**
+1. **Source device**: Settings → Connections → Network → **Enable Network**
 2. **Target device**: Settings → History & Data → **Search for Devices**
 3. Select the source device from the list
 4. Choose what to import: **All**, or individually (Profiles, Shots, Settings, Media, AI history)
@@ -1704,6 +1688,7 @@ An Obsidian plugin lets you browse and embed shot data in your Obsidian vault. F
 
 ![Connections settings showing Machine status and Scales/Refractometer panel](images/settings-connections.jpeg)
 
+- **Network** — Enable Network (web server and MCP), authenticator sign-in, Tailscale, Remote Web Access
 - **Machine** — DE1 connection status, firmware info; BLE scan
 - **Scales / Refractometer** — shows connected device, known devices list, Forget button
 - **Serial USB** — poll for USB-connected DE1 (disable to save battery)
@@ -1759,7 +1744,7 @@ Each has its own chapter — this is the map:
 
 | Tab | Covers | Chapter |
 |-----|--------|---------|
-| **History & Data** | Enable Server, device-to-device transfer, backup/restore, DE1 app import, Auto-Favorites | [§17 Data Management](#18-data-management) |
+| **History & Data** | Shot and profile counts, device-to-device transfer, backup/restore, DE1 app import, Auto-Favorites | [§17 Data Management](#18-data-management) |
 | **AI** | Provider, API key, model, MCP server, Remote Access, "Ask how it tasted" | [§12](#13-ai-assistant) · [§13](#14-mcp-server-ai-agent-control) |
 | **Themes** | Colour roles, palette generator | [§19](#20-themes-and-language) |
 | **Layout** | Idle-screen zones and widgets | [§10](#11-layout-editor) |
@@ -1953,7 +1938,7 @@ Two things to try before anything else:
 
 ### Getting Debug Logs
 
-1. **Settings → History & Data → Enable Server**
+1. **Settings → Connections → Network → Enable Network**
 2. Open `http://<tablet-ip>:8888` in a browser
 3. Burger menu → **Debug** → Download Log (system log)
 4. For shot-specific issues: open a shot in the web interface → debug log link at the bottom of the shot page

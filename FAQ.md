@@ -265,7 +265,7 @@ The DE1 received an empty or invalid profile. Re-import your profiles with the *
 Reinstall the APK directly from the GitHub releases page for a clean install.
 
 ### Q: How do I get debug logs for a bug report?
-1. Enable the web server: Settings → History & Data → Enable Server
+1. Enable the web server: Settings → Connections → Network → Enable Network
 2. Open `http://<tablet-ip>:8888` in a browser
 3. Burger menu → Debug → Download Log (system log)
 4. For shot-specific issues: open the shot in the web interface → debug log link at the bottom of the shot page
@@ -280,7 +280,7 @@ Open an issue at **https://github.com/Kulitorum/Decenza/issues**. Include: Decen
 *→ [Manual: Web Server](Manual#15-web-server-remote-access)*
 
 ### Q: How do I enable the web server?
-Go to **Settings → History & Data → Enable Server**. The IP address and port (8888) will be shown. Access from any browser on the same network: `http://<tablet-ip>:8888`
+Go to **Settings → Connections → Network → Enable Network**. The IP address and port (8888) will be shown. Access from any browser on the same network: `http://<tablet-ip>:8888`
 
 ### Q: What can I do in the web interface?
 Browse and search shot history and graphs, manage **recipes, beans, and equipment**, edit the idle-screen layout and theme, browse and share community widgets, back up and restore everything, configure AI / Visualizer / MQTT / MCP, upload screensaver media, update the app, and read debug logs. → [Manual: Web Server](Manual#15-web-server-remote-access) has the full burger-menu list.
@@ -311,7 +311,7 @@ Then `adb connect <tablet-ip>:5555` and `scrcpy`.
 The device is still bound to a Tailscale account or a deleted tailnet that doesn't match the one you're signing in with. To recover:
 
 1. Sign in to the [Tailscale admin console](https://login.tailscale.com/admin) with the account you want the tablet on — use a private window if your browser is stuck on the wrong account — and under **Machines** delete the old `decenza-<device>` entry if present.
-2. In Decenza, tap **Sign out of Tailscale** (under Settings → AI → MCP Server → Remote Access) and confirm. This wipes the stored identity and shows a fresh sign-in link.
+2. In Decenza, tap **Sign out** next to Tailscale (in Settings → Connections → Network) and confirm. This wipes the stored identity and shows a fresh sign-in link.
 3. Open that link, authorize with the intended account, then re-enable **Funnel** for the device.
 
 ---
@@ -372,7 +372,7 @@ Open the app at least once after a fresh install or update, then return to the p
 Flip clock, 3D pipes, Strange Attractors, shot map (decenza.coffee), custom image/video slideshow (upload via web server), and a blank screen option.
 
 ### Q: How do I upload my own images or videos for the screensaver?
-Enable the web server in **Settings → History & Data → Enable Server**. Open the web URL in any browser on your network. In the burger menu, choose **"Upload images"**.
+Enable the web server in **Settings → Connections → Network → Enable Network**. Open the web URL in any browser on your network. In the burger menu, choose **"Upload images"**.
 
 ### Q: How do I get the screensaver to work? My screen just goes blank.
 Decenza has an option to override the Android system screen-off timeout — enable it in Settings. The screensaver activates when the machine is sleeping. On first run, video screensavers download from the internet and may take a moment.
@@ -408,7 +408,7 @@ Decenza uses a **first-tap-to-announce, second-tap-to-activate** pattern. The fi
 *→ [Manual: Data Management](Manual#18-data-management)*
 
 ### Q: How do I move all my data to a new tablet or phone?
-On your current device: Settings → History & Data → Enable Server. On the new device: Settings → History & Data → Search for Devices. Select the source device → **Import All** transfers profiles, shots, settings, and AI conversations. Works across all platforms (Android → iOS, Android → Windows, etc.).
+On your current device: Settings → Connections → Network → Enable Network. On the new device: Settings → History & Data → Search for Devices. Select the source device → **Import All** transfers profiles, shots, settings, and AI conversations. Works across all platforms (Android → iOS, Android → Windows, etc.).
 
 ### Q: How do I back up my data?
 Decenza performs **automatic daily backups** of all data. For a manual backup: web interface burger menu → Backup → Download ZIP.
