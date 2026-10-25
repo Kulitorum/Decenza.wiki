@@ -1753,6 +1753,10 @@ Each has its own chapter — this is the map:
 | **MQTT** | Broker, discovery, published topics | [§15](#16-automation) |
 | **Lang & Access** | Language, string editing, accessibility | [§19](#language-and-accessibility) · [§20](#21-accessibility) |
 
+### Debug
+
+On Android hosts, **Settings → Debug → Upload & Install APK** installs an APK you choose, after confirmation. In the Wasm interface, installation happens on the connected Android host.
+
 ### About
 
 The **About** tab (Settings → About) shows the current app version, build number, and platform. It also surfaces DE1 firmware status and the software update panel.
