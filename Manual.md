@@ -931,9 +931,11 @@ Readings are **normalized across steam flow settings**, so switching between a c
 
 ## 9. Hot Water and Flush
 
+The native app and browser share these presets and controls. Adjustments save when you finish an adjustment or leave configuration with **Back**.
+
 ### Hot Water
 
-Tap the **Hot Water pill** on the idle screen to show vessel presets (e.g., Cup, Mug). Tap a preset to start dispensing. Double-tap or long-press to configure:
+Tap **Hot Water** on Home to show vessel presets (e.g., Cup, Mug). Tap a vessel to select it, then tap the selected vessel to dispense. Double-tap or long-press **Hot Water** to configure:
 - **Weight (g) / Volume (ml)** — toggle between weight-based or volume-based stop
 - **Temperature** — typically 92–95°C
 - **Flow Rate** — dispensing speed
@@ -946,7 +948,7 @@ While pouring by weight with a scale connected, **−10 g / +10 g** beside the w
 
 ### Flush
 
-Tap **Flush** in the **bottom bar** to flush the group head. You can configure presets (e.g., Quick, Normal, Thorough) in the Flush settings page:
+Tap **Flush** in the **bottom bar** to show presets (e.g., Quick, Normal, Thorough). Tap a preset to select it, then tap the selected preset to flush. Double-tap or long-press **Flush** to configure:
 - **Duration** — how long to flush (e.g., 3–10 seconds)
 - **Flow Rate** — how fast water flows (high = more aggressive clean)
 
