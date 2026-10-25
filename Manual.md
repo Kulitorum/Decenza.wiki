@@ -942,6 +942,8 @@ Tap the **Hot Water pill** on the idle screen to show vessel presets (e.g., Cup,
 
 Manage presets by tapping **+** in the preset row, or hold/double-click an existing preset to edit it.
 
+While pouring by weight with a scale connected, **−10 g / +10 g** beside the weight readout change where this pour stops. The vessel's saved weight is unchanged.
+
 ### Flush
 
 Tap **Flush** in the **bottom bar** to flush the group head. You can configure presets (e.g., Quick, Normal, Thorough) in the Flush settings page:
