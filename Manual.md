@@ -1131,7 +1131,9 @@ The AI assistant can generate custom text HTML for you — describe what you wan
 
 #### Widget Actions
 
-A Custom widget can also *do* something. Assign an action to its **tap**, **long-press** and **double-tap** separately — go to a page, start a shot, tare the scale, load a profile, and so on. The same list is available in the web layout editor.
+A Custom widget can also *do* something. Assign an action to its **tap**, **long-press** and **double-tap** separately — go to a page, start a shot, tare the scale, load a profile, and so on. The native app and Wasm browser use the same editor and action list; Quit actions are ignored in the browser.
+
+Custom, screensaver and shot-plan editors keep a draft until **Save**; **Cancel** discards it. If another screen changes the layout, Save preserves your draft and asks you to **Reload** the current layout before trying again; Reload discards that draft. Readout and Sleep options apply immediately.
 
 Four of them open **Shot History already filtered** to whatever is active right now, which answers the question you usually have standing at the machine:
 
