@@ -532,6 +532,8 @@ Double-tap Profiles → **+** → **Visualizer** (requires credentials in Settin
 
 When importing, choose: **Add new** (no overwrites) or **Overwrite** (replaces profiles with matching names). A profile that arrives without a beverage type is tagged from its title and shape; correct it in the editor's **Beverage type** field if the guess is wrong.
 
+Profiles are included in the full ZIP backup under **Settings → History & Data**.
+
 ### Editing Profiles
 
 1. Long-press or double-tap a pill on the idle screen to open the editor
@@ -1226,6 +1228,8 @@ Where a provider offers more than one model, a **Model** dropdown appears under 
 If you never pick a model you get the default, which moves when the recommendation changes; a model you pick is kept while it is still offered. **Ollama** takes an endpoint and model name. The choice syncs with the [web settings page](#15-web-server-remote-access) and the [MCP server](#14-mcp-server-ai-agent-control) (`aiModel`).
 
 ![Settings → AI showing the provider button row with a provider selected and the Model dropdown expanded](images/settings-ai-model.png)
+
+For an OpenAI- or Anthropic-compatible server, open **Advanced** to set its endpoint. A failed save keeps your draft open for correction or retry.
 
 ### Using the Dialing Assistant
 
