@@ -1490,6 +1490,10 @@ Access from another computer, phone or tablet on the same network: `https://<dev
 
 The main browser interface uses the same screens as the app. Its Settings change the host app’s preferences; each browser keeps its ordinary navigation and unfinished form drafts. See [Screensavers](#12-screensavers) for shared sleep/wake and machine-operation behavior. The Settings reference below also applies in the browser.
 
+### Fullscreen and Home Screen
+
+Tap the fullscreen icon at the right of the browser header to enter or leave fullscreen. Supporting browsers also request landscape orientation. On iPhone, use Safari’s **Share → Add to Home Screen**, enable **Open as Web App**, then launch the Decenza icon; turn off Portrait Orientation Lock to rotate to landscape. Fullscreen affects only your browser.
+
 ### Legacy HTML interface
 
 The previous HTML interface remains at `https://<device-ip>:8888/legacy/` during the beta. The following menu and screenshots describe that interface.
