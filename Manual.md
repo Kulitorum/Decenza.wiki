@@ -1816,10 +1816,10 @@ Go to **Settings → Themes**. The left panel lists all color roles; tap one to 
 - **Color list** — Background, Surface, Primary, Primary Contrast, Secondary, Text, and more
 - **Edit panel** — enter a hex code or use RGB/HLS sliders; Copy/Paste for sharing exact values
 - **Default Dark / Default Light** — reset to built-in defaults
-- **+ Save** — save the current color as a named preset
+- **+ Save** — save the current theme as a named preset
 - **Random Theme** — generate a harmonious color palette instantly
 
-For font sizes, CRT shaders, live preview, and additional theme options, use the web interface: enable the web server and visit `/theme`.
+**Advanced theme controls** contains font sizes, CRT tuning, Flash selected colour and reset tools. **Library and Community** opens saved themes and the community catalogue; choose Themes to filter by Dark or Light.
 
 ### Glass Chrome
 
@@ -1906,10 +1906,8 @@ Each page has an individual **zoom setting** in the Layout Editor, letting you s
 
 ### Font Sizes
 
-The size of each kind of text in the app — headings, titles, body text, labels, captions, the large
-readout values, and the shot timer — can be set individually. These controls live in the **web
-interface only**: enable the web server (**Settings → Web Server**), then visit `/theme` from a
-browser on the same network and use the **Font Sizes** panel.
+Open **Settings → Themes → Advanced theme controls → Font sizes** in the app or browser to
+set headings, titles, body text, labels, captions, readout values and the shot timer individually.
 
 | Text role | Default | Where you see it |
 |---|---|---|
@@ -1923,8 +1921,8 @@ browser on the same network and use the **Font Sizes** panel.
 | Timer | 72 px | The shot timer |
 
 Changes apply immediately on the tablet, so you can watch the effect as you drag a slider.
-**Reset** next to the Font Sizes heading restores all eight and leaves your theme colours alone;
-the **Reset to Default** button at the bottom of the page clears colours *and* font sizes together.
+**Reset font sizes** restores all eight and leaves your theme colours alone. **Reset theme** in
+Advanced clears colours *and* font sizes together.
 
 If text looks cramped, clipped, or overlapping, oversized fonts are the first thing to check —
 resetting them is the quickest way to rule it out.
