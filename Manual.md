@@ -788,7 +788,7 @@ At the top of the shot page, **amber marks what was overridden when that shot wa
 - **Notes** — free-form tasting notes
 - **Measurements** — Dose, Out (yield), TDS%, EY% (auto-calculates from TDS + dose/yield). If you've paired a DiFluid refractometer (**R1** or **R2**), a **Read TDS** button measures and fills in TDS directly; it reads **"R1 Off"** / **"R2 Off"** when the device is asleep.
 
-  A reading usually takes a few seconds, but can take considerably longer if you've just loaded the sample. That's expected: a refractometer has to compensate for the sample's temperature, so the R2 keeps re-measuring and won't report a figure until the prism has settled. Let it finish — the value it lands on is the reliable one.
+  A reading usually takes a few seconds and can take longer while the sample temperature settles. The button shows live TDS during capture and an averaged run's progress; only the completed result is saved.
 
 Below the rating and notes, **Shot results** lists the shot's numbers — time, yield against its target, ratio, first drop, peak pressure, flow — and how it stopped; **Show more** adds the rest. When there is an earlier shot on the same profile, the card names it, says what you changed and what moved, and shows each number's change since then; **Compare** opens the full comparison.
 
@@ -1460,7 +1460,7 @@ Configure which app opens in **Settings → AI → Discuss Shot**: Claude, Claud
 
 ### Security and Limits
 
-The MCP server is **disabled by default** — you must explicitly enable it. It runs on the same port as the web server (8888). If you secure the web server with HTTPS + TOTP authentication, the MCP server inherits the same protection.
+The MCP server is **disabled by default** — you must explicitly enable it. It runs on the same port as the web server (8888). MCP shares the web server’s HTTPS and optional authenticator login.
 
 Server-side limits:
 
@@ -1478,7 +1478,13 @@ Server-side limits:
 
 **Settings → History & Data → Enable Server** → toggle on. The IP address and port (default 8888) are shown.
 
-Access from any browser on the same network: `http://<tablet-ip>:8888`
+Access from another computer, phone or tablet on the same network: `https://<device-ip>:8888`. See [HTTPS and authenticator login](#https-and-authenticator-login) for certificate trust.
+
+The main browser interface uses the same screens as the app. Its Settings change the host app’s preferences; each browser keeps its own navigation and unfinished form drafts. The Settings reference below also applies in the browser.
+
+### Legacy HTML interface
+
+The previous HTML interface remains at `https://<device-ip>:8888/legacy/` during the beta. The following menu and screenshots describe that interface.
 
 ![Web interface showing shot history grid with search bar, Keywords button, and shot cards](images/web-shot-history.png)
 
@@ -1848,10 +1854,7 @@ conductance and mix temperature. Which curves appear follows the Shot Review leg
 Patterns don't apply over the chart, and pages that draw their own graph show a plain background
 instead, so you never see two charts at once.
 
-An image, a colour preset and the last-shot chart are one choice — picking any clears the others,
-and **None** returns to your theme's own background colour. Highlighting a tile previews it live;
-nothing is saved until you tap **Apply**. Choosing a theme, or editing its background colour,
-clears the preset.
+Images, colour presets and last-shot charts are mutually exclusive; **None** uses your theme’s background. Highlight a tile to preview it, then tap **Apply** to save. Changing themes or editing their background colour clears the preset. If another window changes the theme, review your retained draft and tap **Apply** again.
 
 ### Language and Accessibility
 
