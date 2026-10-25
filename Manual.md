@@ -1821,7 +1821,7 @@ Go to **Settings → Themes**. The left panel lists all color roles; tap one to 
 - **+ Save** — save the current theme as a named preset
 - **Random Theme** — generate a harmonious color palette instantly
 
-**Advanced theme controls** contains font sizes, CRT tuning, Flash selected colour and reset tools. **Library and Community** opens saved themes and the community catalogue; choose Themes to filter by Dark or Light.
+**Advanced theme controls** contains font sizes, CRT tuning, Flash selected colour and reset tools. Open **Settings → Layout → Library** for saved themes and the community catalogue; choose Themes to filter by Dark or Light.
 
 ### Glass Chrome
 
