@@ -812,6 +812,8 @@ If the shot's bean isn't linked yet, a **Link to Bean Base** link sits under the
 
 You can edit any of these fields on any historical shot later by opening it from Shot History.
 
+Editing your **most recent** shot also updates the next shot's bean, grind and dose — unless you've already changed any of those for the next shot, in which case only the shot is corrected.
+
 ---
 
 ## 8. Steam
