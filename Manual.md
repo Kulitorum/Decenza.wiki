@@ -452,7 +452,7 @@ For a grind that has never been set, the wheel centres on your **typical setting
 
 The picker always uses **the grinder that owns the value you're editing** — the one recorded on *that shot*, or selected for *that recipe*. Reviewing a shot pulled on another grinder offers that grinder's steps.
 
-**On the web interface** the same suggested values appear as a dropdown on ordinary text fields — it's used with a keyboard, so it keeps text entry rather than copying the wheels.
+**On the legacy HTML interface** the same suggested values appear as a dropdown on ordinary text fields — it's used with a keyboard, so it keeps text entry rather than copying the wheels.
 
 ### Grind Calibration (UGS)
 
