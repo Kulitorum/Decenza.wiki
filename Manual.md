@@ -1179,6 +1179,8 @@ After the configured idle timeout, the app and connected browsers share one slee
 | **Strange Attractors** | Animated mathematical attractor patterns |
 | **Turn off display** | Blank screen (most power-efficient) |
 
+**iPhone browser, upcoming beta:** screensaver videos keep cycling, but each may stop moving after a few seconds. Continuous playback is affected by [Qt issue QTBUG-151807](https://qt-project.atlassian.net/browse/QTBUG-151807).
+
 Configure in **Settings → Screensaver**:
 
 ![Screensaver settings with Auto-Wake schedule, Video Category selector, and Display type](images/settings-screensaver.png)
