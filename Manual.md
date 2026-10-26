@@ -1953,6 +1953,7 @@ Two things to try before anything else:
 ### Getting Debug Logs
 
 - **App or connection problems:** **Settings → Debug → Diagnostic log → Save log ZIP**.
+- **AI assistant problems:** **Settings → Debug → AI conversation archive → Browse saved AI conversations**. Search and select a conversation, then use **Download Text** for a readable copy or **Download JSON** for support. Downloads include the saved messages and system prompt; browsing does not replace your active chat.
 - **A specific shot:** open it from **History**, scroll to the bottom of **Shot Review**, and select **Download Shot Data (JSON)**. This includes its curves, metadata, recorded profile and available shot log.
 - If requested separately, use **Download Recorded Profile (JSON)**, or in Advanced mode **View Shot Debug Log → Download Debug Log**.
 
