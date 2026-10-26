@@ -814,6 +814,8 @@ You can edit any of these fields on any historical shot later by opening it from
 
 Editing your **most recent** shot also updates the next shot's bean, grind and dose — unless you've already changed any of those for the next shot, in which case only the shot is corrected.
 
+At the bottom of Shot Review, **Download Shot Data (JSON)** saves the shot in Visualizer format; **Download Recorded Profile (JSON)** saves the profile used for that shot. **View Shot Debug Log** shows that shot’s diagnostic text, with **Download Debug Log** to save it. All downloads save to the device you are using, including from a browser. The desktop app puts shot files directly in Downloads, preserving existing files; browsers use their normal download location.
+
 ---
 
 ## 8. Steam
@@ -1162,7 +1164,7 @@ Each row starts with **Default (opens …)** to restore normal behaviour and **N
 
 ### Community Widget Library
 
-The Widget Library in the web interface lets you browse, download, and share layout widgets with the community through decenza.coffee.
+Open **Settings → Layout → Community** to browse shared widgets, layouts and themes. **Browse All** opens the full catalogue with filters. Entries with missing or blank previews are hidden; saved items in **My Library** remain available.
 
 ---
 
@@ -1824,6 +1826,8 @@ Go to **Settings → Themes**. The left panel lists all color roles; tap one to 
 - **+ Save** — save the current theme as a named preset
 - **Random Theme** — generate a harmonious color palette instantly
 
+Named presets and Library themes also save glass chrome and the background choice. Official image backgrounds reappear once their collection is downloaded on the device; personal images are not included.
+
 **Advanced theme controls** contains font sizes, CRT tuning, Flash selected colour and reset tools. Open **Settings → Layout → Library** for saved themes and the community catalogue; choose Themes to filter by Dark or Light.
 
 ### Glass Chrome
@@ -1948,10 +1952,11 @@ Two things to try before anything else:
 
 ### Getting Debug Logs
 
-1. **Settings → Connections → Network → Enable Network**
-2. Open `http://<tablet-ip>:8888` in a browser
-3. Burger menu → **Debug** → Download Log (system log)
-4. For shot-specific issues: open a shot in the web interface → debug log link at the bottom of the shot page
+- **App or connection problems:** **Settings → Debug → Diagnostic log → Save log ZIP**.
+- **A specific shot:** open it from **History**, scroll to the bottom of **Shot Review**, and select **Download Shot Data (JSON)**. This includes its curves, metadata, recorded profile and available shot log.
+- If requested separately, use **Download Recorded Profile (JSON)**, or in Advanced mode **View Shot Debug Log → Download Debug Log**.
+
+These controls save to the device you are using, including from the browser interface.
 
 Logs label each subsystem and suppress routine repeats so faults and meaningful changes are easier to find.
 For missing coffee-bag information, BeanBase records whether the lookup returned usable details, an empty result, or an error.
@@ -1964,7 +1969,7 @@ If you've found a bug, open an issue at **https://github.com/Kulitorum/Decenza/i
 - Device model and Android/iOS version
 - Steps to reproduce
 - System debug log
-- Shot debug log (if shot-related)
+- Shot data JSON (if shot-related)
 - Screenshot or screen recording if helpful
 
 If you're not sure whether something is a bug or just unexpected behaviour, the **[Decent Diaspora community on Basecamp](https://3.basecamp.com/3671212/buckets/7351439/messages/9472074660)** is the best place to ask — other users and the developer are active there and can help you figure out if it needs a GitHub issue.
