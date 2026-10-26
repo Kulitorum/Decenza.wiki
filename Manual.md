@@ -1472,6 +1472,8 @@ Access from another computer, phone or tablet on the same network: `https://<dev
 
 The main browser interface uses the same screens as the app. Its Settings change the host app’s preferences; each browser keeps its ordinary navigation and unfinished form drafts. See [Screensavers](#12-screensavers) for shared sleep/wake and machine-operation behavior. The Settings reference below also applies in the browser.
 
+**Upcoming beta:** the browser reuses unchanged app code on later visits and downloads the matching new code after an app update; a cold launch still starts Qt. Edge/Chrome can skip caching after a self-signed certificate warning, so use a trusted HTTPS address for caching.
+
 ### Remote Web Access
 
 Opens the web interface away from home, through the same Tailscale node as Remote Access. Turn on **Remote Web Access** in **Settings → Connections → Network**, then scan its QR code with your phone. The link is a password: with **Require authenticator code** off, anyone who has it gets in. **Rotate** makes a new link and signs out every browser using the old one. The legacy HTML interface stays on your home network.
