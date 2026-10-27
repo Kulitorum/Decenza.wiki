@@ -1162,9 +1162,9 @@ Most of these use tap for something else and reach their page only by gesture, s
 
 Each row starts with **Default (opens …)** to restore normal behaviour and **None** to silence the gesture. Buttons behave as they always have until you change something.
 
-### Community Widget Library
+### Library
 
-Open **Settings → Layout → Community** to browse shared widgets, layouts and themes. **Browse All** opens the full catalogue with filters. Entries with missing or blank previews are hidden; saved items in **My Library** remain available.
+The **Library** panel in the Layout Editor saves a widget, a zone, the whole layout or the current theme on this device. Select an entry and tap **Apply** (←) to put it back; widgets and zones go into the zone you have selected. The web layout and theme editors use the same library.
 
 ---
 
@@ -1517,7 +1517,6 @@ The burger menu (☰, top-right) gives access to everything else:
 | Restore Backup | Restore from a ZIP |
 | AI Conversations | Browse AI chat history |
 | Debugging Tools | View/download debug logs |
-| Community Widget Library | Browse, download, and share layout widgets |
 | Update App | Upload a new APK directly from the browser |
 
 ### Remote Control (screen mirroring)

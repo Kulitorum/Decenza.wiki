@@ -283,7 +283,7 @@ Open an issue at **https://github.com/Kulitorum/Decenza/issues**. Include: Decen
 Go to **Settings → Connections → Network → Enable Network**. The IP address and port (8888) will be shown. Access from any browser on the same network: `http://<tablet-ip>:8888`
 
 ### Q: What can I do in the web interface?
-Browse and search shot history and graphs, manage **recipes, beans, and equipment**, edit the idle-screen layout and theme, browse and share community widgets, back up and restore everything, configure AI / Visualizer / MQTT / MCP, upload screensaver media, update the app, and read debug logs. → [Manual: Web Server](Manual#15-web-server-remote-access) has the full burger-menu list.
+Browse and search shot history and graphs, manage **recipes, beans, and equipment**, edit the idle-screen layout and theme, back up and restore everything, configure AI / Visualizer / MQTT / MCP, upload screensaver media, update the app, and read debug logs. → [Manual: Web Server](Manual#15-web-server-remote-access) has the full burger-menu list.
 
 ### Q: Can I control the machine remotely through the web interface?
 Yes. The web interface includes a power switch (burger menu) to wake or sleep the DE1. MQTT support is also available for home automation integration.
