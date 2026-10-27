@@ -111,6 +111,7 @@ fallbacks, and problems. Frame-by-frame protocol detail is still recorded in the
 **Clear** empties the on-screen view only. **Share Log** sends the **full system log**, not just the
 panel you're looking at — when a scale fails to connect, what the machine and network were doing at
 that moment is usually part of the answer.
+In the Wasm browser interface, **Share Log File** downloads a ZIP to your computer; send it separately if requested. Clearing a browser log view leaves the native app’s view and saved log intact.
 
 ### Scale Status in the Top Bar
 
@@ -541,7 +542,7 @@ Profiles are included in the full ZIP backup under **Settings → History & Data
 3. Adjust parameters; the profile graph updates live as you edit
 4. Press Back when done — choose: **Discard**, **Save As** (new name), or **Overwrite**
 
-To **create a new profile**: edit any existing profile and choose "Save As" with a new name.
+To **create a new profile**, open Profiles → **+** → **Create new profile**, then choose Pressure, Flow, D-Flow, A-Flow or Advanced. The editor opens an unsaved draft; **Discard** leaves the active profile unchanged. You can also copy an existing profile with **Save As**.
 
 
 ### Renaming Profiles
@@ -1668,7 +1669,7 @@ Restoring merges by shot, so shots you already have are not duplicated and AI ch
 
 **Profiles**: Double-tap Profiles → Import → **"Tablet"** — scans the de1app profile folder on the same device.
 
-**Shot history**: Settings → History & Data → **Import from DE1 App** — converts de1app shot files to Decenza's SQLite database, including all DYE metadata.
+**Shot history**: Settings → History & Data → **Import from DE1 App** — converts de1app shot files to Decenza's SQLite database, including all DYE metadata. If a browser folder picker does not open, use **Cancel folder selection** to try again.
 
 ### Recover Shots from Visualizer
 
@@ -1721,6 +1722,7 @@ An Obsidian plugin lets you browse and embed shot data in your Obsidian vault. F
 - **Screen Zoom** — Configure zoom per screen
 - **Pocket Integration** — Allow Decenza Pocket app remote viewing/control
 - **Simulation Mode** — Use the app without a connected DE1. Desktop only (Windows, macOS, Linux): the simulator is not included in the Android and iOS releases, so this setting does not appear on a tablet or phone
+- **Hide GHC Simulator** — In debug builds, Settings → Debug hides the simulator window in both the native app and its browser interface.
 - **Maintenance** — Descaling Wizard and Transport Mode. See [Maintenance](#maintenance).
 
 ### Maintenance
@@ -1731,19 +1733,24 @@ The **Maintenance** card on Settings → Machine is the home for machine-upkeep 
 
 **Descaling Wizard** — walks you through the DE1's built-in descale routine for the boiler, group head, and steam system. Opening it switches the steam heater off, but the boiler still has to cool below 60 °C, which takes up to an hour from hot — so open the wizard right after waking the machine to save the wait. Prepare a 5% citric acid solution (the wizard gives the exact amounts), remove the steam tip, then start. A cycle takes about 12 minutes; when it finishes, rinse thoroughly, since leftover citric acid must be flushed out completely. Repeat until the solution is used up.
 
-**Transport Mode** drains internal water for storage or shipping. Wake the machine and follow the prompts, pulling the water tank forward when asked so it draws air instead of water. It can start while heating; older GHC firmware is prepared automatically. Leaving or covering the page during cold-start preparation cancels the pending start and restores your selected profile once the machine is idle. It pumps until dry and stops automatically; if stopped early, run it again to finish.
+**Transport Mode** drains internal water for storage or shipping. Wake the machine and follow the prompts, pulling the water tank forward when asked so it draws air instead of water. It can start while heating; older GHC firmware is prepared automatically. It pumps until dry and stops automatically; if stopped early, run it again to finish.
+
+In both maintenance screens, **Back only leaves the screen**. Use **Finish**, **Cancel**, **Done**, or **Stop**, as shown, to end the shared workflow from the native app or browser.
 
 ### Calibration
 
 ![Calibration settings showing flow calibration, Weight Stop Timing, Heater Calibration, and Steam Health](images/settings-calibration-1.png)
 
 - **Flow Calibration** — per-profile multiplier written to the DE1 flow sensor. When auto calibration is enabled (default), this updates automatically after every 5 qualifying shots using your Bluetooth scale as ground truth. The current factor and "auto" or "global" source label are shown on the Profile Info page. Tap **Clear** to reset a profile's calibration; toggle **Disable auto calibration** to manage the multiplier manually. See [Auto Flow Calibration](#auto-flow-calibration).
+
 - **Weight Stop Timing** — the learned drip lead time for Stop-at-Weight. Adapts automatically after 4–5 shots; tap **Reset** to clear and let it re-learn (e.g., after changing your scale or basket).
 - **Heater Calibration** — fine-tune the steam heater's warm-up behaviour for consistent steam temperature from first use. It also holds **Nominal heater voltage** (120 V / 230 V), which you only touch if the machine reports the wrong one or none at all.
 - **Sensor Calibration** — Pressure and Temperature, each a guided run needing an external gauge or thermometer. Opening it loads the test profile; start the shot as usual, then type what your instrument read and re-run until it agrees with the machine. The correction is stored in the machine, so it survives a reinstall and stays with the machine if you change tablets.
 - **Enable virtual scale** — use DE1 flow data as a simulated scale when no Bluetooth scale is connected. Flow-derived weight is less accurate than a real scale but enables SAW and yield tracking without hardware.
 - **Prefer Weight over Volume** — when a Bluetooth scale is paired, ignore SAV and rely on SAW alone. Useful when scale accuracy is higher than the DE1 flow sensor for your profile type.
 - **Steam Health** — longitudinal tracking of steam pressure and temperature. Shows warning bars when readings drift from your clean-machine baseline, indicating scale buildup in the steam circuit. Tap **Reset** after descaling to establish a new baseline. See [Steam Health](#steam-health).
+
+In manual Flow Calibration, **Save** keeps the multiplier change; **Back** discards it. If another client changes calibration first, reopen the page before trying again.
 
 ### The other tabs
 
@@ -1801,7 +1808,9 @@ To manage firmware: **Settings → About → DE1 Firmware → Manage**.
 ### Language
 
 - System language or manual override, applied immediately without restarting
-- Browse and customize individual translation strings
+- Browse and customize individual translation strings; Enter or Back finishes the current edit and saves it
+
+Use **Export JSON** in **Settings → Lang & Access** to save the selected language on the device you are using. **Import JSON** merges a file into that same language while retaining existing entries that the file does not change. Select the matching language first; imports for another language are refused.
 
 ### Accessibility
 
@@ -1874,7 +1883,7 @@ Images, colour presets and last-shot charts are mutually exclusive; **None** use
 
 **Languages**: Decenza is translated into approximately 66 languages and automatically uses your device's system language. To add, update, or switch a language: **Settings → Lang & Access → Languages**. Tap **"Browse & Customize Strings"** to edit individual translation strings.
 
-Switching language takes effect immediately, across the whole app — there is no need to restart. If you edit an individual string, that change appears as soon as you save it.
+Switching language takes effect immediately, across the whole app — there is no need to restart. If you edit an individual string, that change appears as soon as you save it. If another screen changes the language or translations while you are editing, your draft stays visible; select the intended language again before retrying, or discard the draft.
 
 **Incomplete translations**: community translations are works in progress, so a language may not
 cover every phrase in the app — anything not yet translated falls back to English. When you switch
