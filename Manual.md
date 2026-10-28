@@ -1479,6 +1479,8 @@ Access from another computer, phone or tablet on the same network: `https://<dev
 
 The main browser interface uses the same screens as the app. Its Settings change the host app’s preferences; each browser keeps its ordinary navigation and unfinished form drafts. See [Screensavers](#12-screensavers) for shared sleep/wake and machine-operation behavior. The Settings reference below also applies in the browser.
 
+Browser Back and Forward follow your pages; Back at Home can leave Decenza. Reload preserves the current page and its navigation context. Copied saved-shot, Recipe and profile links reopen that record.
+
 **Upcoming beta:** the browser reuses unchanged app code on later visits and downloads the matching new code after an app update; a cold launch still starts Qt. Edge/Chrome can skip caching after a self-signed certificate warning, so use a trusted HTTPS address for caching.
 
 ### Remote Web Access
