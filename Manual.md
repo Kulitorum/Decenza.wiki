@@ -1481,8 +1481,6 @@ The main browser interface uses the same screens as the app. Its Settings change
 
 Browser Back and Forward follow your pages; Back at Home can leave Decenza. Reload preserves the current page and its navigation context. Copied saved-shot, Recipe and profile links reopen that record.
 
-When you return to the browser after a connection loss, Decenza attempts to reconnect. If the host has restarted or the app has updated, reload the interface when prompted.
-
 **Upcoming beta:** the browser reuses unchanged app code on later visits and downloads the matching new code after an app update; a cold launch still starts Qt. Edge/Chrome can skip caching after a self-signed certificate warning, so use a trusted HTTPS address for caching.
 
 ### Remote Web Access
