@@ -424,7 +424,7 @@ After a shot, review its graph, quality badges and results. Tap a badge or **Sho
 
 Record rating, taste, body, notes, dose, yield and TDS. EY is calculated from TDS, dose and yield. A paired DiFluid R1 or R2 adds **Read TDS**; wait for the completed reading before expecting it to save.
 
-Bean and equipment controls correct the shot's recorded setup; grind/RPM and other metadata remain editable. Correcting the latest shot can also update the next brew if you have not already changed those settings. Older-shot edits change only that shot.
+Bean and equipment controls correct the shot's recorded setup; grind/RPM and other metadata remain editable. When leaving the latest shot, Decenza can offer to copy your corrections to the next shot including any saved bag, recipe or equipment dial changes. Choose **Leave next shot unchanged** or **Update next shot**; choosing beans never loads that bag's other brew settings. The offer is skipped if you already changed the next-shot setup, and older-shot edits affect only that shot.
 
 At the bottom, download **Shot Data (JSON)**, the **Recorded Profile (JSON)** or the **Debug Log**. Browser downloads save to the device running the browser.
 
@@ -1388,7 +1388,7 @@ Select a frame on the graph or frame list. A frame is one machine instruction; *
 | Rating / Taste / Body / Notes | Record enjoyment and what you tasted. These help later comparisons and AI advice. |
 | Dose / Out / TDS / EY | Dry coffee, beverage weight, measured dissolved-solids percentage, and calculated extraction percentage. |
 | Read TDS / Auto Test | Read a paired refractometer manually, or let an R2 begin when it senses a sample. |
-| Beans / Equipment / Grind / RPM / Beverage type / Barista / date | Correct what was recorded for this shot. Be careful when editing the latest shot: some corrections also update the next brew. |
+| Beans / Equipment / Grind / RPM / Beverage type / Barista / date | Correct what was recorded for this shot. Eligible latest-shot corrections are offered for the next brew when you leave. |
 | Recipe / Save as recipe | Turn a shot without a linked recipe into a reusable drink. |
 | Load / Upload / AI Advice / Discuss | Restore the brew setup, send to the upload service, ask the in-app assistant, or open the external AI app. |
 | Shot Summary / quality badges | Read the automated extraction findings. |
