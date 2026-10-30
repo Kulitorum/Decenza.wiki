@@ -673,6 +673,8 @@ The in-app assistant needs access to an AI provider. A ChatGPT or Claude chat su
 2. Obtain an API key from that provider's developer account, enter it and tap **Test Connection**. Ollama uses a server address and model name instead.
 3. After a successful test, open a shot in History and tap **AI Advice**. Tell it how the coffee tasted and what you want to improve.
 
+OpenAI offers **GPT-6.1 Sol** (default), **GPT-6 Luna** (lowest cost), and **GPT-6.1 Terra** (half Sol’s token price). Standard input/output prices per million tokens are $2/$10, $0.10/$0.50, and $1/$5 respectively ([OpenAI pricing](https://developers.openai.com/api/docs/pricing), checked October 30, 2026). At three shots a day, estimated costs are about $0.20/month for Luna and $1.40/month for Terra; conversation length and caching affect the bill.
+
 Use **Advanced** only if you have a compatible server with its own address. To connect the Claude or ChatGPT app instead, use [Connect AI Apps](#14-mcp-server-ai-agent-control); that is a separate setup.
 
 ### Using the Dialing Assistant
