@@ -537,7 +537,7 @@ During a flush, **−5 s / +5 s** changes its duration within 1–45 seconds. Th
 
 Tap **History**. Rows show the shot's local date/time, recipe or profile, beans, dose, yield, time, grind and rating. Upload status and quality dots identify uploaded or flagged shots.
 
-Tap **>** for detail, **Load** to restore the setup, or a recipe name to filter to its shots. **Clear** removes that filter. Tick multiple shots to compare them.
+Tap **>** for detail, **Load** to restore the setup, or a recipe name to filter to its shots. **Clear** removes that filter. Tick multiple shots to compare them. Selections remain active when search or sorting hides a shot; use **Clear** in the selection controls to start over.
 
 ### Searching and Filtering
 
@@ -565,7 +565,7 @@ The detail page has the same controls as [Post-Shot Review](#post-shot-review). 
 2. Read **What you changed** and **Shot results** for differences from the base shot. The oldest starts as the base; tap another shot's chip to change it.
 3. Drag across the graph to inspect values. **Align pours** lines up the start of each pour; the eye button hides a shot without removing it from the comparison.
 
-You can also open a comparison from a shot's detail page. Toggle curve and phase chips to simplify the graph.
+The summary above the graph shows each displayed shot’s grind, dose and saved brew temperature; a dash means the value is unavailable. You can also open a comparison from a shot's detail page. Toggle curve and phase chips to simplify the graph.
 
 ### Loading from History
 
