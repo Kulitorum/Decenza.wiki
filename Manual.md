@@ -955,7 +955,7 @@ Check app version, build and platform here. **Check Now** looks for updates; **I
 
 ### DE1 Firmware Updates
 
-Use **Settings → About → DE1 Firmware → Manage**. Choose stable or early-access firmware, review the installed/available versions and follow the prompts. Firmware is bundled with Decenza and transferred over Bluetooth. Keep the machine powered and connected until the process finishes, then power-cycle when asked. Downgrades are also supported.
+Open **Settings → About → DE1 Firmware → Manage** to choose stable or early-access firmware; downgrades are also supported. Firmware is bundled with Decenza and transferred over Bluetooth. Below the bar, you can see the percentage and estimated upload time remaining (verification follows). Other Bluetooth devices disconnect temporarily and reconnect afterward. Keep the machine powered and connected until the process finishes, then power-cycle when asked.
 
 ### Language
 
