@@ -424,6 +424,8 @@ After a shot, review its graph, quality badges and results. Tap a badge or **Sho
 
 Record rating, taste, body, notes, dose, yield and TDS. EY is calculated from TDS, dose and yield. A paired DiFluid R1 or R2 adds **Read TDS**; wait for the completed reading before expecting it to save.
 
+**Added water** shows an Americano or long black's dispensed amount and **Water temp (set)**. Grams are scale-measured; millilitres are estimated from flow. Older shots may say **Amount not recorded**, and skipped water says **Not dispensed**; espresso yield stays separate.
+
 Bean and equipment controls correct the shot's recorded setup; grind/RPM and other metadata remain editable. When leaving the latest shot, Decenza can offer to copy your corrections to the next shot including any saved bag, recipe or equipment dial changes. Choose **Leave next shot unchanged** or **Update next shot**; choosing beans never loads that bag's other brew settings. The offer is skipped if you already changed the next-shot setup, and older-shot edits affect only that shot.
 
 At the bottom, download **Shot Data (JSON)**, the **Recorded Profile (JSON)** or the **Debug Log**. Browser downloads save to the device running the browser.
@@ -566,6 +568,8 @@ The detail page has the same controls as [Post-Shot Review](#post-shot-review). 
 3. Drag across the graph to inspect values. **Align pours** lines up the start of each pour; the eye button hides a shot without removing it from the comparison.
 
 The summary above the graph shows each displayed shot’s grind, dose and saved brew temperature; a dash means the value is unavailable. You can also open a comparison from a shot's detail page. Toggle curve and phase chips to simplify the graph.
+
+Water amounts appear in the results; water temperature settings follow the changed/unchanged inputs. Amount differences are shown only between complete results with matching units.
 
 ### Loading from History
 
