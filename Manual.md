@@ -860,6 +860,8 @@ Open **Settings → History & Data** for transfer, backup/restore, de1app import
 
 You can transfer shots, profiles, settings, media and AI history across supported platforms. Keep a backup of the source until you have checked the new device.
 
+**Import All** merges incoming data with existing data. **Replace All** replaces current data after you confirm; it cannot be undone. Custom strings for the selected language transfer when the source is up to date; use the language file export and import for older devices or other languages.
+
 ### Backup and Restore
 
 ![History and data settings](images/current/settings-data.png)
@@ -949,6 +951,8 @@ In these workflows, **Back** leaves the page without ending the operation. Use i
 
 **Save log ZIP** exports diagnostics. The AI conversation archive opens saved chats for download. For an Android **debug build**, **Upload & Install APK** installs an APK chosen from the device you are using, after confirmation.
 
+**Retranslate selected language** refreshes all of that language with your AI provider, including manual edits. Review the result before submitting it to the community.
+
 ### About
 
 Check app version, build and platform here. **Check Now** looks for updates; **Include beta versions** opts into prereleases. **DE1 Firmware → Manage** opens the firmware manager.
@@ -987,7 +991,9 @@ Color backgrounds adjust text and card colors for readability. Images include yo
 
 ### Language and Accessibility
 
-Choose a language in **Settings → Lang & Access**; changes apply immediately. **Browse & Customize Strings** edits individual translations. Missing translations fall back to English, with an option to fill gaps using your AI provider. Use **Submit** in the translation editor to share your changes.
+Choose a language in **Settings → Lang & Access**; changes apply immediately. **Browse & Customize Strings** edits individual translations. Missing translations fall back to English, with an option to fill gaps using your AI provider. Use **Submit to Community** on this tab to share your changes.
+
+English (US) keeps your existing English customizations. When a language has no community translation yet, choose **AI Translate** to fill its missing strings with your configured AI provider. Review the results before using **Submit to Community**; translation uploads must be enabled in Debug settings.
 
 Spoken feedback is configured on the same tab. See [Accessibility](#21-accessibility).
 
