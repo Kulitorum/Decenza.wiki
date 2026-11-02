@@ -169,7 +169,7 @@ Tea recipes use bags created as **Bag of Tea**. They store leaf dose and brewing
 
 ### Milk and Hot Water (Americano, Long Black)
 
-On Summary, use **Add/Remove milk** or **Add/Remove hot water**. Milk settings include milk weight and a pitcher preset. Water settings use the selected vessel's amount, temperature and flow.
+On Summary, use **Add/Remove milk** or **Add/Remove hot water**. Milk settings include milk weight and a pitcher preset. Added water requires a vessel; select, add or edit it here. Espresso recipes offer fixed water or an editable **2× / 2.5× / 3×** or custom ratio to target espresso yield, defaulting to **2.5×** (40 g → 100 g water). Save the vessel, then the recipe; other recipes keep their settings.
 
 An Americano adds water after espresso; a long black adds it before. **Latte + Water** includes both milk and water, with water before espresso.
 
@@ -528,7 +528,7 @@ Select **Heater off** to override both. If a recipe unexpectedly turns the heate
 3. Set the amount, temperature and flow. Use **Back** when finished; your vessel settings are saved.
 4. Put the vessel under the outlet. Start Hot Water on the GHC; on a headless machine, tap the selected vessel pill to dispense.
 
-Hold or double-click a preset to edit it. During a weight-based pour with a scale, **−10 g / +10 g** changes this pour's target without changing the saved vessel.
+Hold or double-click a preset to edit it. Standalone vessels use fixed amounts, starting at **100 g**; configure ratios inside a recipe. Editing another vessel keeps the current selection. During a weight-based pour with a scale, **−10 g / +10 g** changes this pour's target without changing the saved vessel.
 
 ### Flush
 
