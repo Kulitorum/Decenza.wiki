@@ -135,7 +135,7 @@ A recipe saves a drink: profile, bag, equipment, dose, yield, temperature, grind
 
 Tap its pill or card to load the whole drink. Dose and grind changes are remembered automatically. Yield and temperature changes alter the current brew setup; use **Update Recipe** in Brew Settings to save them to the recipe.
 
-Changing a profile, bag, equipment, pitcher or water vessel specified by the recipe deactivates it. Selecting the same item again does not. Tap the recipe again to restore its settings.
+Changing a profile, bag, equipment, pitcher or water vessel specified by the recipe deactivates it. Selecting the same item again does not. Tap the recipe again to restore its settings. The selected pitcher stays selected when a recipe is deactivated or a recipe without a pitcher is selected.
 
 ### Creating a Recipe
 
@@ -172,6 +172,8 @@ Tea recipes use bags created as **Bag of Tea**. They store leaf dose and brewing
 On Summary, use **Add/Remove milk** or **Add/Remove hot water**. Milk settings include milk weight and a pitcher preset. Water settings use the selected vessel's amount, temperature and flow.
 
 An Americano adds water after espresso; a long black adds it before. **Latte + Water** includes both milk and water, with water before espresso.
+
+An Americano or long black is one tap: start it and the second step follows automatically, so put a cup under both the group head and the water spout. To make just the first step, tap **Skip** on its page. On a machine with the group head controller active, the Americano needs Early access firmware 1359, and the long black needs a later Decent firmware.
 
 ### Grind: the Recipe's Own
 
@@ -493,6 +495,10 @@ On the Steam page, enable the coaching banner, spoken cues or both. **Stretch**,
 ### Auto-Flush After Steaming
 
 In **Settings → Machine**, set **Auto flush wand** to purge after a delay. **Two-tap to stop steaming** separates manual stop and purge, giving you time to remove the pitcher.
+
+### Purge Button
+
+After steaming, the Steam page shows **Purge** and **Done** for 10 seconds; tap **Purge** to blow out the wand and close the page when it finishes. The steam row on the idle page also has a **Purge** pill after **Heater off**, which keeps you on the idle page. Purge works from the app even on a machine with the group head controller active.
 
 ### Steam Heater Management
 
