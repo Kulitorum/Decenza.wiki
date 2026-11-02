@@ -34,6 +34,7 @@ Start with the [Quick Start](Quick-Start) for your first drink. Use this manual 
 - [Appendix D: File Locations (Advanced)](#appendix-d-file-locations-advanced)
 - [Appendix E: Settings and Options](#appendix-e-settings-and-options)
 - [Appendix F: Editors, Presets and Widget Options](#appendix-f-editors-presets-and-widget-options)
+- [Appendix G: Belka PORTAL](#appendix-g-belka-portal)
 
 ---
 
@@ -73,9 +74,7 @@ Turn on your scale and enable its Bluetooth mode. In **Settings → Connections*
 
 When an update is available, **Update** appears beside **Forget**. Read the release notes and tap **Start update**. Keep the scale powered and within WiFi range until it restarts. Older scale firmware may ask you to confirm on the scale's display.
 
-### Belka PORTAL (optional)
-
-Select your PORTAL in **Settings → Connections → Scan for Devices**. Advanced mode adds its raw EC and temperature readings to the shot graph and saved shot. EC is not a TDS measurement. Use **Forget** to remove the sensor.
+A Belka PORTAL conductivity sensor is covered in [Appendix G](#appendix-g-belka-portal).
 
 ### The Connection Logs
 
@@ -1613,3 +1612,9 @@ Open **Themes → Advanced theme controls** for the following. Changes apply as 
 | Color treatment | Phosphor tint, Gain, Contrast, Saturation and Hue shift. |
 | Reset CRT parameters | Restore the screen-effect adjustments to their defaults. |
 | Flash selected colour / Reset theme | Highlight the selected color’s uses, or restore theme colors and font sizes after confirmation. |
+
+## Appendix G: Belka PORTAL
+
+An optional conductivity sensor. Pair it in **Settings → Connections → Scan for Devices**, choose how it is mounted, and use **Forget** to remove it. In Advanced mode its raw EC and temperature appear on the shot graph and in Shot Review; EC is not TDS.
+
+For estimated TDS/EY, save refractometer TDS on several shots of the same coffee made with a physical scale. Estimates appear only once those references predict each other better than their average, and never for shots with measurement warnings or outside the measured range.
