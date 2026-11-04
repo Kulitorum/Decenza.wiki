@@ -572,7 +572,7 @@ The detail page has the same controls as [Post-Shot Review](#post-shot-review). 
 2. Read **What you changed** and **Shot results** for differences from the base shot. The oldest starts as the base; tap another shot's chip to change it.
 3. Drag across the graph to inspect values. **Align pours** lines up the start of each pour; the eye button hides a shot without removing it from the comparison.
 
-The summary above the graph shows each displayed shot’s grind, dose and saved brew temperature; a dash means the value is unavailable. You can also open a comparison from a shot's detail page. Toggle curve and phase chips to simplify the graph.
+The summary above the graph shows each displayed shot’s grind, dose and saved brew temperature; a dash means the value is unavailable. You can also open a comparison from a shot's detail page. Toggle curve and phase chips to simplify the graph. In a web browser, bookmark a comparison to reopen it later.
 
 Water amounts appear in the results; water temperature settings follow the changed/unchanged inputs. Amount differences are shown only between complete results with matching units.
 
@@ -666,7 +666,7 @@ The app and browser share sleep/wake state. Opening the browser while the host s
 
 ### Uploading Custom Media
 
-Use **Settings → Screensaver → Upload Media** and choose photos or videos from the device you are using. The limit is 500 MB per file. Select the personal-media category to use your uploads.
+Use **Settings → Screensaver → Upload Media** and choose photos or videos from the device you are using; you can select several at once. The limit is 500 MB per file. Select the personal-media category to use your uploads. **Manage my media** lists your uploads so you can delete them one at a time.
 
 ### Screensavers as Layout Widgets
 
@@ -731,7 +731,7 @@ Open **Settings → AI → Connect AI Apps (MCP)**. MCP is the connection that l
 
 ### Alternative: Claude Desktop on the same WiFi
 
-For local access, enable **AI → Advanced → Local network MCP**. Open the HTTPS address shown by Decenza with `/mcp/setup` appended, and follow the generated instructions for your computer. Restart Claude Desktop afterward and ask for the machine's current state to check the connection.
+For local access, enable **AI → Advanced → Local network MCP**. Open the setup page shown there and follow the generated instructions for your computer. Restart Claude Desktop afterward and ask for the machine's current state to check the connection.
 
 Local MCP permits access from your network. Leave it off if you only use Remote Access.
 
@@ -817,7 +817,7 @@ Enable **Require authenticator code** in **Settings → Connections → Network*
 You need a running **MQTT broker**—the message service used by your home automation—and its address, port and login details.
 
 1. Open **Settings → MQTT** and enter **Broker Host**, **Port** and any username/password.
-2. If the broker uses encryption, enable **Encrypted connection (TLS)** and use its secure port. Paste its CA certificate if required.
+2. If the broker uses encryption, enable **Encrypted connection (TLS)** and use its secure port. Paste its CA certificate, or tap **Load from file**, if required.
 3. Enable MQTT and tap **Connect** if it is not already connected. Check that the connection status succeeds before continuing.
 4. For Home Assistant 2024.11 or later, enable **Auto-Discovery** and tap **Publish Discovery Now**. Check Home Assistant’s MQTT integration for the Decenza device and its controls.
 5. Adjust **Publish Interval** and **Retain Messages** if your automation needs different update behavior.
@@ -958,7 +958,7 @@ In these workflows, **Back** leaves the page without ending the operation. Use i
 
 ### Debug
 
-**Save log ZIP** exports diagnostics. The AI conversation archive opens saved chats for download. For an Android **debug build**, **Upload & Install APK** installs an APK chosen from the device you are using, after confirmation.
+**Save log ZIP** exports diagnostics. **Troubleshooting data** saves a ZIP copy of your shot database or shows the app's memory usage. The AI conversation archive opens saved chats for download; **Get Help** saves the selected chat and opens a GitHub issue to attach it to. For an Android **debug build**, **Upload & Install APK** installs an APK chosen from the device you are using, after confirmation.
 
 **Retranslate selected language** refreshes all of that language with your AI provider, including manual edits. Review the result before submitting it to the community.
 
@@ -1036,6 +1036,7 @@ See the [[FAQ]] for common operating problems and [[Installation]] for installat
 | One shot | **History → shot → Download Shot Data (JSON)** |
 | Recorded profile | **Download Recorded Profile (JSON)** on that shot |
 | AI conversation | **Settings → Debug → AI conversation archive → Browse saved AI conversations** |
+| Shot database | **Settings → Debug → Troubleshooting data → Save shot database** |
 
 Shot pages also offer **View Shot Debug Log → Download Debug Log** in Advanced mode. Browser downloads save on the device running the browser. AI archives can include messages and the system prompt; review them before sharing.
 
@@ -1055,6 +1056,7 @@ For desktop (Windows, macOS, Linux) or users with Bluetooth/USB keyboards attach
 | **F** | Start Flush |
 | **Space** | Stop current operation / Go to Idle |
 | **P** | Sleep machine |
+| **← / →** | Shot review: newer / older shot |
 
 ---
 
@@ -1220,7 +1222,8 @@ For adding/reordering widgets, options, gestures and drafts, see [Layout Editor]
 | **Shot Map — Profiles / Day-Night** | Show profile information and the daylight/night boundary on the map. |
 | **Cache Videos; cache/status readouts** | Decide whether to retain downloaded videos. Category, video count and cache usage show what is available locally. |
 | **Show Date** *(personal media)* | Overlay date information when showing your own images/videos. |
-| **Upload Media / Cancel upload** | Choose files from your current device, up to 500 MB each. Cancel stops an active transfer. |
+| **Upload Media / Cancel upload** | Choose one or more files from your current device, up to 500 MB each. Cancel stops an active transfer. |
+| **Manage my media** | List your uploaded files and delete one; tap Delete twice to confirm. |
 | **Refresh videos; Clear personal media** | Refresh collection media, or delete uploaded personal media after confirmation. Clearing personal media removes those uploaded files. |
 
 ### Shot Upload options
@@ -1260,7 +1263,7 @@ For adding/reordering widgets, options, gestures and drafts, see [Layout Editor]
 | Card / controls | What to do and what changes |
 |---|---|
 | **Enable MQTT; Broker Host / Port** | Enter your broker’s address and listening port, enable MQTT, then Connect. |
-| **Encrypted connection (TLS); CA certificate / Clear** | Use TLS with the broker’s secure port. Paste a required CA certificate for a private/self-signed broker; Clear removes the stored CA. |
+| **Encrypted connection (TLS); CA certificate / Load from file / Clear** | Use TLS with the broker’s secure port. Paste or load a required CA certificate for a private/self-signed broker; Clear removes the stored CA. |
 | **Username / Password / Clear password** | Enter broker credentials when required. Clear removes the saved password. Re-enter the saved password when asked before changing broker details. |
 | **Base Topic / Client ID** | Match the topic prefix used by your automations and give the MQTT connection its client identity. |
 | **New device ID** | Give a restored second Decenza installation a distinct Home Assistant identity so it does not take over the original device’s entities. |
@@ -1297,7 +1300,8 @@ For adding/reordering widgets, options, gestures and drafts, see [Layout Editor]
 | Card / controls | What to do and what changes |
 |---|---|
 | **Diagnostic log — Save log file / Save log ZIP / Cancel** | Save readable diagnostic text or a support ZIP. Cancel stops an active download. Review logs before sharing them. |
-| **AI conversation archive** | Browse saved conversations and export selected text or JSON without replacing your active chat. |
+| **Troubleshooting data — Save shot database / Show memory usage** | Save a ZIP copy of the shot database, or view current, peak and startup memory with the largest object classes. |
+| **AI conversation archive** | Browse saved conversations and export selected text or JSON without replacing your active chat. **Get Help** saves the selected chat and opens a GitHub issue. |
 | **Local APK installation** *(Android debug host only)* | Choose **Upload & Install APK**, select the APK and confirm the host installation. Not offered by ordinary release builds. |
 | **Window resolution** *(Windows debug builds)* | Choose a window-size preset: Decent Tablet, 7-inch/10-inch Tablet, iPad 10.2-inch, iPad Pro 11-inch/12.9-inch, Desktop HD or Desktop Full HD. |
 | **Simulation Toggles** *(debug builds)* | Test a headless machine, hide the GHC simulator window or enable a simulated scale. The scale toggle appears while machine simulation is on. |
