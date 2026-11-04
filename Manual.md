@@ -1020,7 +1020,7 @@ Open **Settings → Machine → Screen Zoom** to configure zoom by screen. Navig
 
 ### Font Sizes
 
-Use **Settings → Themes → Advanced theme controls → Font sizes** for headings, body text, labels, captions, readouts and the timer. **Reset font sizes** restores their defaults without changing theme colors. If text is clipped or overlapping, try resetting sizes and zoom.
+Use **Settings → Themes → Advanced theme controls → Font sizes** for headings, body text, labels, captions, small print, readouts and the timer. **Reset font sizes** restores their defaults without changing theme colors. If text is clipped or overlapping, try resetting sizes and zoom.
 
 ## 22. Troubleshooting
 
@@ -1614,7 +1614,7 @@ Open **Themes → Advanced theme controls** for the following. Changes apply as 
 
 | Control group | Options |
 |---|---|
-| Font sizes | Heading, Title, Subtitle, Body, Label, Caption, Value and Timer. Reset font sizes restores these without changing colors. |
+| Font sizes | Heading, Title, Subtitle, Body, Label, Caption, Small, Value and Timer. Reset font sizes restores these without changing colors. |
 | CRT / Pip-Boy | Turn the screen effect on to reveal its adjustments. |
 | Scanlines / noise | Scanline intensity and size; Noise and Noise detail. |
 | Glow / edges | Glow/bloom, Glow start, Colour fringing and Vignette. |
