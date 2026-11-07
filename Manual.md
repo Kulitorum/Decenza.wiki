@@ -169,7 +169,7 @@ Tea recipes use bags created as **Bag of Tea**. They store leaf dose and brewing
 
 ### Milk and Hot Water (Americano, Long Black)
 
-On Summary, use **Add/Remove milk** or **Add/Remove hot water**. Milk settings include milk weight and a pitcher preset. Added water requires a vessel; select, add or edit it here. Espresso recipes offer fixed water or an editable **2× / 2.5× / 3×** or custom ratio to target espresso yield, defaulting to **2.5×** (40 g → 100 g water). Save the vessel, then the recipe; other recipes keep their settings.
+On Summary, use **Add/Remove milk** or **Add/Remove hot water**. Older recipes may show saved steam or water settings even when the corresponding block is off; review or remove them there. Milk settings include milk weight and a pitcher preset. Added water requires a vessel; select, add or edit it here. Espresso recipes offer fixed water or an editable **2× / 2.5× / 3×** or custom ratio to target espresso yield, defaulting to **2.5×** (40 g → 100 g water). Save the vessel, then the recipe; other recipes keep their settings.
 
 An Americano adds water after espresso; a long black adds it before. **Latte + Water** includes both milk and water, with water before espresso.
 
