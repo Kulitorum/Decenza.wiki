@@ -163,7 +163,7 @@ Yes. Create **Bag of Tea**, then a tea recipe. **Just hot water — no profile**
 
 ### Q: What happened to "bean presets"?
 
-Use **bean bags**, one per physical bag. Double-tap **Beans** for inventory; each bag remembers its dose, grind and storage dates.
+Use **bean bags**, one per physical bag. Double-tap **Beans** for inventory; each bag remembers its dose and storage dates.
 
 ### Q: A recipe says "Bag finished — tap to choose beans." What do I do?
 
