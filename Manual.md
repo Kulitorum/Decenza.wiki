@@ -177,7 +177,7 @@ An Americano or long black is one tap: start it and the second step follows auto
 
 ### Grind: the Recipe's Own
 
-Each recipe remembers its own grind and, on adjustable grinders, RPM. The first suggestion comes from the bag or your previous shot with the same coffee and profile. Changing grind while the recipe is active updates it automatically; the bag also remembers the latest dial.
+Each recipe remembers its own grind and, on adjustable grinders, RPM. The first suggestion comes from your previous shot with the same coffee. Changing grind while the recipe is active updates it automatically.
 
 ### Bag Links and Automatic Relinking
 
@@ -213,14 +213,14 @@ Keep one inventory entry for each physical bag:
 
 1. Double-tap **Beans**, then choose **Bag of Coffee** or **Bag of Tea**.
 2. Search for the coffee and select a match, or choose **Enter manually**. For tea, search your past tea bags or enter its details.
-3. Check the name and roast date, then add dose, grind and any storage details you want to keep.
+3. Check the name and roast date, then add dose and any storage details you want to keep.
 4. Tap **Save**. Select the bag’s card when you want to brew with it.
 
-The active bag supplies bean details for new shots and remembers its dose and grind. There is no separate preset to save.
+The active bag supplies bean details for new shots and remembers its dose. There is no separate preset to save.
 
 | Action | Use it to |
 |---|---|
-| Edit | Change bean details, dose, grind and storage dates |
+| Edit | Change bean details, dose and storage dates |
 | Find in Bean Base | Look up the coffee's details |
 | Bag finished | Remove it from the active list; used bags retain their history |
 | Restock | Create a new bag with the same coffee and a new roast date |
@@ -263,7 +263,7 @@ Changing a used package to different grinder gear creates a replacement and reti
 
 ### The Grind Picker
 
-Tap a grind value in Brew Settings, a recipe, bag or shot to open the same picker. Spin the wheel or use the keyboard button to type a value. The wheel learns increments from your history with that grinder; typed values are kept exactly.
+Tap a grind value in Brew Settings, a recipe or shot to open the same picker. Spin the wheel or use the keyboard button to type a value. The wheel learns increments from your history with that grinder; typed values are kept exactly.
 
 Adjustable-RPM grinders show an RPM field too. An untouched dimmed RPM suggestion does not set an RPM. Clear a typed field to remove its value. **Done** applies your changes; **Cancel** discards them.
 
@@ -427,7 +427,7 @@ Record rating, taste, body, notes, dose, yield and TDS. EY is calculated from TD
 
 **Added water** shows an Americano or long black's dispensed amount and **Water temp (set)**. Grams are scale-measured; millilitres are estimated from flow. Older shots may say **Amount not recorded**, and skipped water says **Not dispensed**; espresso yield stays separate.
 
-Bean and equipment controls correct the shot's recorded setup; grind/RPM and other metadata remain editable. When leaving the latest shot, Decenza can offer to copy your corrections to the next shot including any saved bag, recipe or equipment dial changes. Choose **Leave next shot unchanged** or **Update next shot**; choosing beans never loads that bag's other brew settings. The offer is skipped if you already changed the next-shot setup, and older-shot edits affect only that shot.
+Bean and equipment controls correct the shot's recorded setup; grind/RPM and other metadata remain editable. When leaving the latest shot, Decenza can offer to copy your corrections to the next shot including any saved recipe or equipment dial changes. Choose **Leave next shot unchanged** or **Update next shot**; choosing beans never loads that bag's other brew settings. The offer is skipped if you already changed the next-shot setup, and older-shot edits affect only that shot.
 
 At the bottom, download **Shot Data (JSON)**, the **Recorded Profile (JSON)** or the **Debug Log**. Browser downloads save to the device running the browser.
 
@@ -1331,7 +1331,7 @@ These controls appear in the page or editor for the item you are changing. For e
 | Update Recipe / Update Bag | Save a yield to the recipe or bag shown. Update Recipe can also save temperature. |
 | Update Profile | Save the temperature to the shared profile when no recipe is active. Other recipes using that profile may be affected. |
 | Grind / RPM | Record the grinder setting and, where supported, its speed. **Done** accepts; **Cancel** discards. |
-| Clear / Cancel / OK | Restore baseline values, abandon the dialog's edits, or apply them to the next brew. Dose and grind changes can write through to the active bag or recipe; they are not a substitute for cloning a recipe before experimenting. |
+| Clear / Cancel / OK | Restore baseline values, abandon the dialog's edits, or apply them to the next brew. Changes can write through to the active bag or recipe; they are not a substitute for cloning a recipe before experimenting. |
 | Drink type | In the recipe wizard, choose espresso, filter, a milk/water drink, or tea; this determines which steps appear. |
 | Milk / Hot water | Add or remove those parts on Summary. Choose a pitcher or vessel; water goes before or after espresso as shown. A drink with both uses water first. |
 | Name / Save | Give the recipe a distinct name and save it; saving does not start the machine. |
@@ -1570,7 +1570,6 @@ Open a bag’s **Edit** button or choose **Bag of Coffee / Bag of Tea** in inven
 | Tea: Type / Garden / Cultivar / Flush | The tea’s style, source and harvest details. |
 | Tea: Brew temp / Leaf (g/100ml) / Steep time | Starting brewing instructions used when creating a tea recipe. |
 | Stored frozen / Frozen / Thawed / Opened | Storage and current-portion dates. **Out of freezer** records counter, airtight container, vacuum-sealed or fridge storage. |
-| Equipment / Grind / RPM | Select the gear and record the bag’s dial-in; RPM appears only for adjustable grinders. |
 | Dose / Yield / Ratio | Remember starting amounts for this bag. Editing yield or ratio chooses the fixed-weight or ratio target. |
 | Notes / Unlink / Revert to Bean Base data | Keep your notes, remove the catalogue link, or restore catalogue details. Revert discards your detail edits and saves after confirmation. |
 
