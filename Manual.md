@@ -484,7 +484,7 @@ This sets the stop time from the amount of milk. You need a connected scale and 
 
 ![The shot-review pitcher button showing the captured milk weight](images/current/steam-milk-review.png)
 
-Repeat the empty-weight step for another pitcher. The steam rate is shared by all pitchers; recalibrate if you change the flow or temperature enough to change steaming speed. A manual time adjustment lasts until you lift the pitcher. Turning weight timing off returns to the preset's fixed duration.
+Each pitcher has its own steam rate, so add one for each milk or target temperature. A new pitcher copies the selected pitcher's rate; weigh it empty, steam with it, then tap **Use last steam**. Recalibrate if you change its flow or temperature enough to change steaming speed. A manual time adjustment lasts until you lift the pitcher. Turning weight timing off returns to the preset's fixed duration.
 
 On shot review, long-press the pitcher button to choose a different pitcher. A Weight widget set to **Net milk** also shows milk alone.
 
@@ -1396,7 +1396,7 @@ Select a frame on the graph or frame list. A frame is one machine instruction; *
 | All preset rows: + / hold or double-click / drag | Add a named preset, edit its name or delete where offered, and change its order. |
 | Steam: Duration / Steam Flow / Temperature | Fixed stop time, steaming strength and boiler temperature. |
 | Steam: Empty pitcher weight / Tare / Weigh / Clear | Weigh and save the empty pitcher once. **Clear** removes its saved weight; **Tare** zeros the scale if you need it for another task. |
-| Steam: weight timing / Steam rate / Use last steam | Enable milk-based timing; set seconds per gram by hand or learn it from your last weighed steam. The rate is shared by all pitchers. |
+| Steam: weight timing / Steam rate / Use last steam | Enable milk-based timing; set the selected pitcher's seconds per gram by hand or learn it from its last weighed steam. |
 | Steam: coaching banner / spoken cues | Independent on-screen and spoken help during milk-timed steaming. |
 | Hot Water: Weight or Volume / Temperature / Flow Rate | How much to dispense, how hot and how fast. Weight mode uses the scale. |
 | Flush: Duration / Flow Rate | How long and how fast to flush. |
