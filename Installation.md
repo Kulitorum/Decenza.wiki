@@ -48,7 +48,7 @@ The exact path varies by manufacturer:
 
 ### Updating
 
-Decenza checks for updates automatically and shows a banner when a new version is available. You can also update through the web interface: open `http://<tablet-ip>:8888` in a browser → burger menu → **Update App** → upload the new APK.
+Decenza checks for updates automatically and shows a banner when a new version is available. Use **Settings → About** for normal updates.
 
 **If the APK won't install after an update**: Android may report the package as invalid or refuse the install if it considers the new version a "downgrade" (can happen after switching between release tracks). Uninstall the old version first, then install fresh from the latest APK.
 
@@ -99,7 +99,7 @@ You only need to do this once.
 
 **Bluetooth permission**: If Windows asks for Bluetooth access, click **Allow**.
 
-**Updating**: Decenza checks for updates automatically. You can also update via the web interface (burger menu → **Update App**).
+**Updating**: Decenza checks for updates automatically; use **Settings → About** for normal updates.
 
 ---
 

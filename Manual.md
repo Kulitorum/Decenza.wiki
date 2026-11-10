@@ -787,7 +787,7 @@ MCP is off until enabled. Access levels and machine-state checks are enforced by
 
 Turn on **Settings → Connections → Network → Enable Network**. Open the HTTPS address shown there from another device on the same network; the default port is 8888.
 
-The browser uses the same screens as the app. Settings changes affect the host app, while each browser keeps its own navigation and unfinished forms. File pickers use the device running the browser; downloads save there too. Copied links to saved shots, recipes and profiles reopen those records.
+The browser uses the same screens as the app. Settings changes affect the host app, while each browser keeps its own navigation and unfinished forms. File pickers use the device running the browser; downloads save there too. Copied links to saved shots, recipes and profiles reopen those records. The former HTML interface and its old bookmarks are no longer available; open the address shown in Settings to use the current interface.
 
 ### Remote Web Access
 
