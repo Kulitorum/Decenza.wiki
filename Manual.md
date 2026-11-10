@@ -881,7 +881,7 @@ You can transfer shots, profiles, settings, media and AI history across supporte
 2. Wait for the backup to finish. Select it in **Restore backup**, then tap **Save Backup to This Device** to keep a separate copy.
 3. Check that the file downloaded to the device you are using. Keep a copy somewhere outside the Decenza device before reinstalling or changing devices. Set **Backup time** for daily backups.
 
-**Restore a backup:**
+**Restore a backup:** Use a `.zip` or `.dcbackup` archive. Standalone `.db` backups are no longer supported.
 
 1. Open the same page. Select a dated backup and tap **Restore Backup**, or use **Restore Backup from This Device** to choose a saved file.
 2. Choose the data to restore. Leave **Merge** on to keep existing shots and add missing ones; replacing removes current data in the selected categories.
@@ -958,7 +958,7 @@ In these workflows, **Back** leaves the page without ending the operation. Use i
 
 ### Debug
 
-**Save log ZIP** exports diagnostics. **Troubleshooting data** saves a ZIP copy of your shot database or shows the app's memory usage. The AI conversation archive opens saved chats for download; **Get Help** saves the selected chat and opens a GitHub issue to attach it to. For an Android **debug build**, **Upload & Install APK** installs an APK chosen from the device you are using, after confirmation.
+**Save log ZIP** exports diagnostics. **Troubleshooting data → Download latest backup** saves the latest backup to your current device; create a fresh one in **History & Data** if needed. The same card offers **Save shot database** and **Show memory usage**. The AI conversation archive opens saved chats for download; **Get Help** saves the selected chat and opens a GitHub issue to attach it to. For an Android **debug build**, **Upload & Install APK** installs a selected APK after confirmation.
 
 **Retranslate selected language** refreshes all of that language with your AI provider, including manual edits. Review the result before submitting it to the community.
 
@@ -1037,6 +1037,7 @@ See the [[FAQ]] for common operating problems and [[Installation]] for installat
 | Recorded profile | **Download Recorded Profile (JSON)** on that shot |
 | AI conversation | **Settings → Debug → AI conversation archive → Browse saved AI conversations** |
 | Shot database | **Settings → Debug → Troubleshooting data → Save shot database** |
+| Latest backup | **Settings → Debug → Troubleshooting data → Download latest backup** |
 
 Shot pages also offer **View Shot Debug Log → Download Debug Log** in Advanced mode. Browser downloads save on the device running the browser. AI archives can include messages and the system prompt; review them before sharing.
 
@@ -1300,7 +1301,7 @@ For adding/reordering widgets, options, gestures and drafts, see [Layout Editor]
 | Card / controls | What to do and what changes |
 |---|---|
 | **Diagnostic log — Save log file / Save log ZIP / Cancel** | Save readable diagnostic text or a support ZIP. Cancel stops an active download. Review logs before sharing them. |
-| **Troubleshooting data — Save shot database / Show memory usage** | Save a ZIP copy of the shot database, or view current, peak and startup memory with the largest object classes. |
+| **Troubleshooting data — Download latest backup / Save shot database / Show memory usage** | Download the newest available backup to your current computer/phone, save a ZIP copy of the current shot database, or view memory usage. If no backup is available, create one in History & Data. |
 | **AI conversation archive** | Browse saved conversations and export selected text or JSON without replacing your active chat. **Get Help** saves the selected chat and opens a GitHub issue. |
 | **Local APK installation** *(Android debug host only)* | Choose **Upload & Install APK**, select the APK and confirm the host installation. Not offered by ordinary release builds. |
 | **Window resolution** *(Windows debug builds)* | Choose a window-size preset: Decent Tablet, 7-inch/10-inch Tablet, iPad 10.2-inch, iPad Pro 11-inch/12.9-inch, Desktop HD or Desktop Full HD. |
