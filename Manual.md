@@ -470,7 +470,7 @@ This sets the stop time from the amount of milk. You need a connected scale and 
 3. Turn on **Enable weight-timed steaming**. Return to Home and tap **Steam**, or tap the pitcher button at the top of your latest shot review.
 4. Put at least 50 g of milk in the pitcher and place it on the scale. Wait for the milk weight to be captured, then lift the pitcher. If it is not captured, check the scale connection and saved empty-pitcher weight, and keep the scale still.
 5. Steam the milk and stop when it reaches the temperature you want. For this first calibration, stop it yourself rather than relying on an uncalibrated time.
-6. Return to the Steam settings page. Check **Last steam** shows the milk weight and time you just used, then tap **Use last steam**. **Steam rate** now shows seconds per gram, and weight timing is enabled.
+6. When steaming finishes, tap **Save rate** on the completion screen, or **Use last steam** on the Steam settings page later. **Steam rate** now shows seconds per gram, and weight timing is enabled.
 
 ![Steam rate and Use last steam](images/current/steam-rate.png)
 
@@ -484,7 +484,7 @@ This sets the stop time from the amount of milk. You need a connected scale and 
 
 ![The shot-review pitcher button showing the captured milk weight](images/current/steam-milk-review.png)
 
-Each pitcher has its own steam rate, so add one for each milk or target temperature. A new pitcher copies the selected pitcher's rate; weigh it empty, steam with it, then tap **Use last steam**. Recalibrate if you change its flow or temperature enough to change steaming speed. A manual time adjustment lasts until you lift the pitcher. Turning weight timing off returns to the preset's fixed duration.
+Each pitcher has its own steam rate, so add one for each milk or target temperature. A new pitcher copies the selected pitcher's rate; weigh it empty, steam with it, then tap **Save rate**. Recalibrate if you change its flow or temperature enough to change steaming speed. A manual time adjustment lasts until you lift the pitcher. Turning weight timing off returns to the preset's fixed duration.
 
 On shot review, long-press the pitcher button to choose a different pitcher. A Weight widget set to **Net milk** also shows milk alone.
 
