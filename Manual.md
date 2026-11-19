@@ -271,7 +271,7 @@ Adjustable-RPM grinders show an RPM field too. An untouched dimmed RPM suggestio
 
 UGS ranks profiles from finer to coarser grind. Decenza learns a calibration for each equipment package from shots of the same bag across several profiles, then suggests a starting grind when you create a recipe.
 
-To supply anchors, mark a good fine-profile shot as **fine anchor** and a coarser one as **coarse anchor**, using the same bag and RPM. They must be at least two UGS steps apart. The Equipment card’s **Grind calibration** section shows coverage and lets you clear anchors. Its guide button opens the [UGS guide](https://videoblurb.com/UGS/ugsinfo.html).
+To supply anchors, mark a good fine-profile shot as **fine anchor** and a coarser one as **coarse anchor**, using the same bag and RPM. They must be at least two UGS steps apart. If a shot cannot pair with the anchor you already have (a new bag, for example), the app offers to clear the anchors and start again from that shot. The Equipment card’s **Grind calibration** section shows coverage and lets you clear anchors. Its guide button opens the [UGS guide](https://videoblurb.com/UGS/ugsinfo.html).
 
 ## 6. Profiles
 
