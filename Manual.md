@@ -271,7 +271,11 @@ Adjustable-RPM grinders show an RPM field too. An untouched dimmed RPM suggestio
 
 UGS ranks profiles from finer to coarser grind. Decenza learns a calibration for each equipment package from shots of the same bag across several profiles, then suggests a starting grind when you create a recipe.
 
-To supply anchors, mark a good fine-profile shot as **fine anchor** and a coarser one as **coarse anchor**, using the same bag and RPM. They must be at least two UGS steps apart. If a shot cannot pair with the anchor you already have (a new bag, for example), the app offers to clear the anchors and start again from that shot. The Equipment card’s **Grind calibration** section shows coverage and lets you clear anchors. Its guide button opens the [UGS guide](https://videoblurb.com/UGS/ugsinfo.html).
+To supply anchors, mark a good fine-profile shot as **fine anchor** and a coarser one as **coarse anchor**, using the same bag and RPM. They must be at least two UGS steps apart. If a shot cannot pair with the anchor you already have (a new bag, for example), the app offers to clear the anchors and start again from that shot. The Equipment card’s **Grind calibration** section shows coverage and lets you clear anchors. Its guide button opens the [UGS guide](https://videoblurb.com/UGS/).
+
+### Genius Grind
+
+Genius Grind is a widget you add in **Settings → Layout**. It shows a grind for the active coffee and profile, starting from your best-rated shot of that coffee (75 or more, else 50 or more), else your latest good shot; shots rated under 50 are ignored. Tap it to try another coffee or profile, and **Apply** to switch to them and set the grind.
 
 ## 6. Profiles
 
