@@ -74,6 +74,10 @@ Turn on your scale and enable its Bluetooth mode. In **Settings → Connections*
 
 When an update is available, **Update** appears beside **Forget**. Read the release notes and tap **Start update**. Keep the scale powered and within WiFi range until it restarts. Older scale firmware may ask you to confirm on the scale's display.
 
+### Updating a DiFluid refractometer
+
+For a connected R2 or RS Extract, tap **Check** beside it and sign in with your DiFluid account; **Update** then appears whenever DiFluid has newer firmware. Enter a 2.4 GHz WiFi network and its password and tap **Start update**. The refractometer downloads and installs the update itself and switches off when done.
+
 A Belka PORTAL conductivity sensor is covered in [Appendix G](#appendix-g-belka-portal).
 
 ### The Connection Logs
@@ -1132,6 +1136,7 @@ Use the magnifier in Settings to find any control below. The app and browser sha
 | **Machine and USB logs** | Read connection events when pairing fails. Clearing a view leaves the saved diagnostic log intact. |
 | **Scales / Refractometer — Scan for Devices, Known Devices, Available Devices** | Turn on the accessory, scan and select it. Known devices are remembered for reconnection; **Forget** removes the selected scale or refractometer from that saved list. |
 | **Update Half Decent Scale** | Appears for a connected compatible scale with an eligible update. Read the notes, request the update and keep the scale powered within WiFi range until it restarts. |
+| **Refractometer Check / Update** | For a DiFluid R2 or RS Extract. Sign in to DiFluid once, then update over 2.4 GHz WiFi. |
 | **Refractometer Auto Test** | On a supported R2, enable sample-triggered measurements instead of pressing Read TDS each time. The choice is stored on the refractometer. |
 | **Scale connection alerts; Keep scale connected when DE1 sleeps** | Choose whether a lost scale raises a popup and whether to retain the connection during machine sleep. Turning retention off lets battery scales sleep. |
 | **Tare scale to zero; Add a WiFi scale by IP address or name** | Tare an unloaded scale before weighing. For a supported WiFi scale not discovered automatically, enter its address or network name in the add dialog. |
