@@ -427,7 +427,7 @@ Open **Settings → Calibration → Flow Calibration** to view or clear factors 
 
 After a shot, review its graph, quality badges and results. Tap a badge or **Shot Summary** for details. The review timer is in **Settings → Machine**.
 
-Record rating, taste, body, notes, dose, yield and TDS. EY is calculated from TDS, dose and yield. A paired DiFluid R1 or R2 adds **Read TDS**; wait for the completed reading before expecting it to save.
+Record rating, taste, body, notes, dose, yield and TDS. EY is calculated from TDS, dose and yield. A paired DiFluid R1, R2 or RS Extract adds **Read TDS** and saves the sample temperature beside EY; wait for the completed reading before expecting it to save.
 
 **Added water** shows an Americano or long black's dispensed amount and **Water temp (set)**. Grams are scale-measured; millilitres are estimated from flow. Older shots may say **Amount not recorded**, and skipped water says **Not dispensed**; espresso yield stays separate.
 
