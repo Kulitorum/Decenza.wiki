@@ -267,7 +267,7 @@ Changing a used package to different grinder gear creates a replacement and reti
 
 ### The Grind Picker
 
-Tap a grind value in Brew Settings, a recipe or shot to open the same picker. Spin the wheel or use the keyboard button to type a value. The wheel learns increments from your history with that grinder; typed values are kept exactly.
+Tap a grind value in Brew Settings, a recipe or shot to open the same picker. Spin the wheel, tap a value above or below to select it, or use the keyboard button to type a value. The wheel learns increments from your history with that grinder; typed values are kept exactly.
 
 Adjustable-RPM grinders show an RPM field too. An untouched dimmed RPM suggestion does not set an RPM. Clear a typed field to remove its value. **Done** applies your changes; **Cancel** discards them.
 
