@@ -976,7 +976,7 @@ Check app version, build and platform here. **Check Now** looks for updates; **I
 
 ### DE1 Firmware Updates
 
-Open **Settings → About → DE1 Firmware → Manage** to choose stable or early-access firmware; downgrades are also supported. Firmware is bundled with Decenza and transferred over Bluetooth. Below the bar, you can see the percentage and estimated upload time remaining (verification follows). Other Bluetooth devices disconnect temporarily and reconnect afterward. Keep the machine powered and connected until the process finishes, then power-cycle when asked.
+Open **Settings → About → DE1 Firmware → Manage** to choose stable or early-access firmware; downgrades are also supported. Decent withdrew firmware 1363, so a machine on it is offered an update, even though the current builds have lower numbers. Firmware is bundled with Decenza and transferred over Bluetooth. Below the bar, you can see the percentage and estimated upload time remaining (verification follows). Other Bluetooth devices disconnect temporarily and reconnect afterward. Keep the machine powered and connected until the process finishes, then power-cycle when asked.
 
 ### Language
 
