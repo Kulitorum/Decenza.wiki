@@ -232,7 +232,7 @@ The active bag supplies bean details for new shots and remembers its dose. There
 
 Search by roaster, coffee or other details, and use the sort button to change order.
 
-To replace an empty bag, tap **Bag finished**, then **Restock** on its card under **Show finished**. Check the new bag’s roast date and details and **Save**; this creates a separate bag while keeping the old shots.
+To replace an empty bag, tap **Bag finished**, then **Restock** on its card under **Show finished**. Check the new bag’s roast date and details and **Save**; this creates a separate bag while keeping the old shots. If you already have a bag of that roast date, Decenza reopens it instead.
 
 To track freezing, tap **Freeze** on the bag and choose its freezer date. Tap **Thaw** and choose a date when a portion comes out; repeat for each new portion. Earlier shots keep their original dates. **Out of freezer** records how the beans are stored between uses.
 
