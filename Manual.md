@@ -279,7 +279,7 @@ To supply anchors, mark a good fine-profile shot as **fine anchor** and a coarse
 
 ### Genius Grind
 
-Genius Grind is a widget you add in **Settings → Layout**. It shows a grind for the active coffee and profile, starting from your best-rated shot of that coffee, else your latest good shot; shots rated under 50 are ignored. Tap it to try another coffee or profile, and **Apply** to switch to them and set the grind.
+Genius Grind is a widget you add in **Settings → Layout**. It shows a grind for the active coffee and profile, worked out from your shots of that coffee; shots rated under 50 are ignored. Tap it to try another coffee or profile, and **Apply** to switch to them and set the grind.
 
 ## 6. Profiles
 
