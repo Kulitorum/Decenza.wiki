@@ -335,7 +335,7 @@ Set days, time and **Stay awake** duration in **Settings → Screensaver → Aut
 
 ### Q: Is there a remote wake app so I can turn on the machine from anywhere?
 
-[Decenza Pocket](https://github.com/Kulitorum/DecenzaPocket/releases) provides wake/sleep and remote viewing after WiFi pairing. Enable Pocket Integration in Decenza.
+[Decenza Pocket](https://github.com/Kulitorum/DecenzaPocket/releases) provides wake/sleep, a ready alert and Decenza on your phone. Pair it by scanning the Remote Web Access QR code.
 
 ### Q: There are two sleep timers — how do they work?
 

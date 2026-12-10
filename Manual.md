@@ -247,6 +247,8 @@ Bean Base is the shared coffee catalogue; searching it does not need an API key.
 
 A linked bag stays editable. **Unlink** removes the catalogue link; **Revert to Bean Base data** restores the catalogue’s details after confirmation.
 
+If no bag photo comes from the web, tap **Add photo** next to **Get info from page** on a saved bag and choose a picture. A photo you add is never replaced by one from the web.
+
 On a shot's review page, **Link to Bean Base** fills missing bean details. For an older shot, it changes that shot only. Correcting the latest shot may also update the next brew if you have not changed its beans since.
 
 ### Dialing Suggestions
@@ -840,7 +842,7 @@ For example, 7 AM plus eight hours keeps the machine awake until 3 PM. Reduce **
 
 ### Decenza Pocket (Companion App)
 
-[Decenza Pocket](https://github.com/Kulitorum/DecenzaPocket/releases) provides remote wake/sleep and a view of the tablet. Enable Pocket Integration in Decenza and pair the devices on the same WiFi first. After pairing, Pocket can connect over the internet.
+[Decenza Pocket](https://github.com/Kulitorum/DecenzaPocket/releases) puts Decenza, wake/sleep and a ready alert on your phone. It needs [Remote Web Access](#remote-web-access): in Pocket, scan the QR code shown there. Rotating the web link unpairs Pocket until you scan the new one.
 
 ## 17. Home Screen Widget
 
@@ -925,7 +927,7 @@ Connect the DE1, scales and refractometers; manage network access and view conne
 
 ![Machine settings](images/current/settings-machine.png)
 
-Configure steam-heater behavior, water-level display and refill warning, temperature units, review timeout, theme mode, screen zoom and Pocket integration. Desktop builds also offer Simulation Mode.
+Configure steam-heater behavior, water-level display and refill warning, temperature units, review timeout, theme mode and screen zoom. Desktop builds also offer Simulation Mode.
 
 **USB Charger** controls the DE1's front USB power port. Smart Charging applies only to a tablet powered from that port. **Show temperatures in Fahrenheit** changes display and entry units throughout the app.
 
@@ -1163,7 +1165,6 @@ Use the magnifier in Settings to find any control below. The app and browser sha
 | **Temperature unit — Fahrenheit** | Change both displayed and entered temperatures. Stored shot temperatures remain in Celsius. |
 | **Water Refill Threshold** | Set the tank level at which a refill warning appears. |
 | **Refill Kit — Auto / Off / On** | Normally leave Auto to detect the refill kit. Off/On override detection for your setup. |
-| **Pocket Integration** | Enable communication with the Decenza Pocket companion app before pairing it. |
 | **Simulation Mode** *(builds with simulator)* | Use the app without a physical DE1. Turn it off before trying to operate your real machine. Mobile release builds do not include it. |
 
 ### Calibration options
