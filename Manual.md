@@ -517,11 +517,11 @@ Configure **Settings → Machine → Steam Heater**:
 | Keep warm when idle | Let the recipe decide | Result |
 |---|---|---|
 | On | Off | Keep the heater warm |
-| On | On | Keep warm unless the active recipe has no pitcher |
-| Off | On | Warm when starting a milk recipe's shot |
+| On | On | Follow the selected pitcher and recipe timing |
+| Off | On | Follow the selected pitcher and recipe timing |
 | Off | Off | Warm only when you request Steam |
 
-Select **Heater off** to override both. If a recipe unexpectedly turns the heater off, check whether that recipe has a pitcher.
+With **Let the recipe decide** on, selecting a pitcher starts heating immediately. To delay heating, enable **Wait until the first shot to heat steam** on the recipe summary. The heater stays warm between drinks until you select **Heater off**, choose a recipe without a pitcher, or the machine sleeps. After sleep, a delayed recipe waits for the first shot again.
 
 ### Steam Health
 
