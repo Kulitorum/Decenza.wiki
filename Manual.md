@@ -1584,7 +1584,7 @@ Open a bag’s **Edit** button or choose **Bag of Coffee / Bag of Tea** in inven
 | Dose / Yield / Ratio | Remember starting amounts for this bag. Editing yield or ratio chooses the fixed-weight or ratio target. |
 | Notes / Unlink / Revert to Bean Base data | Keep your notes, remove the catalogue link, or restore catalogue details. Revert discards your detail edits and saves after confirmation. |
 
-For equipment, open Equipment and tap **Equipment** beside **Add**, or use a package’s **Edit** button. **Name** is optional; choose **Grinder brand**, **Grinder model**, **Burrs**, **Basket brand/model** and any preparation methods, then **Save**. Preparation switches are WDT, Shaker, Puck screen, Bottom paper filter and RDT (spritz). Equipment’s info window shows the gear, basket details and last grind/RPM; use Brew Settings or a grind field to change the dial.
+For equipment, open Equipment and tap **Equipment** beside **Add**, or use a package’s **Edit** button. **Name** is optional; choose **Grinder brand**, **Grinder model**, **Burrs**, **Basket brand/model** and any preparation methods, then **Save**. Preparation switches are WDT, Shaker, Leveler / spinner, Puck piercing (Porcupress, Hog), Puck screen, Bottom paper filter, Top paper filter and RDT (spritz). Equipment’s info window shows the gear, basket details and last grind/RPM; use Brew Settings or a grind field to change the dial.
 
 ### Quick selectors and favorite lists
 
