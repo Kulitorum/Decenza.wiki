@@ -181,7 +181,7 @@ An Americano or long black is one tap: start it and the second step follows auto
 
 ### Grind: the Recipe's Own
 
-Each recipe remembers its own grind and, on adjustable grinders, RPM. The first suggestion comes from your previous shot with the same coffee. Changing grind while the recipe is active updates it automatically.
+Each recipe remembers its own grind and, on adjustable grinders, RPM. The first suggestion comes from your last shot of this coffee and profile on the recipe's grinder; failing that, from the UGS suggestion or that grinder's other shots. Changing grind while the recipe is active updates it automatically.
 
 ### Bag Links and Automatic Relinking
 
