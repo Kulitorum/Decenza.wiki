@@ -617,7 +617,7 @@ Open **Settings → Layout** in the app or browser to change Home. If Settings i
 ![Layout settings](images/current/settings-layout.png)
 
 1. Open **Settings → Layout** and find the zone you want to change, such as Status Bar or Bottom Bar.
-2. Tap **+**, search for a widget and select it. Drag its chip to change the order.
+2. Tap **+**, search for a widget and select it. Drag its chip to change the order or move it to another zone.
 3. Select a chip and use its gear, or long-press it, to change its options. Check the preview as you work.
 4. Use **Back** to return Home and check the result. Layout changes apply as you make them; options windows with **Save / Cancel** keep a draft until you save.
 
@@ -1483,7 +1483,7 @@ These editors use **Save / Cancel**. **Reload** replaces an unsaved draft with t
 
 ### Custom Text widget
 
-Choose an icon, type the text, and check both **Full** and **Bar** previews. Formatting tools set bold, italic, S/M/L/XL text size, left/center/right alignment, text color and background color; **No Bg** removes the background. **Insert…** adds a live variable. Assign each gesture's action, then **Save**. **Cancel** discards the draft.
+Pick an icon, or tap **Choose image** to use your own PNG, JPEG, WebP or SVG, such as a logo. Type the text (optional with an image), and check both **Full** and **Bar** previews. Formatting tools set bold, italic, S/M/L/XL text size, left/center/right alignment, text color and background color; **No Bg** removes the background. **Insert…** adds a live variable. Assign each gesture's action, then **Save**. **Cancel** discards the draft.
 
 The following optional variables insert live values; ordinary buttons do not need them. Temperature values follow your selected °C/°F unit.
 
