@@ -58,7 +58,7 @@ Check **Settings → About** for your version and available updates. Enable **In
 
 ![Connection settings](images/current/settings-connections.png)
 
-1. Power on the DE1 and fully close the de1app.
+1. Power on the DE1 or Bengle and fully close the de1app.
 2. Open Decenza and wait for it to connect.
 3. If needed, open **Settings → Connections → Scan for Devices**.
 
@@ -66,7 +66,7 @@ The status bar shows the connection state. Decenza reconnects to a previously co
 
 ### Connecting a Scale
 
-Turn on your scale and enable its Bluetooth mode. In **Settings → Connections**, scan and select it to save it for future connections. A saved scale reconnects automatically; tapping **Scale not found** requests another scan.
+Turn on your scale and enable its Bluetooth mode. In **Settings → Connections**, scan and select it to save it for future connections. A saved scale reconnects automatically; tapping **Scale not found** requests another scan. A Bengle's built-in scale needs no setup and is used whenever no other scale is connected.
 
 **Forget** removes the saved pairing. Without a physical scale, the optional virtual scale estimates cup weight from the DE1's flow sensor; it is less accurate than a real scale.
 
@@ -449,7 +449,7 @@ Turn on **Auto Test** beside your R2 in **Settings → Connections** to measure 
 
 ### Steaming Workflow
 
-Select a preset and wait for the heater to warm. Place the wand in the milk and start Steam on the GHC, or use the on-screen control on a headless machine. Steam stops at the time limit or when stopped manually. Remove the pitcher, wipe the wand and purge.
+Select a preset and wait for the heater to warm. Place the wand in the milk and start Steam on the GHC, or use the on-screen control on a headless machine. Steam stops at the time limit or when stopped manually. With a Bengle's milk probe, it stops at the Steam page's **Stop at milk temperature** instead. Remove the pitcher, wipe the wand and purge.
 
 ### The Live Steaming Screen
 
@@ -1111,6 +1111,7 @@ The app includes drivers for these scale families and models:
 - Timemore
 - Varia Aku
 - Half Decent Scale
+- Bengle built-in scale
 
 Support depends on the model and Bluetooth protocol; a brand name does not guarantee every model works. Check [GitHub issues](https://github.com/Kulitorum/Decenza/issues) for an unlisted scale.
 
