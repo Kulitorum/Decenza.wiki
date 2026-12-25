@@ -836,7 +836,7 @@ The integration provides state sensors, profile/recipe selectors and operation c
 
 ### Auto-Wake / Auto-Sleep
 
-In **Settings → Screensaver → Auto-Wake**, select days, wake time and **Stay awake** duration, up to 12 hours. The stay-awake window overrides the normal idle timeout, including when the machine was switched on manually during that window. Outside it, the idle timeout applies.
+In **Settings → Screensaver → Auto-Wake**, select days, wake time and **Stay awake** duration, up to 12 hours. The stay-awake window overrides the normal idle timeout, including when the machine was switched on manually during that window. Outside it, the idle timeout applies. A Bengle keeps both itself, so they also work while the tablet is off.
 
 For example, 7 AM plus eight hours keeps the machine awake until 3 PM. Reduce **Stay awake** if it stays hot longer than intended.
 
@@ -933,9 +933,13 @@ Configure steam-heater behavior, water-level display and refill warning, tempera
 
 **Shot Map** shares approximate shot locations when enabled. Use **Manual city** to place the marker without GPS; **Test** previews it.
 
+On a Bengle, **Cup Warmer** heats the plate on top and can start before Auto-Wake, so that the cups are warm by then. **Lights** sets the colours of the front and rear lights, awake and asleep.
+
 ### Maintenance
 
 Open **Settings → Machine → Maintenance** for **Descaling Wizard** or **Transport Mode**. Follow the wizard's preparation, cooling and rinse steps. Transport Mode drains water for storage or shipping; pull the tank forward when prompted.
+
+A Bengle may ask for a **Piston Purge**, for example after transport, and makes no drinks until it is done. Fill the tank, empty the drip tray, open it here and press **Start**.
 
 In these workflows, **Back** leaves the page without ending the operation. Use its **Finish**, **Cancel**, **Done** or **Stop** control as shown.
 
@@ -1177,6 +1181,7 @@ Use the magnifier in Settings to find any control below. The app and browser sha
 | **Weight Stop Timing — Reset profile / Reset all** | View the learned stop lead time. Reset profile clears that profile’s learning across every basket; Reset all clears all learned timing. New qualifying shots teach it again. |
 | **Heater Calibration** | Open steam warm-up controls. Change nominal heater voltage only when the detected value is wrong; follow the calibration page’s prompts. |
 | **Sensor Calibration** | Use the pressure or temperature workflow with a suitable external gauge or thermometer. Enter the instrument reading and follow the test/recheck prompts. |
+| **Built-in Scale Calibration** *(Bengle)* | Calibrate the machine's own scale in three steps. You need a weight you know exactly. |
 | **Virtual Scale — Enable virtual scale** | Estimate cup weight from machine flow when no Bluetooth scale is connected. It cannot match a good physical scale’s accuracy. |
 | **Prefer weight over volume** | With a Bluetooth scale paired, ignore volume stopping and use weight stopping. Turn off to let either enabled limit stop the shot. |
 | **Steam Health — Reset Baseline** | Review performance drift. Reset after cleaning/descaling so future comparisons use the clean-machine baseline. |
